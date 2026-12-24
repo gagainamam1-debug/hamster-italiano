@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "Hamster Italiano",
+  "short_name": "Hamster",
+  "description": "Impara l'italiano con un criceto, esercizi e mini-giochi.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff8ed",
+  "theme_color": "#f8b84e",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
