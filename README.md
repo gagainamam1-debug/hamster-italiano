@@ -1,2 +1,22 @@
-# hamster-italiano
-Impara l’italiano con un criceto, esercizi e mini-giochi.
+# Hamster Italiano
+
+Una web app installabile per esercitarsi con parole hindi e inglesi tradotte in italiano, insieme al criceto e ai suoi mini-giochi.
+
+## Pubblicare su GitHub Pages
+
+1. Crea un repository GitHub pubblico chiamato `hamster-italiano`.
+2. Carica tutti i file di questo progetto, inclusi `manifest.webmanifest`, `sw.js`, `icon.svg` e `.github/workflows/deploy.yml`, sul branch `main`.
+3. In **Settings → Pages**, scegli **GitHub Actions** come sorgente di pubblicazione.
+4. Attendi il completamento del workflow **Deploy to GitHub Pages** nella scheda **Actions**. Il sito sarà disponibile all'indirizzo `https://<nome-utente>.github.io/hamster-italiano/`.
+
+## Installare su iPhone
+
+1. Apri il link pubblico con Safari.
+2. Tocca **Condividi**, poi **Aggiungi alla schermata Home**.
+3. Conferma con **Aggiungi**: l'app apparirà sulla schermata Home e si aprirà a schermo intero.
+
+La prima apertura richiede una connessione internet; dopo il caricamento, le risorse dell'app vengono memorizzate per l'uso offline.
+
+## Sorgenti iOS
+
+Scarica il [progetto SwiftUI per iOS](https://github.com/gagainamam1-debug/hamster-italiano/blob/main/HamsterItaliano-iOS.zip). Per generare e firmare l'app servono macOS e Xcode; consulta `ios/README.md` per i passaggi.
