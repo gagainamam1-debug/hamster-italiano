@@ -17,6 +17,14 @@ Una web app installabile per esercitarsi con parole hindi e inglesi tradotte in 
 
 La prima apertura richiede una connessione internet; dopo il caricamento, le risorse dell'app vengono memorizzate per l'uso offline.
 
+## Installare su Windows
+
+1. Apri il sito con Microsoft Edge o Google Chrome.
+2. Seleziona **Installa l'app** nella pagina oppure l'icona di installazione nella barra degli indirizzi.
+3. Avvia **Hamster Italiano** dal menu Start. Dopo il primo caricamento, l'app può funzionare anche offline.
+
+È una PWA installabile, non un file `.exe`.
+
 ## Sorgenti iOS
 
 Scarica il [progetto SwiftUI per iOS](https://github.com/gagainamam1-debug/hamster-italiano/blob/main/HamsterItaliano-iOS.zip). Per generare e firmare l'app servono macOS e Xcode; consulta `ios/README.md` per i passaggi.
