@@ -1,0 +1,46 @@
+name: iOS simulator build
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios-build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate --spec project.yml
+
+      - name: Build iOS simulator app
+        run: |
+          xcodebuild \
+            -project ios/HamsterItaliano.xcodeproj \
+            -scheme HamsterItaliano \
+            -configuration Debug \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath "$RUNNER_TEMP/DerivedData" \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Upload simulator app
+        uses: actions/upload-artifact@v4
+        with:
+          name: HamsterItaliano-iOS-Simulator-${{ github.sha }}
+          path: ${{ runner.temp }}/DerivedData/Build/Products/Debug-iphonesimulator/HamsterItaliano.app
+          if-no-files-found: error
+          retention-days: 7
