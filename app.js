@@ -48,28 +48,3352 @@ const lessonLanguages = [
 ];
 
 const allLessons = [
-  { level: "easy", hint: "Traduci dall'hindi all'italiano", prompt: "नमस्ते", lang: "hi", answers: ["Ciao", "Grazie", "Per favore", "Buonanotte"], correct: "Ciao" },
-  { level: "easy", hint: "Traduci dall'inglese all'italiano", prompt: "Thank you", lang: "en", answers: ["Scusa", "Grazie", "Prego", "Addio"], correct: "Grazie" },
-  { level: "easy", hint: "Traduci dall'hindi all'italiano", prompt: "धन्यवाद", lang: "hi", answers: ["Scusa", "Grazie", "Prego", "Addio"], correct: "Grazie" },
-  { level: "easy", hint: "Traduci dall'inglese all'italiano", prompt: "Please", lang: "en", answers: ["Per favore", "Buonasera", "Arrivederci", "Scusa"], correct: "Per favore" },
-  { level: "easy", hint: "Traduci dall'hindi all'italiano", prompt: "कृपया", lang: "hi", answers: ["Per favore", "Buonasera", "Arrivederci", "Scusa"], correct: "Per favore" },
-  { level: "easy", hint: "Traduci dall'inglese all'italiano", prompt: "Good night", lang: "en", answers: ["Buongiorno", "Buonanotte", "Benvenuto", "A domani"], correct: "Buonanotte" },
-  { level: "easy", hint: "Traduci dall'hindi all'italiano", prompt: "शुभ रात्रि", lang: "hi", answers: ["Buongiorno", "Buonanotte", "Benvenuto", "A domani"], correct: "Buonanotte" },
-  { level: "easy", hint: "Traduci dall'inglese all'italiano", prompt: "Goodbye", lang: "en", answers: ["Prego", "Salute", "Arrivederci", "Mi dispiace"], correct: "Arrivederci" },
-  { level: "easy", hint: "Traduci dall'hindi all'italiano", prompt: "अलविदा", lang: "hi", answers: ["Prego", "Salute", "Arrivederci", "Mi dispiace"], correct: "Arrivederci" },
-  { level: "easy", hint: "Traduci dall'inglese all'italiano", prompt: "Hello", lang: "en", answers: ["Ciao", "Grazie", "Per favore", "Buonanotte"], correct: "Ciao" },
-  { level: "medium", hint: "Traduci dall'inglese all'italiano", prompt: "How are you?", lang: "en", answers: ["Come stai?", "Come ti chiami?", "Dove vai?", "Quanti anni hai?"], correct: "Come stai?" },
-  { level: "medium", hint: "Traduci dall'hindi all'italiano", prompt: "आप कैसे हैं?", lang: "hi", answers: ["Come sta?", "Come ti chiami?", "Dove vai?", "Quanti anni hai?"], correct: "Come sta?" },
-  { level: "medium", hint: "Traduci dall'inglese all'italiano", prompt: "Where is the station?", lang: "en", answers: ["Dov'è la stazione?", "Dov'è la farmacia?", "Quanto costa?", "Che ore sono?"], correct: "Dov'è la stazione?" },
-  { level: "medium", hint: "Traduci dall'hindi all'italiano", prompt: "रेलवे स्टेशन कहाँ है?", lang: "hi", answers: ["Dov'è la stazione?", "Dov'è la farmacia?", "Quanto costa?", "Che ore sono?"], correct: "Dov'è la stazione?" },
-  { level: "medium", hint: "Traduci dall'inglese all'italiano", prompt: "I would like a coffee, please.", lang: "en", answers: ["Vorrei un caffè, per favore.", "Ho bisogno di aiuto.", "Dov'è il bagno?", "Il conto, per favore."], correct: "Vorrei un caffè, per favore." },
-  { level: "medium", hint: "Traduci dall'hindi all'italiano", prompt: "मुझे एक कॉफ़ी चाहिए, कृपया।", lang: "hi", answers: ["Vorrei un caffè, per favore.", "Ho bisogno di aiuto.", "Dov'è il bagno?", "Il conto, per favore."], correct: "Vorrei un caffè, per favore." },
-  { level: "hard", hint: "Traduci dall'inglese all'italiano", prompt: "If I had more time, I would travel across Italy.", lang: "en", answers: ["Se avessi più tempo, viaggerei per tutta l'Italia.", "Se ho tempo, visito l'Italia.", "Avevo più tempo per un viaggio.", "Vorrei viaggiare in Italia domani."], correct: "Se avessi più tempo, viaggerei per tutta l'Italia." },
-  { level: "hard", hint: "Traduci dall'hindi all'italiano", prompt: "अगर मेरे पास ज़्यादा समय होता, तो मैं पूरे इटली की यात्रा करता।", lang: "hi", answers: ["Se avessi più tempo, viaggerei per tutta l'Italia.", "Se ho tempo, visito l'Italia.", "Avevo più tempo per un viaggio.", "Vorrei viaggiare in Italia domani."], correct: "Se avessi più tempo, viaggerei per tutta l'Italia." },
-  { level: "hard", hint: "Traduci dall'inglese all'italiano", prompt: "Although it was raining, we decided to go out.", lang: "en", answers: ["Anche se pioveva, abbiamo deciso di uscire.", "Pioveva e siamo rimasti a casa.", "Quando piove, usciamo.", "Usciremo se smette di piovere."], correct: "Anche se pioveva, abbiamo deciso di uscire." },
-  { level: "hard", hint: "Traduci dall'hindi all'italiano", prompt: "बारिश हो रही थी, फिर भी हमने बाहर जाने का फैसला किया।", lang: "hi", answers: ["Anche se pioveva, abbiamo deciso di uscire.", "Pioveva e siamo rimasti a casa.", "Quando piove, usciamo.", "Usciremo se smette di piovere."], correct: "Anche se pioveva, abbiamo deciso di uscire." },
-  { level: "hard", hint: "Traduci dall'inglese all'italiano", prompt: "I have been studying Italian for two years.", lang: "en", answers: ["Studio italiano da due anni.", "Ho studiato italiano per due anni.", "Insegnerò italiano per due anni.", "Studio italiano da due mesi."], correct: "Studio italiano da due anni." },
-  { level: "hard", hint: "Traduci dall'hindi all'italiano", prompt: "मैं दो साल से इतालवी सीख रहा हूँ।", lang: "hi", answers: ["Studio italiano da due anni.", "Ho studiato italiano per due anni.", "Insegnerò italiano per due anni.", "Studio italiano da due mesi."], correct: "Studio italiano da due anni." }
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Hello",
+    "lang": "en",
+    "answers": [
+      "Ciao",
+      "Grazie",
+      "Per favore",
+      "Buonanotte"
+    ],
+    "correct": "Ciao",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Good morning",
+    "lang": "en",
+    "answers": [
+      "Buonasera",
+      "Buongiorno",
+      "Buonanotte",
+      "Arrivederci"
+    ],
+    "correct": "Buongiorno",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Good evening",
+    "lang": "en",
+    "answers": [
+      "Ciao",
+      "Buongiorno",
+      "Buonanotte",
+      "Buonasera"
+    ],
+    "correct": "Buonasera",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Good night",
+    "lang": "en",
+    "answers": [
+      "Buongiorno",
+      "Buonanotte",
+      "Benvenuto",
+      "A domani"
+    ],
+    "correct": "Buonanotte",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Goodbye",
+    "lang": "en",
+    "answers": [
+      "Salute",
+      "Prego",
+      "Arrivederci",
+      "Mi dispiace"
+    ],
+    "correct": "Arrivederci",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Please",
+    "lang": "en",
+    "answers": [
+      "Arrivederci",
+      "Buonasera",
+      "Per favore",
+      "Scusa"
+    ],
+    "correct": "Per favore",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Thank you",
+    "lang": "en",
+    "answers": [
+      "Scusa",
+      "Grazie",
+      "Prego",
+      "Addio"
+    ],
+    "correct": "Grazie",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "You're welcome",
+    "lang": "en",
+    "answers": [
+      "Grazie",
+      "Prego",
+      "Scusa",
+      "Salve"
+    ],
+    "correct": "Prego",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Excuse me",
+    "lang": "en",
+    "answers": [
+      "Grazie",
+      "Scusa",
+      "Prego",
+      "Buonanotte"
+    ],
+    "correct": "Scusa",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Sorry",
+    "lang": "en",
+    "answers": [
+      "Buongiorno",
+      "Per favore",
+      "Mi dispiace",
+      "Prego"
+    ],
+    "correct": "Mi dispiace",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Yes",
+    "lang": "en",
+    "answers": [
+      "Mai",
+      "No",
+      "Forse",
+      "Sì"
+    ],
+    "correct": "Sì",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "No",
+    "lang": "en",
+    "answers": [
+      "Sempre",
+      "Sì",
+      "Forse",
+      "No"
+    ],
+    "correct": "No",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "My name is...",
+    "lang": "en",
+    "answers": [
+      "Ho...",
+      "Mi chiamo...",
+      "Sono da...",
+      "Voglio..."
+    ],
+    "correct": "Mi chiamo...",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "What is your name?",
+    "lang": "en",
+    "answers": [
+      "Quanti anni hai?",
+      "Come stai?",
+      "Dove abiti?",
+      "Come ti chiami?"
+    ],
+    "correct": "Come ti chiami?",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am fine",
+    "lang": "en",
+    "answers": [
+      "Sto bene",
+      "Ho fame",
+      "Sono stanco",
+      "Ho freddo"
+    ],
+    "correct": "Sto bene",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "How much?",
+    "lang": "en",
+    "answers": [
+      "Quanto costa?",
+      "Dove sei?",
+      "Chi è?",
+      "Quando?"
+    ],
+    "correct": "Quanto costa?",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Water",
+    "lang": "en",
+    "answers": [
+      "Latte",
+      "Acqua",
+      "Pane",
+      "Vino"
+    ],
+    "correct": "Acqua",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Bread",
+    "lang": "en",
+    "answers": [
+      "Formaggio",
+      "Pane",
+      "Riso",
+      "Burro"
+    ],
+    "correct": "Pane",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Milk",
+    "lang": "en",
+    "answers": [
+      "Acqua",
+      "Latte",
+      "Succo",
+      "Caffè"
+    ],
+    "correct": "Latte",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Coffee",
+    "lang": "en",
+    "answers": [
+      "Latte",
+      "Tè",
+      "Caffè",
+      "Acqua"
+    ],
+    "correct": "Caffè",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Tea",
+    "lang": "en",
+    "answers": [
+      "Caffè",
+      "Tè",
+      "Succo",
+      "Latte"
+    ],
+    "correct": "Tè",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Apple",
+    "lang": "en",
+    "answers": [
+      "Arancia",
+      "Pera",
+      "Banana",
+      "Mela"
+    ],
+    "correct": "Mela",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "One",
+    "lang": "en",
+    "answers": [
+      "Tre",
+      "Due",
+      "Uno",
+      "Quattro"
+    ],
+    "correct": "Uno",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Two",
+    "lang": "en",
+    "answers": [
+      "Cinque",
+      "Uno",
+      "Tre",
+      "Due"
+    ],
+    "correct": "Due",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Three",
+    "lang": "en",
+    "answers": [
+      "Quattro",
+      "Due",
+      "Tre",
+      "Sei"
+    ],
+    "correct": "Tre",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Four",
+    "lang": "en",
+    "answers": [
+      "Quattro",
+      "Tre",
+      "Cinque",
+      "Sette"
+    ],
+    "correct": "Quattro",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Five",
+    "lang": "en",
+    "answers": [
+      "Sei",
+      "Quattro",
+      "Cinque",
+      "Otto"
+    ],
+    "correct": "Cinque",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Six",
+    "lang": "en",
+    "answers": [
+      "Nove",
+      "Cinque",
+      "Sette",
+      "Sei"
+    ],
+    "correct": "Sei",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Seven",
+    "lang": "en",
+    "answers": [
+      "Dieci",
+      "Sei",
+      "Otto",
+      "Sette"
+    ],
+    "correct": "Sette",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Eight",
+    "lang": "en",
+    "answers": [
+      "Otto",
+      "Sette",
+      "Nove",
+      "Dieci"
+    ],
+    "correct": "Otto",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Nine",
+    "lang": "en",
+    "answers": [
+      "Otto",
+      "Nove",
+      "Dieci",
+      "Sette"
+    ],
+    "correct": "Nove",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Ten",
+    "lang": "en",
+    "answers": [
+      "Nove",
+      "Dieci",
+      "Otto",
+      "Undici"
+    ],
+    "correct": "Dieci",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Red",
+    "lang": "en",
+    "answers": [
+      "Giallo",
+      "Blu",
+      "Verde",
+      "Rosso"
+    ],
+    "correct": "Rosso",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Blue",
+    "lang": "en",
+    "answers": [
+      "Bianco",
+      "Rosso",
+      "Nero",
+      "Blu"
+    ],
+    "correct": "Blu",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Green",
+    "lang": "en",
+    "answers": [
+      "Blu",
+      "Giallo",
+      "Rosso",
+      "Verde"
+    ],
+    "correct": "Verde",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Yellow",
+    "lang": "en",
+    "answers": [
+      "Nero",
+      "Verde",
+      "Bianco",
+      "Giallo"
+    ],
+    "correct": "Giallo",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Black",
+    "lang": "en",
+    "answers": [
+      "Nero",
+      "Bianco",
+      "Grigio",
+      "Blu"
+    ],
+    "correct": "Nero",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "White",
+    "lang": "en",
+    "answers": [
+      "Bianco",
+      "Nero",
+      "Rosso",
+      "Verde"
+    ],
+    "correct": "Bianco",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Mother",
+    "lang": "en",
+    "answers": [
+      "Padre",
+      "Madre",
+      "Sorella",
+      "Figlia"
+    ],
+    "correct": "Madre",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Father",
+    "lang": "en",
+    "answers": [
+      "Figlio",
+      "Madre",
+      "Fratello",
+      "Padre"
+    ],
+    "correct": "Padre",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Brother",
+    "lang": "en",
+    "answers": [
+      "Fratello",
+      "Sorella",
+      "Padre",
+      "Cugino"
+    ],
+    "correct": "Fratello",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Sister",
+    "lang": "en",
+    "answers": [
+      "Sorella",
+      "Fratello",
+      "Madre",
+      "Cugina"
+    ],
+    "correct": "Sorella",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Family",
+    "lang": "en",
+    "answers": [
+      "Famiglia",
+      "Amico",
+      "Scuola",
+      "Lavoro"
+    ],
+    "correct": "Famiglia",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "House",
+    "lang": "en",
+    "answers": [
+      "Negozio",
+      "Scuola",
+      "Strada",
+      "Casa"
+    ],
+    "correct": "Casa",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "School",
+    "lang": "en",
+    "answers": [
+      "Ospedale",
+      "Casa",
+      "Ufficio",
+      "Scuola"
+    ],
+    "correct": "Scuola",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Book",
+    "lang": "en",
+    "answers": [
+      "Sedia",
+      "Penna",
+      "Tavolo",
+      "Libro"
+    ],
+    "correct": "Libro",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Dog",
+    "lang": "en",
+    "answers": [
+      "Gatto",
+      "Cane",
+      "Uccello",
+      "Pesce"
+    ],
+    "correct": "Cane",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Cat",
+    "lang": "en",
+    "answers": [
+      "Cavallo",
+      "Cane",
+      "Topo",
+      "Gatto"
+    ],
+    "correct": "Gatto",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Today",
+    "lang": "en",
+    "answers": [
+      "Ieri",
+      "Domani",
+      "Oggi",
+      "Sempre"
+    ],
+    "correct": "Oggi",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Tomorrow",
+    "lang": "en",
+    "answers": [
+      "Adesso",
+      "Oggi",
+      "Ieri",
+      "Domani"
+    ],
+    "correct": "Domani",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Yesterday",
+    "lang": "en",
+    "answers": [
+      "Oggi",
+      "Ieri",
+      "Domani",
+      "Presto"
+    ],
+    "correct": "Ieri",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I don't understand",
+    "lang": "en",
+    "answers": [
+      "Non lo so",
+      "Non capisco",
+      "Non voglio",
+      "Non posso"
+    ],
+    "correct": "Non capisco",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I speak a little Italian",
+    "lang": "en",
+    "answers": [
+      "Non parlo mai",
+      "Parlo bene inglese",
+      "Parlo un po' di italiano",
+      "Studio molto"
+    ],
+    "correct": "Parlo un po' di italiano",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Where is the bathroom?",
+    "lang": "en",
+    "answers": [
+      "Dov'è la banca?",
+      "Dov'è il bagno?",
+      "Dov'è il treno?",
+      "Dov'è l'hotel?"
+    ],
+    "correct": "Dov'è il bagno?",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The bill, please",
+    "lang": "en",
+    "answers": [
+      "Il conto, per favore",
+      "Il menu, per favore",
+      "Un tavolo, per favore",
+      "L'acqua, per favore"
+    ],
+    "correct": "Il conto, per favore",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am hungry",
+    "lang": "en",
+    "answers": [
+      "Ho freddo",
+      "Ho sete",
+      "Ho sonno",
+      "Ho fame"
+    ],
+    "correct": "Ho fame",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am thirsty",
+    "lang": "en",
+    "answers": [
+      "Ho sete",
+      "Ho fame",
+      "Ho caldo",
+      "Ho paura"
+    ],
+    "correct": "Ho sete",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Good",
+    "lang": "en",
+    "answers": [
+      "Bene",
+      "Male",
+      "Poco",
+      "Tanto"
+    ],
+    "correct": "Bene",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Bad",
+    "lang": "en",
+    "answers": [
+      "Male",
+      "Bene",
+      "Molto",
+      "Subito"
+    ],
+    "correct": "Male",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "नमस्ते",
+    "lang": "hi",
+    "answers": [
+      "Ciao",
+      "Grazie",
+      "Per favore",
+      "Buonanotte"
+    ],
+    "correct": "Ciao",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "धन्यवाद",
+    "lang": "hi",
+    "answers": [
+      "Addio",
+      "Scusa",
+      "Prego",
+      "Grazie"
+    ],
+    "correct": "Grazie",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "कृपया",
+    "lang": "hi",
+    "answers": [
+      "Arrivederci",
+      "Buonasera",
+      "Per favore",
+      "Scusa"
+    ],
+    "correct": "Per favore",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "शुभ रात्रि",
+    "lang": "hi",
+    "answers": [
+      "A domani",
+      "Buongiorno",
+      "Benvenuto",
+      "Buonanotte"
+    ],
+    "correct": "Buonanotte",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "अलविदा",
+    "lang": "hi",
+    "answers": [
+      "Arrivederci",
+      "Prego",
+      "Salute",
+      "Mi dispiace"
+    ],
+    "correct": "Arrivederci",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "सुप्रभात",
+    "lang": "hi",
+    "answers": [
+      "Ciao",
+      "Buonasera",
+      "Buonanotte",
+      "Buongiorno"
+    ],
+    "correct": "Buongiorno",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "शुभ संध्या",
+    "lang": "hi",
+    "answers": [
+      "Buonasera",
+      "Buongiorno",
+      "Buonanotte",
+      "Arrivederci"
+    ],
+    "correct": "Buonasera",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "हाँ",
+    "lang": "hi",
+    "answers": [
+      "Sì",
+      "No",
+      "Forse",
+      "Mai"
+    ],
+    "correct": "Sì",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "नहीं",
+    "lang": "hi",
+    "answers": [
+      "Sì",
+      "No",
+      "Sempre",
+      "Forse"
+    ],
+    "correct": "No",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "माफ़ कीजिए",
+    "lang": "hi",
+    "answers": [
+      "Ciao",
+      "Grazie",
+      "Prego",
+      "Scusa"
+    ],
+    "correct": "Scusa",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे भूख लगी है",
+    "lang": "hi",
+    "answers": [
+      "Ho freddo",
+      "Ho sete",
+      "Ho sonno",
+      "Ho fame"
+    ],
+    "correct": "Ho fame",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे प्यास लगी है",
+    "lang": "hi",
+    "answers": [
+      "Ho sete",
+      "Ho fame",
+      "Ho caldo",
+      "Ho paura"
+    ],
+    "correct": "Ho sete",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "पानी",
+    "lang": "hi",
+    "answers": [
+      "Caffè",
+      "Latte",
+      "Pane",
+      "Acqua"
+    ],
+    "correct": "Acqua",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "रोटी",
+    "lang": "hi",
+    "answers": [
+      "Pane",
+      "Acqua",
+      "Riso",
+      "Formaggio"
+    ],
+    "correct": "Pane",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "एक",
+    "lang": "hi",
+    "answers": [
+      "Quattro",
+      "Due",
+      "Tre",
+      "Uno"
+    ],
+    "correct": "Uno",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "दो",
+    "lang": "hi",
+    "answers": [
+      "Tre",
+      "Uno",
+      "Due",
+      "Cinque"
+    ],
+    "correct": "Due",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "तीन",
+    "lang": "hi",
+    "answers": [
+      "Tre",
+      "Due",
+      "Quattro",
+      "Sei"
+    ],
+    "correct": "Tre",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "चार",
+    "lang": "hi",
+    "answers": [
+      "Sei",
+      "Tre",
+      "Cinque",
+      "Quattro"
+    ],
+    "correct": "Quattro",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "पाँच",
+    "lang": "hi",
+    "answers": [
+      "Cinque",
+      "Quattro",
+      "Sei",
+      "Sette"
+    ],
+    "correct": "Cinque",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "घर",
+    "lang": "hi",
+    "answers": [
+      "Casa",
+      "Scuola",
+      "Strada",
+      "Negozio"
+    ],
+    "correct": "Casa",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "स्कूल",
+    "lang": "hi",
+    "answers": [
+      "Ufficio",
+      "Casa",
+      "Ospedale",
+      "Scuola"
+    ],
+    "correct": "Scuola",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "किताब",
+    "lang": "hi",
+    "answers": [
+      "Libro",
+      "Penna",
+      "Tavolo",
+      "Sedia"
+    ],
+    "correct": "Libro",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "कुत्ता",
+    "lang": "hi",
+    "answers": [
+      "Gatto",
+      "Cane",
+      "Uccello",
+      "Pesce"
+    ],
+    "correct": "Cane",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "बिल्ली",
+    "lang": "hi",
+    "answers": [
+      "Gatto",
+      "Cane",
+      "Topo",
+      "Cavallo"
+    ],
+    "correct": "Gatto",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "आज",
+    "lang": "hi",
+    "answers": [
+      "Sempre",
+      "Domani",
+      "Ieri",
+      "Oggi"
+    ],
+    "correct": "Oggi",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "कल (आने वाला)",
+    "lang": "hi",
+    "answers": [
+      "Adesso",
+      "Oggi",
+      "Ieri",
+      "Domani"
+    ],
+    "correct": "Domani",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "कल (बीता हुआ)",
+    "lang": "hi",
+    "answers": [
+      "Domani",
+      "Oggi",
+      "Ieri",
+      "Presto"
+    ],
+    "correct": "Ieri",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मेरा नाम... है",
+    "lang": "hi",
+    "answers": [
+      "Mi chiamo...",
+      "Ho...",
+      "Sono da...",
+      "Voglio..."
+    ],
+    "correct": "Mi chiamo...",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मैं ठीक हूँ",
+    "lang": "hi",
+    "answers": [
+      "Ho freddo",
+      "Ho fame",
+      "Sono stanco",
+      "Sto bene"
+    ],
+    "correct": "Sto bene",
+    "topic": "base"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "बहुत धन्यवाद",
+    "lang": "hi",
+    "answers": [
+      "Grazie mille",
+      "Mi dispiace",
+      "Per favore",
+      "Buona fortuna"
+    ],
+    "correct": "Grazie mille",
+    "topic": "base"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "How are you?",
+    "lang": "en",
+    "answers": [
+      "Come stai?",
+      "Come ti chiami?",
+      "Dove vai?",
+      "Quanti anni hai?"
+    ],
+    "correct": "Come stai?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Where is the station?",
+    "lang": "en",
+    "answers": [
+      "Quanto costa?",
+      "Dov'è la farmacia?",
+      "Dov'è la stazione?",
+      "Che ore sono?"
+    ],
+    "correct": "Dov'è la stazione?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I would like a coffee, please.",
+    "lang": "en",
+    "answers": [
+      "Vorrei un caffè, per favore.",
+      "Ho bisogno di aiuto.",
+      "Dov'è il bagno?",
+      "Il conto, per favore."
+    ],
+    "correct": "Vorrei un caffè, per favore.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "What time is it?",
+    "lang": "en",
+    "answers": [
+      "Dove sei?",
+      "Che giorno è?",
+      "Che ore sono?",
+      "Quanto costa?"
+    ],
+    "correct": "Che ore sono?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I need help.",
+    "lang": "en",
+    "answers": [
+      "Voglio dormire.",
+      "Ho bisogno di acqua.",
+      "Ho bisogno di aiuto.",
+      "Posso entrare?"
+    ],
+    "correct": "Ho bisogno di aiuto.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Where do you live?",
+    "lang": "en",
+    "answers": [
+      "Dove vai?",
+      "Dove lavori?",
+      "Dove abiti?",
+      "Dove sei?"
+    ],
+    "correct": "Dove abiti?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I live in Rome.",
+    "lang": "en",
+    "answers": [
+      "Vado a Roma.",
+      "Abito a Roma.",
+      "Sono di Roma.",
+      "Lavoro a Roma."
+    ],
+    "correct": "Abito a Roma.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "How old are you?",
+    "lang": "en",
+    "answers": [
+      "Dove abiti?",
+      "Come ti chiami?",
+      "Come stai?",
+      "Quanti anni hai?"
+    ],
+    "correct": "Quanti anni hai?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am learning Italian.",
+    "lang": "en",
+    "answers": [
+      "Insegno italiano.",
+      "Parlo italiano bene.",
+      "Sto imparando l'italiano.",
+      "Ho studiato italiano."
+    ],
+    "correct": "Sto imparando l'italiano.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Can you repeat, please?",
+    "lang": "en",
+    "answers": [
+      "Puoi parlare?",
+      "Puoi ripetere, per favore?",
+      "Puoi venire?",
+      "Puoi aspettare?"
+    ],
+    "correct": "Puoi ripetere, per favore?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I don't know.",
+    "lang": "en",
+    "answers": [
+      "Non posso.",
+      "Non capisco.",
+      "Non lo so.",
+      "Non voglio."
+    ],
+    "correct": "Non lo so.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I'm looking for the pharmacy.",
+    "lang": "en",
+    "answers": [
+      "Sto cercando il ristorante.",
+      "Sto cercando la farmacia.",
+      "Cerco la stazione.",
+      "Vado in farmacia."
+    ],
+    "correct": "Sto cercando la farmacia.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The train leaves at eight.",
+    "lang": "en",
+    "answers": [
+      "Il treno costa otto euro.",
+      "Il treno arriva alle otto.",
+      "Il treno è alle otto.",
+      "Il treno parte alle otto."
+    ],
+    "correct": "Il treno parte alle otto.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I have a reservation.",
+    "lang": "en",
+    "answers": [
+      "Ho una domanda.",
+      "Ho un biglietto.",
+      "Ho una prenotazione.",
+      "Ho un problema."
+    ],
+    "correct": "Ho una prenotazione.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Could you speak more slowly?",
+    "lang": "en",
+    "answers": [
+      "Può parlare più forte?",
+      "Può parlare più lentamente?",
+      "Può ascoltarmi?",
+      "Può scriverlo?"
+    ],
+    "correct": "Può parlare più lentamente?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I like this city.",
+    "lang": "en",
+    "answers": [
+      "Mi piace questa città.",
+      "Mi manca questa città.",
+      "Visito questa città.",
+      "Conosco questa città."
+    ],
+    "correct": "Mi piace questa città.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "What do you do for work?",
+    "lang": "en",
+    "answers": [
+      "Dove lavori?",
+      "Che lavoro fai?",
+      "Quando lavori?",
+      "Perché lavori?"
+    ],
+    "correct": "Che lavoro fai?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I work in an office.",
+    "lang": "en",
+    "answers": [
+      "Lavoro in un ufficio.",
+      "Studio in un ufficio.",
+      "Vivo in un ufficio.",
+      "Vado in un ufficio."
+    ],
+    "correct": "Lavoro in un ufficio.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "It is raining today.",
+    "lang": "en",
+    "answers": [
+      "Oggi nevica.",
+      "Oggi fa caldo.",
+      "Oggi piove.",
+      "Oggi è bello."
+    ],
+    "correct": "Oggi piove.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I usually wake up early.",
+    "lang": "en",
+    "answers": [
+      "Domani mi sveglio presto.",
+      "Mi sveglio tardi sempre.",
+      "Di solito mi sveglio presto.",
+      "Ieri mi sono svegliato presto."
+    ],
+    "correct": "Di solito mi sveglio presto.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "We are going to the supermarket.",
+    "lang": "en",
+    "answers": [
+      "Siamo al supermercato.",
+      "Andiamo al supermercato.",
+      "Venivamo dal supermercato.",
+      "Andremo in farmacia."
+    ],
+    "correct": "Andiamo al supermercato.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I have to study.",
+    "lang": "en",
+    "answers": [
+      "Devo studiare.",
+      "Posso studiare.",
+      "Voglio studiare.",
+      "Sto studiando."
+    ],
+    "correct": "Devo studiare.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "She is my friend.",
+    "lang": "en",
+    "answers": [
+      "Lei ha un'amica.",
+      "Lui è mio amico.",
+      "Lei era mia amica.",
+      "Lei è mia amica."
+    ],
+    "correct": "Lei è mia amica.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "This is delicious.",
+    "lang": "en",
+    "answers": [
+      "Questo è delizioso.",
+      "Questo è difficile.",
+      "Questo è caro.",
+      "Questo è piccolo."
+    ],
+    "correct": "Questo è delizioso.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Can I pay by card?",
+    "lang": "en",
+    "answers": [
+      "Posso avere la carta?",
+      "Posso pagare dopo?",
+      "Posso pagare con la carta?",
+      "Devo pagare in contanti?"
+    ],
+    "correct": "Posso pagare con la carta?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I feel tired.",
+    "lang": "en",
+    "answers": [
+      "Mi sento pronto.",
+      "Mi sento felice.",
+      "Mi sento stanco.",
+      "Mi sento meglio."
+    ],
+    "correct": "Mi sento stanco.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Let's meet at six.",
+    "lang": "en",
+    "answers": [
+      "Mangiamo alle sei.",
+      "Partiamo alle sei.",
+      "Incontriamoci alle sei.",
+      "Ci vediamo ieri alle sei."
+    ],
+    "correct": "Incontriamoci alle sei.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I forgot my keys.",
+    "lang": "en",
+    "answers": [
+      "Ho portato le chiavi.",
+      "Ho perso il telefono.",
+      "Ho trovato le chiavi.",
+      "Ho dimenticato le chiavi."
+    ],
+    "correct": "Ho dimenticato le chiavi.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "There is a problem with my room.",
+    "lang": "en",
+    "answers": [
+      "La mia camera è grande.",
+      "C'è un problema con la mia camera.",
+      "Cerco la mia camera.",
+      "Mi piace la mia camera."
+    ],
+    "correct": "C'è un problema con la mia camera.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I would like to book a table.",
+    "lang": "en",
+    "answers": [
+      "Vorrei prenotare un tavolo.",
+      "Vorrei un tavolo grande.",
+      "Vorrei pagare il tavolo.",
+      "Vorrei cambiare tavolo."
+    ],
+    "correct": "Vorrei prenotare un tavolo.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "आप कैसे हैं?",
+    "lang": "hi",
+    "answers": [
+      "Dove vai?",
+      "Come ti chiami?",
+      "Come sta?",
+      "Quanti anni hai?"
+    ],
+    "correct": "Come sta?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "स्टेशन कहाँ है?",
+    "lang": "hi",
+    "answers": [
+      "Dov'è la farmacia?",
+      "Dov'è la stazione?",
+      "Quanto costa?",
+      "Che ore sono?"
+    ],
+    "correct": "Dov'è la stazione?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे एक कॉफी चाहिए, कृपया।",
+    "lang": "hi",
+    "answers": [
+      "Il conto, per favore.",
+      "Ho bisogno di aiuto.",
+      "Dov'è il bagno?",
+      "Vorrei un caffè, per favore."
+    ],
+    "correct": "Vorrei un caffè, per favore.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "अभी कितने बजे हैं?",
+    "lang": "hi",
+    "answers": [
+      "Dove sei?",
+      "Che giorno è?",
+      "Che ore sono?",
+      "Quanto costa?"
+    ],
+    "correct": "Che ore sono?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे मदद चाहिए।",
+    "lang": "hi",
+    "answers": [
+      "Ho bisogno di aiuto.",
+      "Ho bisogno di acqua.",
+      "Voglio dormire.",
+      "Posso entrare?"
+    ],
+    "correct": "Ho bisogno di aiuto.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "आप कहाँ रहते हैं?",
+    "lang": "hi",
+    "answers": [
+      "Dove sei?",
+      "Dove lavori?",
+      "Dove vai?",
+      "Dove abiti?"
+    ],
+    "correct": "Dove abiti?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मैं रोम में रहता हूँ।",
+    "lang": "hi",
+    "answers": [
+      "Sono di Roma.",
+      "Vado a Roma.",
+      "Abito a Roma.",
+      "Lavoro a Roma."
+    ],
+    "correct": "Abito a Roma.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "आपकी उम्र कितनी है?",
+    "lang": "hi",
+    "answers": [
+      "Come stai?",
+      "Come ti chiami?",
+      "Quanti anni hai?",
+      "Dove abiti?"
+    ],
+    "correct": "Quanti anni hai?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मैं इतालवी सीख रहा हूँ।",
+    "lang": "hi",
+    "answers": [
+      "Parlo italiano bene.",
+      "Sto imparando l'italiano.",
+      "Insegno italiano.",
+      "Ho studiato italiano."
+    ],
+    "correct": "Sto imparando l'italiano.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "क्या आप दोहरा सकते हैं, कृपया?",
+    "lang": "hi",
+    "answers": [
+      "Può parlare?",
+      "Può ripetere, per favore?",
+      "Può venire?",
+      "Può aspettare?"
+    ],
+    "correct": "Può ripetere, per favore?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे नहीं पता।",
+    "lang": "hi",
+    "answers": [
+      "Non capisco.",
+      "Non lo so.",
+      "Non posso.",
+      "Non voglio."
+    ],
+    "correct": "Non lo so.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मैं फार्मेसी ढूँढ रहा हूँ।",
+    "lang": "hi",
+    "answers": [
+      "Sto cercando il ristorante.",
+      "Sto cercando la farmacia.",
+      "Cerco la stazione.",
+      "Vado in farmacia."
+    ],
+    "correct": "Sto cercando la farmacia.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "ट्रेन आठ बजे चलती है।",
+    "lang": "hi",
+    "answers": [
+      "Il treno parte alle otto.",
+      "Il treno arriva alle otto.",
+      "Il treno è alle otto.",
+      "Il treno costa otto euro."
+    ],
+    "correct": "Il treno parte alle otto.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मेरे पास एक आरक्षण है।",
+    "lang": "hi",
+    "answers": [
+      "Ho una prenotazione.",
+      "Ho un biglietto.",
+      "Ho una domanda.",
+      "Ho un problema."
+    ],
+    "correct": "Ho una prenotazione.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "क्या आप धीरे बोल सकते हैं?",
+    "lang": "hi",
+    "answers": [
+      "Può scriverlo?",
+      "Può parlare più forte?",
+      "Può ascoltarmi?",
+      "Può parlare più lentamente?"
+    ],
+    "correct": "Può parlare più lentamente?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे यह शहर पसंद है।",
+    "lang": "hi",
+    "answers": [
+      "Conosco questa città.",
+      "Mi manca questa città.",
+      "Visito questa città.",
+      "Mi piace questa città."
+    ],
+    "correct": "Mi piace questa città.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "आप क्या काम करते हैं?",
+    "lang": "hi",
+    "answers": [
+      "Quando lavori?",
+      "Dove lavori?",
+      "Che lavoro fai?",
+      "Perché lavori?"
+    ],
+    "correct": "Che lavoro fai?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मैं ऑफिस में काम करता हूँ।",
+    "lang": "hi",
+    "answers": [
+      "Vado in un ufficio.",
+      "Studio in un ufficio.",
+      "Vivo in un ufficio.",
+      "Lavoro in un ufficio."
+    ],
+    "correct": "Lavoro in un ufficio.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "आज बारिश हो रही है।",
+    "lang": "hi",
+    "answers": [
+      "Oggi nevica.",
+      "Oggi fa caldo.",
+      "Oggi piove.",
+      "Oggi è bello."
+    ],
+    "correct": "Oggi piove.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे पढ़ाई करनी है।",
+    "lang": "hi",
+    "answers": [
+      "Posso studiare.",
+      "Devo studiare.",
+      "Voglio studiare.",
+      "Sto studiando."
+    ],
+    "correct": "Devo studiare.",
+    "topic": "frasi"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "If I had more time, I would travel across Italy.",
+    "lang": "en",
+    "answers": [
+      "Se ho tempo, visito l'Italia.",
+      "Se avessi più tempo, viaggerei per tutta l'Italia.",
+      "Avevo più tempo per un viaggio.",
+      "Vorrei viaggiare in Italia domani."
+    ],
+    "correct": "Se avessi più tempo, viaggerei per tutta l'Italia.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Although it was raining, we decided to go out.",
+    "lang": "en",
+    "answers": [
+      "Anche se pioveva, abbiamo deciso di uscire.",
+      "Pioveva e siamo rimasti a casa.",
+      "Quando piove, usciamo.",
+      "Usciremo se smette di piovere."
+    ],
+    "correct": "Anche se pioveva, abbiamo deciso di uscire.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I have been studying Italian for two years.",
+    "lang": "en",
+    "answers": [
+      "Studio italiano da due anni.",
+      "Ho studiato italiano per due anni.",
+      "Insegnerò italiano per due anni.",
+      "Studio italiano da due mesi."
+    ],
+    "correct": "Studio italiano da due anni.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I wish I could speak Italian fluently.",
+    "lang": "en",
+    "answers": [
+      "Vorrei parlare italiano fluentemente.",
+      "Parlo italiano fluentemente.",
+      "Volevo parlare italiano domani.",
+      "Devo parlare italiano fluentemente."
+    ],
+    "correct": "Vorrei parlare italiano fluentemente.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "By the time we arrived, the train had already left.",
+    "lang": "en",
+    "answers": [
+      "Il treno partirà quando arriviamo.",
+      "Quando arriviamo, il treno parte.",
+      "Quando siamo arrivati, il treno era già partito.",
+      "Siamo arrivati e il treno parte."
+    ],
+    "correct": "Quando siamo arrivati, il treno era già partito.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "If you had told me, I would have helped you.",
+    "lang": "en",
+    "answers": [
+      "Se me lo dici, ti aiuto.",
+      "Se me l'avessi detto, ti avrei aiutato.",
+      "Se me lo dicevi, ti aiuto.",
+      "Se me l'hai detto, ti aiuterei."
+    ],
+    "correct": "Se me l'avessi detto, ti avrei aiutato.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am used to waking up early.",
+    "lang": "en",
+    "answers": [
+      "Sono abituato a svegliarmi presto.",
+      "Mi sveglio presto ogni tanto.",
+      "Devo svegliarmi presto.",
+      "Preferisco svegliarmi presto."
+    ],
+    "correct": "Sono abituato a svegliarmi presto.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Despite the traffic, we arrived on time.",
+    "lang": "en",
+    "answers": [
+      "Nonostante il traffico, siamo arrivati in orario.",
+      "A causa del traffico, siamo arrivati in ritardo.",
+      "C'era traffico e siamo tornati.",
+      "Siamo arrivati in orario senza traffico."
+    ],
+    "correct": "Nonostante il traffico, siamo arrivati in orario.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "She asked me where I had bought that book.",
+    "lang": "en",
+    "answers": [
+      "Mi ha chiesto di comprare quel libro.",
+      "Mi chiede dove compro quel libro.",
+      "Mi ha chiesto dove avessi comprato quel libro.",
+      "Mi ha detto dove comprare quel libro."
+    ],
+    "correct": "Mi ha chiesto dove avessi comprato quel libro.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "As soon as I finish work, I will call you.",
+    "lang": "en",
+    "answers": [
+      "Appena finisco di lavorare, ti chiamo.",
+      "Quando finivo di lavorare, ti chiamavo.",
+      "Ho finito di lavorare e ti chiamerò ieri.",
+      "Finisco di lavorare perché ti chiamo."
+    ],
+    "correct": "Appena finisco di lavorare, ti chiamo.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "It is important that you arrive on time.",
+    "lang": "en",
+    "answers": [
+      "È importante che tu arrivavi in orario.",
+      "È importante arrivare ieri in orario.",
+      "È importante che tu arrivi in orario.",
+      "È importante che arrivi il tempo."
+    ],
+    "correct": "È importante che tu arrivi in orario.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I would have gone out, but I was too tired.",
+    "lang": "en",
+    "answers": [
+      "Sono uscito perché ero stanco.",
+      "Esco, ma ero stanco.",
+      "Sarei uscito, ma ero troppo stanco.",
+      "Uscirò ma sono troppo stanco."
+    ],
+    "correct": "Sarei uscito, ma ero troppo stanco.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The more I study, the more I understand.",
+    "lang": "en",
+    "answers": [
+      "Studio molto e capisco poco.",
+      "Più studio, più capisco.",
+      "Più studio, meno capisco.",
+      "Studio perché capisco."
+    ],
+    "correct": "Più studio, più capisco.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "We need to figure out what went wrong.",
+    "lang": "en",
+    "answers": [
+      "Dobbiamo sapere dove andare.",
+      "Dobbiamo capire cosa è andato storto.",
+      "Dobbiamo fare qualcosa di storto.",
+      "Dobbiamo capire chi è uscito."
+    ],
+    "correct": "Dobbiamo capire cosa è andato storto.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I was about to leave when you called.",
+    "lang": "en",
+    "answers": [
+      "Sono uscito quando hai chiamato.",
+      "Stavo per uscire quando hai chiamato.",
+      "Uscirò quando chiami.",
+      "Stavo chiamando quando sei uscito."
+    ],
+    "correct": "Stavo per uscire quando hai chiamato.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "No matter how hard I try, I can't remember his name.",
+    "lang": "en",
+    "answers": [
+      "Per quanto mi sforzi, non riesco a ricordare il suo nome.",
+      "Mi sforzo e ricordo il suo nome.",
+      "Non mi sforzo di ricordare il suo nome.",
+      "Ricordo il suo nome quando mi sforzo."
+    ],
+    "correct": "Per quanto mi sforzi, non riesco a ricordare il suo nome.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "She made me wait for an hour.",
+    "lang": "en",
+    "answers": [
+      "Aspetterò per un'ora.",
+      "Ho aspettato per lei un'ora.",
+      "Mi ha aspettato per un'ora.",
+      "Mi ha fatto aspettare per un'ora."
+    ],
+    "correct": "Mi ha fatto aspettare per un'ora.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I'd rather stay at home tonight.",
+    "lang": "en",
+    "answers": [
+      "Preferirei restare a casa stasera.",
+      "Preferisco uscire stasera.",
+      "Devo restare a casa stasera.",
+      "Sono rimasto a casa stasera."
+    ],
+    "correct": "Preferirei restare a casa stasera.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Provided that everything goes well, we'll leave tomorrow.",
+    "lang": "en",
+    "answers": [
+      "Se tutto va bene ieri, partiamo domani.",
+      "A condizione che vada tutto bene, partiremo domani.",
+      "Tutto va bene e partiamo domani.",
+      "Partiremo domani perché tutto va bene."
+    ],
+    "correct": "A condizione che vada tutto bene, partiremo domani.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "He speaks as if he knew everything.",
+    "lang": "en",
+    "answers": [
+      "Parlava quando sapeva tutto.",
+      "Parla perché sa tutto.",
+      "Parla e sa tutto.",
+      "Parla come se sapesse tutto."
+    ],
+    "correct": "Parla come se sapesse tutto.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "अगर मेरे पास ज़्यादा समय होता, तो मैं पूरे इटली की यात्रा करता।",
+    "lang": "hi",
+    "answers": [
+      "Se ho tempo, visito l'Italia.",
+      "Se avessi più tempo, viaggerei per tutta l'Italia.",
+      "Avevo più tempo per un viaggio.",
+      "Vorrei viaggiare in Italia domani."
+    ],
+    "correct": "Se avessi più tempo, viaggerei per tutta l'Italia.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "हालाँकि बारिश हो रही थी, हमने बाहर जाने का फैसला किया।",
+    "lang": "hi",
+    "answers": [
+      "Quando piove, usciamo.",
+      "Pioveva e siamo rimasti a casa.",
+      "Anche se pioveva, abbiamo deciso di uscire.",
+      "Usciremo se smette di piovere."
+    ],
+    "correct": "Anche se pioveva, abbiamo deciso di uscire.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मैं दो साल से इतालवी पढ़ रहा हूँ।",
+    "lang": "hi",
+    "answers": [
+      "Studio italiano da due mesi.",
+      "Ho studiato italiano per due anni.",
+      "Insegnerò italiano per due anni.",
+      "Studio italiano da due anni."
+    ],
+    "correct": "Studio italiano da due anni.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "काश मैं इतालवी धाराप्रवाह बोल पाता।",
+    "lang": "hi",
+    "answers": [
+      "Devo parlare italiano fluentemente.",
+      "Parlo italiano fluentemente.",
+      "Volevo parlare italiano domani.",
+      "Vorrei parlare italiano fluentemente."
+    ],
+    "correct": "Vorrei parlare italiano fluentemente.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "जब हम पहुँचे, ट्रेन पहले ही जा चुकी थी।",
+    "lang": "hi",
+    "answers": [
+      "Quando siamo arrivati, il treno era già partito.",
+      "Quando arriviamo, il treno parte.",
+      "Il treno partirà quando arriviamo.",
+      "Siamo arrivati e il treno parte."
+    ],
+    "correct": "Quando siamo arrivati, il treno era già partito.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "अगर तुमने मुझे बताया होता, तो मैं तुम्हारी मदद करता।",
+    "lang": "hi",
+    "answers": [
+      "Se me lo dici, ti aiuto.",
+      "Se me l'avessi detto, ti avrei aiutato.",
+      "Se me lo dicevi, ti aiuto.",
+      "Se me l'hai detto, ti aiuterei."
+    ],
+    "correct": "Se me l'avessi detto, ti avrei aiutato.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "मुझे जल्दी उठने की आदत है।",
+    "lang": "hi",
+    "answers": [
+      "Devo svegliarmi presto.",
+      "Mi sveglio presto ogni tanto.",
+      "Sono abituato a svegliarmi presto.",
+      "Preferisco svegliarmi presto."
+    ],
+    "correct": "Sono abituato a svegliarmi presto.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "ट्रैफिक के बावजूद, हम समय पर पहुँच गए।",
+    "lang": "hi",
+    "answers": [
+      "Siamo arrivati in orario senza traffico.",
+      "A causa del traffico, siamo arrivati in ritardo.",
+      "C'era traffico e siamo tornati.",
+      "Nonostante il traffico, siamo arrivati in orario."
+    ],
+    "correct": "Nonostante il traffico, siamo arrivati in orario.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "उसने मुझसे पूछा कि मैंने वह किताब कहाँ खरीदी थी।",
+    "lang": "hi",
+    "answers": [
+      "Mi ha detto dove comprare quel libro.",
+      "Mi chiede dove compro quel libro.",
+      "Mi ha chiesto di comprare quel libro.",
+      "Mi ha chiesto dove avessi comprato quel libro."
+    ],
+    "correct": "Mi ha chiesto dove avessi comprato quel libro.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'hindi all'italiano",
+    "prompt": "जैसे ही मैं काम खत्म करूँगा, तुम्हें फोन करूँगा।",
+    "lang": "hi",
+    "answers": [
+      "Quando finivo di lavorare, ti chiamavo.",
+      "Appena finisco di lavorare, ti chiamo.",
+      "Ho finito di lavorare e ti chiamerò ieri.",
+      "Finisco di lavorare perché ti chiamo."
+    ],
+    "correct": "Appena finisco di lavorare, ti chiamo.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Monday",
+    "lang": "en",
+    "answers": [
+      "Martedì",
+      "Lunedì",
+      "Mercoledì",
+      "Domenica"
+    ],
+    "correct": "Lunedì",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Tuesday",
+    "lang": "en",
+    "answers": [
+      "Martedì",
+      "Lunedì",
+      "Giovedì",
+      "Sabato"
+    ],
+    "correct": "Martedì",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Wednesday",
+    "lang": "en",
+    "answers": [
+      "Venerdì",
+      "Martedì",
+      "Mercoledì",
+      "Lunedì"
+    ],
+    "correct": "Mercoledì",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Thursday",
+    "lang": "en",
+    "answers": [
+      "Giovedì",
+      "Mercoledì",
+      "Venerdì",
+      "Sabato"
+    ],
+    "correct": "Giovedì",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Friday",
+    "lang": "en",
+    "answers": [
+      "Giovedì",
+      "Venerdì",
+      "Sabato",
+      "Domenica"
+    ],
+    "correct": "Venerdì",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Saturday",
+    "lang": "en",
+    "answers": [
+      "Domenica",
+      "Venerdì",
+      "Sabato",
+      "Lunedì"
+    ],
+    "correct": "Sabato",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Sunday",
+    "lang": "en",
+    "answers": [
+      "Domenica",
+      "Sabato",
+      "Lunedì",
+      "Venerdì"
+    ],
+    "correct": "Domenica",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "January",
+    "lang": "en",
+    "answers": [
+      "Gennaio",
+      "Febbraio",
+      "Marzo",
+      "Giugno"
+    ],
+    "correct": "Gennaio",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Summer",
+    "lang": "en",
+    "answers": [
+      "Autunno",
+      "Inverno",
+      "Primavera",
+      "Estate"
+    ],
+    "correct": "Estate",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Winter",
+    "lang": "en",
+    "answers": [
+      "Estate",
+      "Inverno",
+      "Autunno",
+      "Primavera"
+    ],
+    "correct": "Inverno",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am happy",
+    "lang": "en",
+    "answers": [
+      "Sono felice",
+      "Sono triste",
+      "Sono arrabbiato",
+      "Sono stanco"
+    ],
+    "correct": "Sono felice",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am tired",
+    "lang": "en",
+    "answers": [
+      "Sono stanco",
+      "Sono felice",
+      "Sono pronto",
+      "Sono calmo"
+    ],
+    "correct": "Sono stanco",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Left",
+    "lang": "en",
+    "answers": [
+      "Destra",
+      "Sinistra",
+      "Dritto",
+      "Vicino"
+    ],
+    "correct": "Sinistra",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Right",
+    "lang": "en",
+    "answers": [
+      "Destra",
+      "Sinistra",
+      "Dietro",
+      "Lontano"
+    ],
+    "correct": "Destra",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Street",
+    "lang": "en",
+    "answers": [
+      "Ponte",
+      "Piazza",
+      "Strada",
+      "Porta"
+    ],
+    "correct": "Strada",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Hotel",
+    "lang": "en",
+    "answers": [
+      "Hotel",
+      "Stazione",
+      "Aeroporto",
+      "Museo"
+    ],
+    "correct": "Hotel",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Restaurant",
+    "lang": "en",
+    "answers": [
+      "Banca",
+      "Farmacia",
+      "Scuola",
+      "Ristorante"
+    ],
+    "correct": "Ristorante",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Airport",
+    "lang": "en",
+    "answers": [
+      "Stazione",
+      "Aeroporto",
+      "Hotel",
+      "Mercato"
+    ],
+    "correct": "Aeroporto",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Train",
+    "lang": "en",
+    "answers": [
+      "Aereo",
+      "Autobus",
+      "Treno",
+      "Barca"
+    ],
+    "correct": "Treno",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Ticket",
+    "lang": "en",
+    "answers": [
+      "Valigia",
+      "Passaporto",
+      "Biglietto",
+      "Mappa"
+    ],
+    "correct": "Biglietto",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Open",
+    "lang": "en",
+    "answers": [
+      "Aperto",
+      "Chiuso",
+      "Pieno",
+      "Vuoto"
+    ],
+    "correct": "Aperto",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Closed",
+    "lang": "en",
+    "answers": [
+      "Nuovo",
+      "Aperto",
+      "Chiuso",
+      "Vecchio"
+    ],
+    "correct": "Chiuso",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Breakfast",
+    "lang": "en",
+    "answers": [
+      "Spuntino",
+      "Pranzo",
+      "Cena",
+      "Colazione"
+    ],
+    "correct": "Colazione",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Lunch",
+    "lang": "en",
+    "answers": [
+      "Pranzo",
+      "Colazione",
+      "Cena",
+      "Merenda"
+    ],
+    "correct": "Pranzo",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Dinner",
+    "lang": "en",
+    "answers": [
+      "Cena",
+      "Pranzo",
+      "Colazione",
+      "Merenda"
+    ],
+    "correct": "Cena",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Cheese",
+    "lang": "en",
+    "answers": [
+      "Sale",
+      "Burro",
+      "Zucchero",
+      "Formaggio"
+    ],
+    "correct": "Formaggio",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Sugar",
+    "lang": "en",
+    "answers": [
+      "Pepe",
+      "Sale",
+      "Zucchero",
+      "Farina"
+    ],
+    "correct": "Zucchero",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Salt",
+    "lang": "en",
+    "answers": [
+      "Sale",
+      "Zucchero",
+      "Olio",
+      "Pepe"
+    ],
+    "correct": "Sale",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Fish",
+    "lang": "en",
+    "answers": [
+      "Pollo",
+      "Carne",
+      "Pesce",
+      "Riso"
+    ],
+    "correct": "Pesce",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Chicken",
+    "lang": "en",
+    "answers": [
+      "Maiale",
+      "Pesce",
+      "Manzo",
+      "Pollo"
+    ],
+    "correct": "Pollo",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Fruit",
+    "lang": "en",
+    "answers": [
+      "Carne",
+      "Verdura",
+      "Frutta",
+      "Dolce"
+    ],
+    "correct": "Frutta",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Vegetables",
+    "lang": "en",
+    "answers": [
+      "Frutta",
+      "Verdure",
+      "Dolci",
+      "Bevande"
+    ],
+    "correct": "Verdure",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The table",
+    "lang": "en",
+    "answers": [
+      "La sedia",
+      "Il tavolo",
+      "La porta",
+      "La finestra"
+    ],
+    "correct": "Il tavolo",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The chair",
+    "lang": "en",
+    "answers": [
+      "Il divano",
+      "Il tavolo",
+      "Il letto",
+      "La sedia"
+    ],
+    "correct": "La sedia",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The window",
+    "lang": "en",
+    "answers": [
+      "La finestra",
+      "La porta",
+      "Il muro",
+      "Il soffitto"
+    ],
+    "correct": "La finestra",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The door",
+    "lang": "en",
+    "answers": [
+      "Il pavimento",
+      "La finestra",
+      "La scala",
+      "La porta"
+    ],
+    "correct": "La porta",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Big",
+    "lang": "en",
+    "answers": [
+      "Corto",
+      "Piccolo",
+      "Lungo",
+      "Grande"
+    ],
+    "correct": "Grande",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Small",
+    "lang": "en",
+    "answers": [
+      "Alto",
+      "Grande",
+      "Piccolo",
+      "Basso"
+    ],
+    "correct": "Piccolo",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Hot",
+    "lang": "en",
+    "answers": [
+      "Fresco",
+      "Freddo",
+      "Tiepido",
+      "Caldo"
+    ],
+    "correct": "Caldo",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "easy",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Cold",
+    "lang": "en",
+    "answers": [
+      "Caldo",
+      "Freddo",
+      "Secco",
+      "Umido"
+    ],
+    "correct": "Freddo",
+    "topic": "vocabolario"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I have been waiting for twenty minutes.",
+    "lang": "en",
+    "answers": [
+      "Ho aspettato domani.",
+      "Aspetto da venti minuti.",
+      "Aspetterò per venti minuti.",
+      "Aspettavo venti minuti fa."
+    ],
+    "correct": "Aspetto da venti minuti.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Could you give me directions to the center?",
+    "lang": "en",
+    "answers": [
+      "Può portarmi al centro?",
+      "Può indicarmi la strada per il centro?",
+      "Può venire al centro?",
+      "Può vedere il centro?"
+    ],
+    "correct": "Può indicarmi la strada per il centro?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I lost my passport.",
+    "lang": "en",
+    "answers": [
+      "Ho perso il passaporto.",
+      "Ho trovato il passaporto.",
+      "Ho il passaporto.",
+      "Ho dimenticato il passaporto a casa."
+    ],
+    "correct": "Ho perso il passaporto.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Do you have a room available?",
+    "lang": "en",
+    "answers": [
+      "Ho una camera disponibile.",
+      "Avete una camera grande?",
+      "Avete una camera disponibile?",
+      "Dov'è la camera?"
+    ],
+    "correct": "Avete una camera disponibile?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am allergic to nuts.",
+    "lang": "en",
+    "answers": [
+      "Mangio spesso noci.",
+      "Mi piacciono le noci.",
+      "Sono allergico alle noci.",
+      "Non voglio noci, grazie."
+    ],
+    "correct": "Sono allergico alle noci.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "What do you recommend?",
+    "lang": "en",
+    "answers": [
+      "Cosa mi consiglia?",
+      "Cosa vuoi?",
+      "Cosa mangi?",
+      "Cosa hai fatto?"
+    ],
+    "correct": "Cosa mi consiglia?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I will call you later.",
+    "lang": "en",
+    "answers": [
+      "Ti chiamo più tardi.",
+      "Ti ho chiamato più tardi.",
+      "Ti chiamo ieri.",
+      "Ti chiamerò prima."
+    ],
+    "correct": "Ti chiamo più tardi.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Can you help me carry this?",
+    "lang": "en",
+    "answers": [
+      "Puoi aiutarmi a portare questo?",
+      "Puoi portare questo da solo?",
+      "Puoi comprare questo?",
+      "Puoi vedere questo?"
+    ],
+    "correct": "Puoi aiutarmi a portare questo?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I have an appointment at three.",
+    "lang": "en",
+    "answers": [
+      "Ho un appuntamento alle tre.",
+      "Avevo un appuntamento ieri.",
+      "Ho un appuntamento per tre persone.",
+      "Voglio un appuntamento."
+    ],
+    "correct": "Ho un appuntamento alle tre.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Turn left at the corner.",
+    "lang": "en",
+    "answers": [
+      "Giri a sinistra all'angolo.",
+      "Giri a destra all'angolo.",
+      "Vai dritto all'angolo.",
+      "Torna indietro all'angolo."
+    ],
+    "correct": "Giri a sinistra all'angolo.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "How long does it take?",
+    "lang": "en",
+    "answers": [
+      "Quanto tempo ci vuole?",
+      "Che ore sono?",
+      "Quando parte?",
+      "Quanto costa?"
+    ],
+    "correct": "Quanto tempo ci vuole?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I feel sick.",
+    "lang": "en",
+    "answers": [
+      "Mi sento stanco.",
+      "Mi sento bene.",
+      "Mi sento male.",
+      "Mi sento felice."
+    ],
+    "correct": "Mi sento male.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Where can I buy tickets?",
+    "lang": "en",
+    "answers": [
+      "Quando compro i biglietti?",
+      "Dove sono i biglietti?",
+      "Dove posso comprare i biglietti?",
+      "Ho i biglietti."
+    ],
+    "correct": "Dove posso comprare i biglietti?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I didn't mean to bother you.",
+    "lang": "en",
+    "answers": [
+      "Non posso disturbarti.",
+      "Voglio disturbarti.",
+      "Non volevo disturbarti.",
+      "Ti ho disturbato ieri."
+    ],
+    "correct": "Non volevo disturbarti.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Could I have the menu, please?",
+    "lang": "en",
+    "answers": [
+      "Dov'è il menu?",
+      "Vorrei pagare il menu.",
+      "Potrei avere il menu, per favore?",
+      "Il menu è buono."
+    ],
+    "correct": "Potrei avere il menu, per favore?",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I am looking forward to it.",
+    "lang": "en",
+    "answers": [
+      "Non vedo l'ora.",
+      "Non ho tempo.",
+      "Non mi interessa.",
+      "Non lo ricordo."
+    ],
+    "correct": "Non vedo l'ora.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "It depends on the weather.",
+    "lang": "en",
+    "answers": [
+      "Dipende dal tempo.",
+      "Fa bel tempo.",
+      "Il tempo è brutto.",
+      "Guardo il tempo."
+    ],
+    "correct": "Dipende dal tempo.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I agree with you.",
+    "lang": "en",
+    "answers": [
+      "Penso a te.",
+      "Non sono d'accordo con te.",
+      "Sono d'accordo con te.",
+      "Parlo con te."
+    ],
+    "correct": "Sono d'accordo con te.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "That's a good idea.",
+    "lang": "en",
+    "answers": [
+      "Ho un'idea.",
+      "È una cattiva idea.",
+      "È una buona idea.",
+      "Non ho idee."
+    ],
+    "correct": "È una buona idea.",
+    "topic": "frasi"
+  },
+  {
+    "level": "medium",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I need to change my reservation.",
+    "lang": "en",
+    "answers": [
+      "Devo fare una prenotazione.",
+      "Devo cambiare la mia prenotazione.",
+      "Ho cambiato camera.",
+      "Voglio cancellare il viaggio."
+    ],
+    "correct": "Devo cambiare la mia prenotazione.",
+    "topic": "frasi"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Had I known earlier, I would have acted differently.",
+    "lang": "en",
+    "answers": [
+      "Se lo so prima, agisco diversamente.",
+      "Se l'avessi saputo prima, avrei agito diversamente.",
+      "Lo sapevo prima e ho agito diversamente.",
+      "Avrei saputo prima di agire."
+    ],
+    "correct": "Se l'avessi saputo prima, avrei agito diversamente.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "It's unlikely that he will arrive before noon.",
+    "lang": "en",
+    "answers": [
+      "È improbabile che arrivi prima di mezzogiorno.",
+      "È probabile che è arrivato prima di mezzogiorno.",
+      "Arriverà sicuramente prima di mezzogiorno.",
+      "È impossibile arrivare a mezzogiorno."
+    ],
+    "correct": "È improbabile che arrivi prima di mezzogiorno.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I suggest that you read this book.",
+    "lang": "en",
+    "answers": [
+      "Ti suggerisco che leggi ieri questo libro.",
+      "Ti suggerisco di leggere questo libro.",
+      "Ho letto il libro che mi hai suggerito.",
+      "Devi suggerirmi un libro."
+    ],
+    "correct": "Ti suggerisco di leggere questo libro.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Whatever you decide, I will support you.",
+    "lang": "en",
+    "answers": [
+      "Qualunque cosa tu decida, ti sosterrò.",
+      "Decidi quello che vuoi senza di me.",
+      "Se decidi, ti sostengo ieri.",
+      "Qualcosa hai deciso e ti sostengo."
+    ],
+    "correct": "Qualunque cosa tu decida, ti sosterrò.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "Not only did he apologize, but he also offered to help.",
+    "lang": "en",
+    "answers": [
+      "Si è scusato perché doveva aiutare.",
+      "Si è scusato ma non ha aiutato.",
+      "Non si è scusato e non ha aiutato.",
+      "Non solo si è scusato, ma si è anche offerto di aiutare."
+    ],
+    "correct": "Non solo si è scusato, ma si è anche offerto di aiutare.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "I regret not having studied harder.",
+    "lang": "en",
+    "answers": [
+      "Mi pento di aver studiato troppo.",
+      "Sono felice di aver studiato di più.",
+      "Mi pento di non aver studiato di più.",
+      "Non studio perché mi pento."
+    ],
+    "correct": "Mi pento di non aver studiato di più.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "She speaks so quickly that I can hardly understand her.",
+    "lang": "en",
+    "answers": [
+      "Non parla ma la capisco.",
+      "Parla lentamente e la capisco.",
+      "Parla veloce perché la capisco.",
+      "Parla così velocemente che faccio fatica a capirla."
+    ],
+    "correct": "Parla così velocemente che faccio fatica a capirla.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "The book, which I borrowed from the library, is fascinating.",
+    "lang": "en",
+    "answers": [
+      "Ho prestato il libro alla biblioteca.",
+      "Il libro è in biblioteca ed è noioso.",
+      "Il libro, che ho preso in prestito dalla biblioteca, è affascinante.",
+      "Il libro che ho comprato era in biblioteca."
+    ],
+    "correct": "Il libro, che ho preso in prestito dalla biblioteca, è affascinante.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "If only I had listened to your advice.",
+    "lang": "en",
+    "answers": [
+      "Ho ascoltato il tuo consiglio.",
+      "Se ascolto il tuo consiglio, va bene.",
+      "Se solo avessi ascoltato il tuo consiglio.",
+      "Ascolterò solo il tuo consiglio."
+    ],
+    "correct": "Se solo avessi ascoltato il tuo consiglio.",
+    "topic": "avanzato"
+  },
+  {
+    "level": "hard",
+    "hint": "Traduci dall'inglese all'italiano",
+    "prompt": "He denied having taken the money.",
+    "lang": "en",
+    "answers": [
+      "Nega di prendere i soldi domani.",
+      "Ha detto di aver preso i soldi.",
+      "Ha negato i soldi che ha preso.",
+      "Ha negato di aver preso i soldi."
+    ],
+    "correct": "Ha negato di aver preso i soldi.",
+    "topic": "avanzato"
+  }
 ];
 let lessons = allLessons.filter(lesson => lesson.level === "easy");
 
@@ -286,7 +3610,7 @@ function readLocalMemory() {
       color: ["honey", "cream", "gray", "white"].includes(saved.color) ? saved.color : "honey",
       chatProvider: ["openai", "gemini", "custom", "offline"].includes(saved.chatProvider)
         ? saved.chatProvider
-        : "openai",
+        : "offline",
       chatEndpoint: typeof saved.chatEndpoint === "string" ? saved.chatEndpoint.trim().slice(0, 500) : "",
       onboardingComplete: saved.onboardingComplete === true &&
         typeof saved.name === "string" && saved.name.trim().length > 0 &&
@@ -455,7 +3779,7 @@ document.querySelector("#clearMemoryButton").addEventListener("click", () => {
   memory = {
     name: "", correctAnswers: 0, lastActivity: "", goal: learningGoals[0],
     level: "easy", language: "it", color: "honey",
-    lessonLanguage: "all", chatProvider: "openai", chatEndpoint: "",
+    lessonLanguage: "all", chatProvider: "offline", chatEndpoint: "",
     onboardingComplete: false, storageWarning: false
   };
   lessons = allLessons.filter(lesson => lesson.level === memory.level);
@@ -643,6 +3967,15 @@ async function loadLessonsForPreferences() {
   }
 }
 
+function shuffleAnswers(answers) {
+  const list = [...answers];
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
 function renderLesson() {
   locked = false;
   hamster.className = "hamster walking";
@@ -659,7 +3992,7 @@ function renderLesson() {
   speechBubble.textContent = hamsterDialogues[hamsterLanguage].readyMessage;
   answerList.replaceChildren();
 
-  lesson.answers.forEach(answer => {
+  shuffleAnswers(lesson.answers).forEach(answer => {
     const button = document.createElement("button");
     button.className = "answer-button";
     button.textContent = answer;
@@ -826,7 +4159,7 @@ function getOfflineChatReply(message) {
     if (includesAny("arrivederci", "a dopo", "devo andare", "ciao ciao")) {
       return "A presto! Riposati e torna quando vuoi: terrò da parte un semino e una nuova frase per la prossima lezione.";
     }
-    return "Ti ascolto! Per ora so aiutarti con saluti, presentazioni, traduzioni e consigli per la lezione. Puoi anche chiedermi che cosa significa la frase sullo schermo.";
+    return `Ciao! Sono Hammy e ti ascolto volentieri. Scrivimi una parola o una frase da tradurre, chiedimi «come stai», «qual è il mio obiettivo» oppure «spiegami la lezione»: ti rispondo subito, anche offline. Nel frattempo puoi allenarti con le ${lessons.length} frasi del livello ${selectedLevel}.`;
   }
 
   if (hamsterLanguage === "hi") {
@@ -913,7 +4246,7 @@ function getOfflineChatReply(message) {
   if (includesAny("goodbye", "bye", "see you", "got to go")) {
     return "See you soon! Come back whenever you're ready; I'll have another Italian phrase and a sunflower seed waiting for you.";
   }
-  return "I'm listening. I can help with greetings, introductions, translations and lesson tips. You can also ask what the phrase on the screen means.";
+  return `I'm listening! I'm Hammy and I'm happy to help. Ask me to translate a word or phrase, say hello, ask about your goal or about the current lesson. Offline I can answer right away, and you can practise with ${lessons.length} phrases at the ${selectedLevel} level.`;
 }
 
 function addChatMessage(text, role) {
@@ -1027,9 +4360,13 @@ async function sendChatMessage(rawMessage) {
     speak(reply, hamsterDialogues[hamsterLanguage].locale);
   } catch (error) {
     console.error("La risposta online di Hammy non è riuscita:", error);
-    chatStatus.textContent = error instanceof Error
-      ? error.message
-      : "Non riesco a ricevere una risposta dal backend IA.";
+    const fallback = getOfflineChatReply(message);
+    addChatMessage(fallback, "hamster");
+    chatHistory.push({ role: "assistant", content: fallback });
+    chatHistory = chatHistory.slice(-12);
+    const reason = error instanceof Error ? error.message : "Non riesco a raggiungere il backend IA.";
+    chatStatus.textContent = reason + " Ti rispondo in modalità offline.";
+    speak(fallback, hamsterDialogues[hamsterLanguage].locale);
   } finally {
     setChatBusy(false);
   }
@@ -1202,7 +4539,7 @@ function renderQuizQuestion() {
   answers.className = "game-answers";
   gameContent.append(status, hint, prompt, answers);
 
-  lesson.answers.forEach(answer => {
+  shuffleAnswers(lesson.answers).forEach(answer => {
     const button = makeButton(answer, "answer-button game-answer", () => {
       if (quizLocked) return;
       quizLocked = true;
@@ -1285,7 +4622,7 @@ function renderListeningQuestion() {
   answers.className = "game-answers";
   gameContent.replaceChildren(status, hint, prompt, replay, answers);
 
-  lesson.answers.forEach(answer => {
+  shuffleAnswers(lesson.answers).forEach(answer => {
     const button = makeButton(answer, "answer-button game-answer", () => {
       if (listeningLocked) return;
       listeningLocked = true;
