@@ -9,57 +9,182 @@
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
     <link rel="manifest" href="manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="icon.svg" />
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+    <link rel="stylesheet" href="styles.css?v=28" />
   </head>
   <body>
     <main class="app-shell">
-      <header class="topbar">
-        <button class="icon-button" id="soundButton" aria-label="Attiva o disattiva audio">🔊</button>
-        <div class="progress-wrap" aria-label="Progresso della lezione">
-          <span id="progressLabel">1 / 10</span>
-          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
-        </div>
-        <button class="icon-button" id="resetButton" aria-label="Ricomincia">↻</button>
-      </header>
+      <section class="home-screen" id="homeScreen">
+        <header class="home-header">
+          <p class="home-eyebrow">IMPARA GIOCANDO</p>
+          <div class="home-mascot" aria-hidden="true">🐹</div>
+          <h1>Hamster Italiano</h1>
+          <p id="homeGreeting">Impara l’italiano con Hammy: scegli le tue preferenze e comincia quando vuoi.</p>
+        </header>
 
-      <section class="lesson-card" aria-live="polite">
-        <p id="promptHint" class="prompt-hint">Traduci dall'hindi all'italiano</p>
-        <h1 id="promptText" lang="hi">नमस्ते</h1>
-        <div class="answer-list" id="answerList"></div>
+        <section class="home-settings" aria-labelledby="settingsTitle">
+          <h2 id="settingsTitle">Personalizza la tua esperienza</h2>
+          <p class="home-help">L’italiano è la lingua da imparare. Scegli la lingua di Hammy, il suo colore e il livello.</p>
+          <div class="home-settings-grid">
+            <label class="lesson-control" for="lessonLevel">
+              <span>Livello</span>
+              <select id="lessonLevel">
+                <option value="easy">Facile</option>
+                <option value="medium">Medio</option>
+                <option value="hard">Difficile</option>
+              </select>
+            </label>
+            <label class="lesson-control" for="lessonSourceLanguage">
+              <span>La lingua che conosci</span>
+              <select id="lessonSourceLanguage">
+                <option value="all">🌐 Tutte</option>
+              </select>
+            </label>
+            <label class="lesson-control" for="hamsterLanguage">
+              <span>Lingua di Hammy</span>
+              <select id="hamsterLanguage">
+                <option value="it">Italiano</option>
+                <option value="hi">हिन्दी</option>
+                <option value="en">English</option>
+              </select>
+            </label>
+            <label class="lesson-control" for="hamsterColor">
+              <span>Colore del criceto</span>
+              <select id="hamsterColor">
+                <option value="honey">Miele</option>
+                <option value="cream">Crema</option>
+                <option value="gray">Grigio</option>
+                <option value="white">Bianco</option>
+              </select>
+            </label>
+            <label class="lesson-control" for="chatProviderSelect">
+              <span>Conversazione con Hammy</span>
+              <select id="chatProviderSelect">
+                <option value="openai">IA online · OpenAI</option>
+                <option value="gemini">IA online · Gemini</option>
+                <option value="custom">IA online · endpoint personale</option>
+                <option value="offline">Offline · risposte preparate</option>
+              </select>
+            </label>
+            <label class="lesson-control" for="chatEndpointInput">
+              <span>URL del backend sicuro</span>
+              <input id="chatEndpointInput" type="url" inputmode="url" autocomplete="url" placeholder="https://…workers.dev" />
+            </label>
+          </div>
+          <p class="home-help" id="lessonLanguageStatus" aria-live="polite"></p>
+          <p class="home-help">Con l'IA online, inserisci qui l'URL del backend: non mettere chiavi o password nell'app. I messaggi inviati all'IA vengono trasmessi al provider selezionato.</p>
+          <label class="goal-label" for="learningGoalSelect">
+            <span>Cosa vuoi imparare?</span>
+            <select id="learningGoalSelect">
+              <option value="Parole e vocaboli">Parole e vocaboli</option>
+              <option value="Frasi utili per tutti i giorni">Frasi utili per tutti i giorni</option>
+              <option value="Conversazione in italiano">Conversazione in italiano</option>
+              <option value="Parole per parlare di anime">Parole per parlare di anime</option>
+            </select>
+          </label>
+        </section>
+
+        <section class="home-memory" aria-labelledby="memoryTitle">
+          <h2 id="memoryTitle">Hammy si ricorda di te</h2>
+          <p class="home-help">Salva il tuo nome e i progressi per ritrovarli sullo stesso dispositivo.</p>
+          <label class="memory-label" for="userNameInput">Come ti chiami?</label>
+          <div class="memory-input-row">
+            <input id="userNameInput" maxlength="24" autocomplete="given-name" placeholder="Scrivi il tuo nome" />
+            <button id="saveNameButton" type="button">Salva</button>
+          </div>
+          <p class="memory-summary" id="memorySummary" aria-live="polite"></p>
+          <p class="memory-status" id="memoryStatus" aria-live="polite"></p>
+          <button class="memory-clear" id="clearMemoryButton" type="button">Cancella memoria e preferenze</button>
+        </section>
+
+        <button class="home-start" id="startLessonButton" type="button">Inizia a imparare <span aria-hidden="true">→</span></button>
+
+        <section class="home-shortcuts" aria-label="Altre attività">
+          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Scarica i libri</strong><small>Racconti da leggere offline</small></button>
+          <button class="home-shortcut" id="homeChatButton" type="button"><span>💬</span><strong>Parla e chatta</strong><small>Scrivi o usa il microfono</small></button>
+          <button class="home-shortcut" id="homeGamesButton" type="button"><span>🎮</span><strong>Mini-giochi</strong><small>Allena le parole con i giochi</small></button>
+        </section>
+
+        <button class="install-button" id="installButton" type="button" hidden>Installa l'app</button>
       </section>
 
-      <section class="stage" id="stage">
-        <div class="speech-bubble" id="speechBubble">Scegli la risposta!</div>
-        <div class="hamster" id="hamster" role="img" aria-label="Criceto mascotte">
-          <div class="ear ear-left"></div>
-          <div class="ear ear-right"></div>
-          <div class="face">
-            <div class="eye eye-left"></div>
-            <div class="eye eye-right"></div>
-            <div class="cheek cheek-left"></div>
-            <div class="cheek cheek-right"></div>
-            <div class="snout">
-              <div class="nose"></div>
-              <div class="mouth"></div>
+      <section class="lesson-screen" id="lessonScreen" hidden>
+        <header class="topbar">
+          <button class="icon-button" id="homeButton" aria-label="Torna alla home">⌂</button>
+          <div class="progress-wrap" aria-label="Progresso della lezione">
+            <span id="progressLabel">1 / 10</span>
+            <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          </div>
+          <button class="icon-button" id="soundButton" aria-label="Attiva o disattiva audio">🔊</button>
+          <button class="icon-button" id="resetButton" aria-label="Ricomincia">↻</button>
+        </header>
+
+        <section class="lesson-card" aria-live="polite">
+          <p id="promptHint" class="prompt-hint">Traduci dall'hindi all'italiano</p>
+          <h1 id="promptText" lang="hi">नमस्ते</h1>
+          <div class="answer-list" id="answerList"></div>
+        </section>
+
+        <section class="stage" id="stage">
+          <div class="speech-bubble" id="speechBubble">Scegli la risposta!</div>
+          <div class="meadow-seeds" aria-hidden="true">
+            <span class="meadow-seed seed-one"></span>
+            <span class="meadow-seed seed-two" hidden></span>
+            <span class="meadow-seed seed-three" hidden></span>
+            <span class="meadow-seed seed-four" hidden></span>
+          </div>
+          <div class="hamster-roamer" id="hamsterRoamer">
+            <div class="hamster-roamer-scale">
+              <button class="hamster walking" id="hamster" type="button" aria-label="Tocca per parlare con Hammy e ascoltare una battuta">
+                <div class="ear ear-left"></div>
+                <div class="ear ear-right"></div>
+                <div class="body"></div>
+                <div class="paw paw-back-left"></div>
+                <div class="paw paw-back-right"></div>
+                <div class="paw paw-front-left"></div>
+                <div class="paw paw-front-right"></div>
+                <div class="face">
+                  <div class="tuft"></div>
+                  <div class="eye eye-left"></div>
+                  <div class="eye eye-right"></div>
+                  <div class="cheek cheek-left"></div>
+                  <div class="cheek cheek-right"></div>
+                  <div class="snout">
+                    <div class="nose"></div>
+                    <div class="mouth"></div>
+                  </div>
+                </div>
+              </button>
             </div>
           </div>
-          <div class="paw paw-left"></div>
-          <div class="paw paw-right"></div>
-          <div class="body"></div>
-        </div>
-        <div class="ground"></div>
-      </section>
+        </section>
 
-      <div class="bottom-actions">
-        <button class="mic-button" id="micButton" aria-label="Rispondi parlando">
-          <span class="mic-icon">🎙️</span>
-          <span id="micLabel">Parla</span>
-        </button>
-        <button class="games-button" id="gamesButton">🎮 Mini-giochi</button>
-      </div>
-      <button class="install-button" id="installButton" type="button" hidden>Installa l'app</button>
+        <div class="bottom-actions">
+          <button class="games-button" id="chatButton" aria-label="Parla e chatta con Hammy">💬 Parla e chatta</button>
+          <button class="games-button" id="gamesButton" aria-label="Mini-giochi">🎮 Giochi</button>
+        </div>
+      </section>
     </main>
+
+    <dialog class="onboarding-dialog" id="onboardingDialog" aria-labelledby="onboardingTitle">
+      <form class="onboarding-panel" id="onboardingForm">
+        <div class="home-mascot" aria-hidden="true">🐹</div>
+        <h2 id="onboardingTitle">Ciao! Come ti chiami?</h2>
+        <p>Hammy userà il tuo nome e saprà da dove iniziare per aiutarti con l’italiano.</p>
+        <label class="memory-label" for="onboardingName">Il tuo nome</label>
+        <input id="onboardingName" maxlength="24" autocomplete="given-name" placeholder="Scrivi il tuo nome" required />
+        <label class="memory-label" for="onboardingGoal">Cosa vuoi imparare?</label>
+        <select id="onboardingGoal" required>
+          <option value="Parole e vocaboli">Parole e vocaboli</option>
+          <option value="Frasi utili per tutti i giorni">Frasi utili per tutti i giorni</option>
+          <option value="Conversazione in italiano">Conversazione in italiano</option>
+          <option value="Parole per parlare di anime">Parole per parlare di anime</option>
+        </select>
+        <p class="onboarding-note">Hammy usa lezioni e risposte preparate offline su questi argomenti; non salva i messaggi della chat. Nome e progressi restano su questo dispositivo.</p>
+        <p class="memory-status" id="onboardingStatus" aria-live="polite"></p>
+        <button class="home-start" type="submit">Inizia con Hammy <span aria-hidden="true">→</span></button>
+      </form>
+    </dialog>
 
     <dialog class="games-dialog" id="gameDialog">
       <div class="games-panel">
@@ -85,6 +210,37 @@
       </div>
     </dialog>
 
+    <dialog class="chat-dialog" id="chatDialog" aria-labelledby="chatTitle">
+      <section class="chat-panel">
+        <header class="games-header">
+          <h2 id="chatTitle">Parla e chatta con Hammy</h2>
+          <button class="icon-button close-game" id="closeChatButton" type="button" aria-label="Chiudi chat">×</button>
+        </header>
+        <p class="chat-note">La lingua di Hammy e il servizio di conversazione si scelgono dalla home. Con l'IA online il testo viene inviato al backend e al provider selezionato; non inserire dati personali. In modalità Offline le risposte restano preparate nell'app. Il riconoscimento vocale dipende dal browser e può richiedere internet.</p>
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+        <form class="chat-compose" id="chatForm">
+          <label class="visually-hidden" for="chatInput">Scrivi al criceto</label>
+          <input id="chatInput" name="message" maxlength="300" autocomplete="off" placeholder="Scrivi al criceto…" required />
+          <button class="chat-send" type="submit">Invia</button>
+          <button class="chat-mic" id="chatMicButton" type="button" aria-label="Parla al criceto">🎙️</button>
+        </form>
+        <p class="chat-status" id="chatStatus" aria-live="polite"></p>
+      </section>
+    </dialog>
+
+    <dialog class="books-dialog" id="booksDialog" aria-labelledby="booksTitle">
+      <section class="books-panel">
+        <header class="games-header">
+          <h2 id="booksTitle">Letture facili</h2>
+          <button class="icon-button close-game" id="closeBooksButton" type="button" aria-label="Chiudi biblioteca">×</button>
+        </header>
+        <p class="books-intro">Racconti originali per giovani lettori (12–17 anni), in italiano facile con traduzione inglese e hindi. Scarica un file HTML e leggilo anche senza connessione.</p>
+        <div class="book-list" id="bookList"></div>
+        <p class="chat-status" id="booksStatus" aria-live="polite"></p>
+      </section>
+    </dialog>
+
+    <script src="books.js"></script>
     <script src="app.js"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {

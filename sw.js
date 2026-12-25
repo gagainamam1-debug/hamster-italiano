@@ -1,11 +1,15 @@
-const CACHE_NAME = "hamster-italiano-v2";
+const CACHE_NAME = "hamster-italiano-v28";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./styles.css",
+  "./styles.css?v=28",
+  "./books.js",
   "./app.js",
   "./manifest.webmanifest",
-  "./icon.svg"
+  "./icon.svg",
+  "./icon-192.png",
+  "./icon-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", event => {
