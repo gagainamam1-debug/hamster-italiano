@@ -10,7 +10,7 @@
     <title>Hamster Italiano</title>
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=32" />
+    <link rel="stylesheet" href="styles.css?v=33" />
   </head>
   <body>
     <main class="app-shell">
@@ -239,15 +239,22 @@
 
     <dialog class="chat-dialog" id="chatDialog" aria-labelledby="chatTitle">
       <section class="chat-panel">
-        <header class="games-header">
-          <h2 id="chatTitle">Parla e chatta con Hammy</h2>
+        <header class="games-header chat-header">
+          <div class="chat-heading">
+            <span class="chat-avatar" aria-hidden="true">🐹</span>
+            <div>
+              <h2 id="chatTitle">Parla e chiedi a Hammy</h2>
+              <p class="chat-subtitle" id="chatModeLabel">Offline · risposte pronte</p>
+            </div>
+          </div>
           <button class="icon-button close-game" id="closeChatButton" type="button" aria-label="Chiudi chat">×</button>
         </header>
-        <p class="chat-note">La lingua di Hammy e il servizio di conversazione si scelgono dalla home. Con l'IA online il testo viene inviato al backend e al provider selezionato; non inserire dati personali. In modalità Offline le risposte restano preparate nell'app. Il riconoscimento vocale dipende dal browser e può richiedere internet.</p>
+        <p class="chat-note">In modalità Offline le risposte sono preparate nell'app. Con l'IA online i messaggi vengono inviati al backend e al provider selezionato: non inserire dati personali. Il microfono dipende dal browser.</p>
         <div class="chat-messages" id="chatMessages" role="log" aria-live="polite"></div>
+        <div class="chat-suggestions" id="chatSuggestions" aria-label="Risposte rapide"></div>
         <form class="chat-compose" id="chatForm">
           <label class="visually-hidden" for="chatInput">Scrivi al criceto</label>
-          <input id="chatInput" name="message" maxlength="300" autocomplete="off" placeholder="Scrivi al criceto…" required />
+          <input id="chatInput" name="message" maxlength="300" autocomplete="off" placeholder="Scrivi a Hammy…" required />
           <button class="chat-send" type="submit">Invia</button>
           <button class="chat-mic" id="chatMicButton" type="button" aria-label="Parla al criceto">🎙️</button>
         </form>
@@ -267,8 +274,8 @@
       </section>
     </dialog>
 
-    <script src="books.js?v=32"></script>
-    <script src="app.js?v=32"></script>
+    <script src="books.js?v=33"></script>
+    <script src="app.js?v=33"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {

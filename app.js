@@ -3527,6 +3527,8 @@ const chatForm = document.querySelector("#chatForm");
 const chatInput = document.querySelector("#chatInput");
 const chatMicButton = document.querySelector("#chatMicButton");
 const chatStatus = document.querySelector("#chatStatus");
+const chatSuggestions = document.querySelector("#chatSuggestions");
+const chatModeLabel = document.querySelector("#chatModeLabel");
 const chatProviderSelect = document.querySelector("#chatProviderSelect");
 const chatEndpointInput = document.querySelector("#chatEndpointInput");
 const booksDialog = document.querySelector("#booksDialog");
@@ -3627,6 +3629,9 @@ let hamsterLanguage = hamsterLanguageSelect.value;
 let activeChatRecognition;
 let chatHistory = [];
 let chatSending = false;
+let chatQuiz = null;
+let chatDictionaryCache = null;
+let chatLastWordIndex = -1;
 let memory = readLocalMemory();
 lessonLevelSelect.value = memory.level;
 hamsterLanguageSelect.value = memory.language;
@@ -3969,7 +3974,11 @@ function setHamsterLanguage(language) {
   saveLocalMemory();
   hamsterLanguageSelect.value = language;
   speechBubble.textContent = hamsterDialogues[language].readyMessage;
-  if (chatDialog.open) updateChatVoiceStatus();
+  if (chatDialog.open) {
+    updateChatVoiceStatus();
+    updateChatModeLabel();
+    renderChatSuggestions();
+  }
 }
 
 hamsterColorSelect.addEventListener("change", () => {
@@ -4300,10 +4309,254 @@ function speak(text, locale = "it-IT") {
   window.speechSynthesis.speak(utterance);
 }
 
+function chatNormalize(text) {
+  return String(text || "")
+    .toLocaleLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[’'`]/g, " ")
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+const chatStopWords = new Set([
+  "il", "lo", "la", "i", "gli", "le", "un", "uno", "una", "di", "a", "da", "in", "con", "su", "per", "tra", "fra",
+  "e", "o", "che", "cosa", "come", "si", "dice", "scrive", "significa", "vuol", "dire", "traduci", "traduzione",
+  "parola", "parole", "frase", "frasi", "italiano", "italiana", "inglese", "hindi", "favore", "dimmi", "sai",
+  "the", "an", "to", "of", "is", "are", "what", "does", "do", "mean", "means", "how", "say", "you", "your",
+  "it", "and", "or", "please", "word", "words", "phrase", "italian", "english", "translate", "translation",
+  "meaning", "tell", "me",
+  "है", "हैं", "का", "की", "के", "को", "में", "से", "और", "क्या", "कैसे", "बताओ", "कृपया", "शब्द", "इतालवी",
+  "इतालियन", "अंग्रेज़ी", "हिंदी", "मतलब", "अर्थ", "अनुवाद", "वाक्य"
+]);
+
+const chatQuestionPhrases = [
+  "come si dice", "come si scrive", "come si traduce", "come si pronuncia",
+  "che cosa significa", "cosa significa", "che significa", "cosa vuol dire", "che vuol dire",
+  "come si chiama", "in italiano", "in inglese", "in hindi", "per favore", "dimmi", "scusa", "hammy",
+  "how do you say", "how to say", "what does", "what is the meaning of", "what is the meaning",
+  "what s the meaning of", "translate", "translation", "meaning of", "meaning", "in italian",
+  "in english", "in hindi", "please",
+  "क्या मतलब", "क्या अर्थ", "कैसे कहते", "कैसे बोलते", "इतालवी में", "अंग्रेज़ी में", "हिंदी में",
+  "अनुवाद", "मतलब", "बताओ", "कृपया", "क्या है"
+].map(chatNormalize).filter(Boolean).sort((a, b) => b.length - a.length);
+
+const chatTranslatePhrases = [
+  "come si dice", "come si scrive", "come si traduce", "come si pronuncia",
+  "cosa significa", "che cosa significa", "che significa", "cosa vuol dire", "che vuol dire",
+  "significa", "significato", "traduci", "traduzione", "tradurre",
+  "in italiano", "in inglese", "in hindi",
+  "how do you say", "how to say", "what does", "what is the meaning", "meaning of",
+  "translate", "translation", "in italian", "in english", "in hindi",
+  "क्या मतलब", "क्या अर्थ", "कैसे कहते", "कैसे बोलते", "अनुवाद", "मतलब", "इतालवी में", "अंग्रेज़ी में", "हिंदी में"
+].map(chatNormalize).filter(Boolean);
+
+function chatStripQuestionWords(normalized) {
+  let result = ` ${normalized} `;
+  chatQuestionPhrases.forEach(phrase => {
+    const needle = ` ${phrase} `;
+    while (result.includes(needle)) result = result.replace(needle, " ");
+  });
+  return result.replace(/\s+/g, " ").trim();
+}
+
+function buildChatDictionary() {
+  if (chatDictionaryCache) return chatDictionaryCache;
+  const entries = [];
+  const byItalian = new Map();
+  const add = (italian, english, hindi) => {
+    const it = italian ? String(italian).trim() : "";
+    const itKey = chatNormalize(it);
+    if (!itKey) return;
+    let entry = byItalian.get(itKey);
+    if (!entry) {
+      entry = { it, en: "", hi: "", keys: [] };
+      byItalian.set(itKey, entry);
+      entries.push(entry);
+    }
+    if (!entry.en && english) entry.en = String(english).trim();
+    if (!entry.hi && hindi) entry.hi = String(hindi).trim();
+  };
+  allLessons.forEach(lesson => {
+    if (lesson.lang === "hi") add(lesson.correct, "", lesson.prompt);
+    else add(lesson.correct, lesson.prompt, "");
+  });
+  if (typeof hamsterBooks !== "undefined" && Array.isArray(hamsterBooks)) {
+    hamsterBooks.forEach(book => {
+      (book.vocabulary || []).forEach(word => add(word.italian, word.english, word.hindi));
+    });
+  }
+  const map = new Map();
+  entries.forEach(entry => {
+    entry.keys = [entry.it, entry.en, entry.hi].map(chatNormalize).filter(Boolean);
+    entry.keys.forEach(key => {
+      if (!map.has(key)) map.set(key, entry);
+    });
+  });
+  chatDictionaryCache = { entries, map };
+  return chatDictionaryCache;
+}
+
+function findChatDictionaryEntry(message) {
+  const { entries, map } = buildChatDictionary();
+  const normalized = chatNormalize(message);
+  if (!normalized) return null;
+  const stripped = chatStripQuestionWords(normalized);
+  const bases = [stripped, normalized].filter(Boolean);
+  const tokens = [];
+  bases.forEach(base => {
+    base.split(" ").forEach(token => {
+      if (token.length >= 3 && !chatStopWords.has(token) && !tokens.includes(token)) tokens.push(token);
+    });
+  });
+  tokens.sort((a, b) => b.length - a.length);
+  for (const candidate of [...bases, ...tokens]) {
+    if (map.has(candidate)) return map.get(candidate);
+  }
+  const tokenSet = new Set(bases.flatMap(base => base.split(" ")));
+  if (!tokenSet.size || tokenSet.size > 7) return null;
+  let best = null;
+  entries.forEach(entry => {
+    entry.keys.forEach(key => {
+      const keyTokens = key.split(" ").filter(Boolean);
+      if (!keyTokens.length || keyTokens.length > 4) return;
+      const meaningful = keyTokens.filter(token => token.length >= 3 && !chatStopWords.has(token));
+      if (!meaningful.length) return;
+      if (!keyTokens.every(token => tokenSet.has(token))) return;
+      const score = meaningful.length * 10 - keyTokens.length;
+      if (!best || score > best.score) best = { entry, score };
+    });
+  });
+  return best ? best.entry : null;
+}
+
+function getChatTranslationReply(entry) {
+  if (hamsterLanguage === "it") {
+    const pieces = [];
+    if (entry.en) pieces.push(`in inglese «${entry.en}»`);
+    if (entry.hi) pieces.push(`in hindi «${entry.hi}»`);
+    return pieces.length
+      ? `«${entry.it}» ${pieces.join(" e ")}. Prova a ripeterlo ad alta voce e poi usalo in una frase!`
+      : `«${entry.it}» è una parola italiana. Prova a usarla in una frase!`;
+  }
+  if (hamsterLanguage === "hi") {
+    const pieces = [];
+    if (entry.en) pieces.push(`अंग्रेज़ी में «${entry.en}»`);
+    if (entry.hi) pieces.push(`हिंदी में «${entry.hi}»`);
+    return pieces.length
+      ? `«${entry.it}» (इतालवी) · ${pieces.join(" · ")}। इसे ज़ोर से दोहराओ और फिर एक वाक्य में इस्तेमाल करो!`
+      : `«${entry.it}» एक इतालवी शब्द है। इसे एक वाक्य में इस्तेमाल करके देखो!`;
+  }
+  const pieces = [];
+  if (entry.en) pieces.push(`English: “${entry.en}”`);
+  if (entry.hi) pieces.push(`Hindi: “${entry.hi}”`);
+  return pieces.length
+    ? `Italian: “${entry.it}” · ${pieces.join(" · ")}. Try saying it aloud, then use it in a sentence!`
+    : `“${entry.it}” is an Italian word. Try using it in a sentence!`;
+}
+
+function getChatNotFoundReply(message) {
+  const candidate = chatStripQuestionWords(chatNormalize(message)).slice(0, 40);
+  if (hamsterLanguage === "hi") {
+    return candidate
+      ? `«${candidate}» मुझे पाठों और किताबों के शब्दों में नहीं मिला। «पानी» या «बिल्ली» जैसा आसान शब्द आज़माओ, या «नया शब्द सिखाओ» लिखो!`
+      : `वह शब्द मुझे पाठों और किताबों में नहीं मिला। «पानी» या «बिल्ली» जैसा आसान शब्द आज़माओ, या «नया शब्द सिखाओ» लिखो!`;
+  }
+  if (hamsterLanguage === "en") {
+    return candidate
+      ? `I couldn't find “${candidate}” among the words in the lessons and books. Try an easy word like “gatto”, “acqua” or “grazie”, or say “teach me a word”!`
+      : `I couldn't find that word in the lessons and books. Try an easy word like “gatto”, “acqua” or “grazie”, or say “teach me a word”!`;
+  }
+  return candidate
+    ? `Non ho trovato «${candidate}» tra le parole delle lezioni e dei libri. Prova con una parola semplice come «gatto», «acqua» o «grazie», oppure chiedimi «insegnami una parola»!`
+    : `Non ho trovato quella parola tra le lezioni e i libri. Prova con una parola semplice come «gatto», «acqua» o «grazie», oppure chiedimi «insegnami una parola»!`;
+}
+
+function pickRandomChatEntry() {
+  const { entries } = buildChatDictionary();
+  const pool = entries.filter(entry => entry.it && entry.en);
+  if (!pool.length) return null;
+  let randomIndex = Math.floor(Math.random() * pool.length);
+  if (pool.length > 1 && randomIndex === chatLastWordIndex) randomIndex = (randomIndex + 1) % pool.length;
+  chatLastWordIndex = randomIndex;
+  return pool[randomIndex];
+}
+
+function getChatWordOfDayReply(entry) {
+  if (hamsterLanguage === "hi") {
+    return `नया शब्द: «${entry.it}»। अंग्रेज़ी में «${entry.en}»${entry.hi ? ` और हिंदी में «${entry.hi}»` : ""}। ज़ोर से दोहराओ और फिर इसे एक वाक्य में इस्तेमाल करने की कोशिश करो!`;
+  }
+  if (hamsterLanguage === "en") {
+    return `New word: “${entry.it}”. In English it's “${entry.en}”${entry.hi ? `, in Hindi “${entry.hi}”` : ""}. Say it aloud and try using it in a sentence!`;
+  }
+  return `Parola nuova: «${entry.it}». In inglese si dice «${entry.en}»${entry.hi ? `, in hindi «${entry.hi}»` : ""}. Ripetila ad alta voce e prova a usarla in una frase!`;
+}
+
+function pickChatQuizLesson() {
+  const preferredLang = hamsterLanguage === "hi" ? "hi" : "en";
+  const pool = lessons.length ? lessons : allLessons;
+  const matching = pool.filter(lesson => lesson.lang === preferredLang);
+  const choices = matching.length ? matching : pool;
+  return choices[Math.floor(Math.random() * choices.length)];
+}
+
+function chatQuizQuestionText(lesson) {
+  if (hamsterLanguage === "hi") {
+    return `झटपट सवाल! इतालवी में कैसे कहेंगे: «${lesson.prompt}»?\nजवाब यहीं नीचे लिखो। तुम «संकेत» माँग सकते हो, «अगला सवाल» कह सकते हो या «रद्द करो» कह सकते हो।`;
+  }
+  if (hamsterLanguage === "en") {
+    return `Quick quiz! How do you say “${lesson.prompt}” in Italian?\nType your answer below. You can ask for a “hint”, say “skip”, or “cancel quiz”.`;
+  }
+  return `Quiz lampo! Come si dice in italiano: «${lesson.prompt}»?\nScrivi la risposta qui sotto. Puoi chiedere un «indizio», dire «passa» oppure «annulla quiz».`;
+}
+
+function chatQuizHintText(lesson) {
+  const answer = lesson.correct.trim();
+  const words = answer.split(/\s+/);
+  const first = words[0][0].toUpperCase();
+  const details = words.length > 1 ? ` (${words.length} ${hamsterLanguage === "hi" ? "शब्द" : hamsterLanguage === "en" ? "words" : "parole"})` : "";
+  if (hamsterLanguage === "hi") return `संकेत: जवाब «${first}» से शुरू होता है और उसमें ${answer.length} अक्षर हैं${details}। फिर कोशिश करो!`;
+  if (hamsterLanguage === "en") return `Hint: the answer starts with “${first}” and has ${answer.length} characters${details}. Try again!`;
+  return `Indizio: la risposta comincia con «${first}» e ha ${answer.length} caratteri${details}. Riprova!`;
+}
+
+function chatQuizWrongText(lesson) {
+  const answer = lesson.correct.trim();
+  const first = answer[0].toUpperCase();
+  const last = answer[answer.length - 1];
+  if (hamsterLanguage === "hi") return `यह सही नहीं है, लेकिन तुम सही रास्ते पर हो! जवाब «${first}» से शुरू होता है और «${last}» पर खत्म होता है... फिर कोशिश करो!`;
+  if (hamsterLanguage === "en") return `Not quite, but you're on the right track! The answer starts with “${first}” and ends with “${last}”... Try again!`;
+  return `Non è giusta, ma sei sulla strada giusta! La risposta comincia con «${first}» e finisce con «${last}»... Riprova!`;
+}
+
+function chatQuizRevealText(lesson) {
+  if (hamsterLanguage === "hi") return `सही जवाब था «${lesson.correct}» («${lesson.prompt}» के लिए)। कोई बात नहीं—गलती से ही याद रहता है! अगला सवाल चाहिए? «सवाल पूछो» लिखो।`;
+  if (hamsterLanguage === "en") return `The right answer was “${lesson.correct}” (for “${lesson.prompt}”). No worries—mistakes help us remember! Want another question? Say “quiz me”.`;
+  return `La risposta giusta era «${lesson.correct}» (per «${lesson.prompt}»). Niente paura: sbagliare aiuta a ricordare! Vuoi un'altra domanda? Scrivi «fammi una domanda».`;
+}
+
+function chatQuizCorrectText(lesson) {
+  if (hamsterLanguage === "hi") return `बिल्कुल सही! «${lesson.prompt}» का इतालवी अनुवाद «${lesson.correct}» है। 🎉 अगला सवाल चाहिए? «सवाल पूछो» लिखो।`;
+  if (hamsterLanguage === "en") return `Exactly right! “${lesson.prompt}” in Italian is “${lesson.correct}”. 🎉 Want another question? Say “quiz me”.`;
+  return `Esatto! «${lesson.prompt}» in italiano è «${lesson.correct}». 🎉 Vuoi un'altra domanda? Scrivi «fammi una domanda».`;
+}
+
+function chatAnswerMatches(message, correct) {
+  const userNorm = chatNormalize(message);
+  const correctNorm = chatNormalize(correct);
+  if (!userNorm || !correctNorm) return false;
+  if (correctNorm.length <= 3) return userNorm.split(" ").includes(correctNorm);
+  if (userNorm.includes(correctNorm)) return true;
+  if (userNorm.replace(/\s+/g, "").includes(correctNorm.replace(/\s+/g, ""))) return true;
+  const userTokens = new Set(userNorm.split(" "));
+  const correctTokens = correctNorm.split(" ").filter(Boolean);
+  return correctTokens.length > 1 && correctTokens.every(token => userTokens.has(token));
+}
+
 function getOfflineChatReply(message) {
-  const locale = hamsterDialogues[hamsterLanguage].locale;
-  const normalized = message.toLocaleLowerCase(locale).normalize("NFD").replace(/[\u0300-\u036f]/g, "");
-  const includesAny = (...terms) => terms.some(term => normalized.includes(term));
+  const normalized = chatNormalize(message);
+  const includesAny = (...terms) => terms.some(term => normalized.includes(chatNormalize(term)));
   const currentLesson = lessons[index];
   const levelNames = {
     it: { easy: "Facile", medium: "Medio", hard: "Difficile" },
@@ -4312,144 +4565,405 @@ function getOfflineChatReply(message) {
   };
   const selectedLevel = levelNames[hamsterLanguage][lessonLevelSelect.value];
 
-  if (hamsterLanguage === "it") {
-    if (includesAny("battuta", "barzelletta", "fai ridere", "fammi ridere", "divertent", "scherzo")) {
-      return getHamsterJoke("it");
+  if (chatQuiz) {
+    const lesson = chatQuiz.lesson;
+    if (includesAny("annulla", "basta", "stop", "lascia perdere", "non mi va", "cancel", "quit", "never mind", "रद्द", "बंद करो", "छोड़ दो")) {
+      chatQuiz = null;
+      if (hamsterLanguage === "hi") return "ठीक है, क्विज़ रोक देते हैं। जब चाहो «सवाल पूछो» लिखो!";
+      if (hamsterLanguage === "en") return "No problem, quiz paused. Whenever you're ready, say “quiz me”!";
+      return "Va bene, metto il quiz in pausa. Quando vuoi, scrivi «fammi una domanda»!";
     }
-    if (includesAny("come mi chiamo", "chi sono", "mi ricordi", "cosa ricordi")) {
+    if (includesAny("indizio", "suggerimento", "aiutino", "aiuto", "hint", "clue", "संकेत", "इशारा")) {
+      return chatQuizHintText(lesson);
+    }
+    if (includesAny("passa", "salta", "non lo so", "boh", "skip", "next question", "no idea", "i don t know", "i dont know", "अगला सवाल", "अगला", "नहीं पता", "पता नहीं", "स्किप")) {
+      chatQuiz = null;
+      return chatQuizRevealText(lesson);
+    }
+    if (chatAnswerMatches(message, lesson.correct)) {
+      chatQuiz = null;
+      memory.correctAnswers += 1;
+      saveLocalMemory();
+      return chatQuizCorrectText(lesson);
+    }
+    chatQuiz.tries += 1;
+    if (chatQuiz.tries >= 2) {
+      chatQuiz = null;
+      return chatQuizRevealText(lesson);
+    }
+    return chatQuizWrongText(lesson);
+  }
+
+  if (includesAny("fammi una domanda", "fai una domanda", "chiedimi una domanda", "chiedimi qualcosa", "mettimi alla prova", "interrogami", "facciamo un quiz", "un quiz", "quiz", "domanda di italiano", "esercitiamoci", "alleniamoci", "quiz me", "ask me a question", "give me a question", "test me", "let s do a quiz", "सवाल पूछो", "सवाल पूछ", "मुझसे पूछो", "क्विज़", "क्विज", "परीक्षा लो", "अभ्यास कराओ") || normalized === "domanda") {
+    const lesson = pickChatQuizLesson();
+    chatQuiz = { lesson, tries: 0 };
+    return chatQuizQuestionText(lesson);
+  }
+
+  if (includesAny("insegnami una parola", "dimmi una parola", "una parola nuova", "parola nuova", "parola del giorno", "vocabolo nuovo", "insegnami qualcosa", "dammi una parola", "teach me a word", "new word", "word of the day", "teach me something", "give me a word", "नया शब्द", "एक शब्द सिखाओ", "शब्द सिखाओ", "कुछ सिखाओ", "नया इतालवी शब्द")) {
+    const entry = pickRandomChatEntry();
+    if (entry) return getChatWordOfDayReply(entry);
+  }
+
+  if (currentLesson && includesAny("la lezione", "questa lezione", "frase attuale", "frase di oggi", "spiegami la lezione", "current lesson", "this lesson", "this question", "इस पाठ", "यह पाठ", "मौजूदा पाठ", "वाला पाठ")) {
+    if (hamsterLanguage === "hi") return `इस पाठ में «${currentLesson.prompt}» दिया गया है। इसका सही इतालवी अनुवाद «${currentLesson.correct}» है। इसे ज़ोर से बोलकर देखो, फिर स्क्रीन पर सही जवाब चुनो।`;
+    if (hamsterLanguage === "en") return `The current lesson says “${currentLesson.prompt}”. Its correct Italian translation is “${currentLesson.correct}”. Try saying it aloud, then choose your answer on the screen.`;
+    return `Nella lezione attuale trovi «${currentLesson.prompt}». La traduzione corretta è «${currentLesson.correct}». Prova a ripeterla ad alta voce, poi scegli la risposta sullo schermo.`;
+  }
+  if (currentLesson && includesAny("ripeti", "ripetere", "repeat") && !includesAny("parola", "word", "शब्द")) {
+    if (hamsterLanguage === "hi") return `इस पाठ में «${currentLesson.prompt}» दिया गया है और सही जवाब «${currentLesson.correct}» है। इसे ज़ोर से दोहराओ!`;
+    if (hamsterLanguage === "en") return `This lesson shows “${currentLesson.prompt}” and the correct answer is “${currentLesson.correct}”. Say it aloud!`;
+    return `In questa lezione trovi «${currentLesson.prompt}» e la risposta corretta è «${currentLesson.correct}». Ripetila ad alta voce!`;
+  }
+
+  if (chatTranslatePhrases.some(phrase => normalized.includes(phrase))) {
+    const entry = findChatDictionaryEntry(message);
+    return entry ? getChatTranslationReply(entry) : getChatNotFoundReply(message);
+  }
+
+  if (hamsterLanguage === "it") {
+    const introMatch = message.match(/^\s*(?:mi chiamo|io sono)\s+([\p{L}][\p{L}\s'-]{1,24})/iu);
+    if (introMatch && !includesAny("come si dice", "in inglese", "in hindi", "italiano", "criceto")) {
+      const introName = introMatch[1].trim().replace(/\s+/g, " ");
+      return `Piacere, ${introName}! Io sono Hammy. Se vuoi, salva il tuo nome nella home così me lo ricorderò; intanto dimmi, da cosa vuoi cominciare?`;
+    }
+    if (includesAny("ti voglio bene", "ti amo", "ti adoro", "sei bravo", "sei brava", "sei forte", "sei simpatico", "sei simpatica", "sei carino", "sei carina", "sei il migliore", "sei la migliore", "che dolce", "sei un amore")) {
+      return "Ma grazie! Mi fai arrossire sotto il pelo... Ti voglio bene anch'io, piccolo umano. Ora studiamo qualcosa insieme?";
+    }
+    if (includesAny("cosa sai fare", "cosa puoi fare", "come funzioni", "in cosa mi puoi aiutare", "cosa fai", "che fai", "cosa stai facendo", "come mi puoi aiutare")) {
+      return `Posso chiacchierare, tradurre parole e frasi delle ${allLessons.length} lezioni, insegnarti una parola nuova, farti un quiz lampo e raccontarti barzellette da criceto. Prova a scrivere «fammi una domanda» oppure «come si dice grazie»!`;
+    }
+    if (includesAny("sono triste", "sono giu", "mi sento giu", "sono stanco", "sono stanca", "sto male", "sono annoiato", "sono annoiata", "che noia", "mi annoio", "ho sonno", "sono preoccupato", "sono preoccupata")) {
+      const who = memory.name ? `${memory.name}, mi dispiace` : "Mi dispiace";
+      return `${who} che tu ti senta così. Posso starti vicino in due modi: una barzelletta per tirarti su oppure un quiz facile facile per distrarti. Cosa preferisci?`;
+    }
+    if (includesAny("sono felice", "sono contento", "sono contenta", "sto bene", "mi sento bene", "che bello", "che bella giornata", "sono emozionato", "sono emozionata")) {
+      return "Che meraviglia! Contagiami pure con questa energia: le mie orecchie stanno già ballando. Vuoi festeggiare con un quiz lampo?";
+    }
+    if (includesAny("cosa mangi", "cosa ti piace mangiare", "cibo preferito", "che cosa mangi", "cosa bevi")) {
+      return "Semi di girasole, noccioline e ogni tanto una carota croccante! Ma il mio piatto preferito è una bella frase d'italiano appena imparata.";
+    }
+    if (includesAny("quanti anni hai", "la tua eta", "quando sei nato")) {
+      return "In anni criceto ne ho giusto... tanti quanti i semi nel mio barattolo! Diciamo che sono giovane dentro e saggio sulle zampette.";
+    }
+    if (includesAny("dove abiti", "dove vivi", "dove sei", "casa tua", "la tua tana")) {
+      return "Vivo in una tana accogliente dietro la schermata iniziale, con una scorta di semi e tante frasi pronte per te.";
+    }
+    if (includesAny("voglio imparare l italiano", "mi insegni l italiano", "insegname l italiano", "parliamo italiano", "facciamo conversazione", "come imparo l italiano", "da dove comincio", "come inizio", "come si impara l italiano")) {
+      return "Volentieri! Cominciamo con una frase facile: «Come stai?» significa «How are you?» e si risponde «Sto bene, grazie!». Ripetila ad alta voce, poi scrivimi «fammi una domanda» e passiamo alla pratica.";
+    }
+    if (includesAny("buonanotte", "buon natale", "buon anno", "buon compleanno", "buon weekend", "buon fine settimana", "buona domenica", "buon appetito", "buon pomeriggio", "buona giornata", "buona serata")) {
+      return "Grazie, altrettanto! Che la giornata ti porti una parola nuova e tanti piccoli sorrisi.";
+    }
+    if (includesAny("come mi chiamo", "chi sono", "mi ricordi", "cosa ricordi", "il mio nome")) {
       return memory.name
         ? `Ti chiami ${memory.name}. Ricordo anche che hai completato ${memory.correctAnswers} risposte corrette; non salvo i messaggi della chat.`
         : "Non conosco ancora il tuo nome. Puoi salvarlo nella home; ricorderò il nome e i progressi, non i messaggi della chat.";
     }
-    if (includesAny("i miei progressi", "cosa ho fatto", "quante risposte", "quanti punti")) {
+    if (includesAny("i miei progressi", "cosa ho fatto", "quante risposte", "quanti punti", "come sto andando", "il mio punteggio")) {
       return memory.name
         ? `${memory.name}, hai completato ${memory.correctAnswers} risposte corrette. Il conteggio è salvato solo su questo dispositivo.`
         : `Hai completato ${memory.correctAnswers} risposte corrette. Il conteggio è salvato solo su questo dispositivo.`;
     }
-    if (includesAny("cosa mi insegni", "cosa devo imparare", "qual è il mio obiettivo")) {
+    if (includesAny("cosa mi insegni", "cosa devo imparare", "il mio obiettivo", "qual e il mio obiettivo", "cosa sto imparando")) {
       return `Il tuo obiettivo è ${localizedLearningGoal(hamsterLanguage)}. Le mie lezioni e risposte sono preparate offline e restano su questi argomenti.`;
     }
-    if (includesAny("ciao", "salve", "buongiorno", "buonasera")) {
-      return "Ciao! Sono Hammy, il tuo compagno di studio. Possiamo chiacchierare oppure allenarci con le traduzioni: da cosa vuoi cominciare?";
-    }
-    if (includesAny("come stai", "come va", "tutto bene")) {
+    if (includesAny("come stai", "come va", "tutto bene", "come ti senti")) {
       return "Sto benissimo, grazie: ho fatto stretching alle zampette e sono pronto a studiare. E tu, vuoi raccontarmi come va o preferisci una domanda d'italiano?";
     }
-    if (includesAny("come ti chiami", "chi sei", "il tuo nome")) {
+    if (includesAny("come ti chiami", "chi sei", "il tuo nome", "presentati")) {
       return "Mi chiamo Hammy. Sono un criceto curioso e il mio lavoro è aiutarti a imparare l'italiano, un'espressione alla volta.";
+    }
+    if (includesAny("chi ti ha creato", "chi ti ha fatto", "cosa sei", "sei vero", "sei un robot", "sei un programma")) {
+      return "Sono Hammy, un criceto digitale: vivo dentro questa app e parlo con risposte preparate offline. Non sono un'IA collegata, ma metto tutto l'entusiasmo che ho!";
     }
     if (includesAny("anime", "manga", "cartoni giapponesi")) {
       return "Certo! Posso aiutarti a parlare di anime in italiano: «personaggio» significa character, «trama» significa plot e «episodio» significa episode. Dimmi che genere ti piace o scrivi una frase breve da chiarire. Le mie risposte sono offline, quindi potrei non conoscere ogni serie e non fornisco copioni completi.";
     }
-    if (includesAny("traduci", "traduzione", "significa", "vuol dire", "ripeti", "lezione")) {
-      return `Nella lezione attuale trovi «${currentLesson.prompt}». La traduzione corretta è «${currentLesson.correct}». Prova a ripeterla ad alta voce, poi scegli la risposta sullo schermo.`;
-    }
-    if (includesAny("aiuto", "insegn", "impar", "consiglio")) {
-      return `Volentieri! Hai selezionato il livello ${selectedLevel}. Leggi la frase, prova a tradurla senza fretta e poi confronta la tua risposta: sbagliare fa parte dell'allenamento.`;
-    }
-    if (includesAny("grazie", "bravo", "gentile")) {
-      return "Prego! Mi fa piacere studiare con te. Ogni parola imparata è un semino in più nel nostro barattolo dei progressi.";
-    }
-    if (includesAny("arrivederci", "a dopo", "devo andare", "ciao ciao")) {
+    if (includesAny("arrivederci", "a dopo", "devo andare", "ciao ciao", "a presto")) {
       return "A presto! Riposati e torna quando vuoi: terrò da parte un semino e una nuova frase per la prossima lezione.";
     }
-    return `Ciao! Sono Hammy e ti ascolto volentieri. Scrivimi una parola o una frase da tradurre, chiedimi «come stai», «qual è il mio obiettivo» oppure «spiegami la lezione»: ti rispondo subito, anche offline. Nel frattempo puoi allenarti con le ${lessons.length} frasi del livello ${selectedLevel}.`;
+    if (includesAny("ciao", "salve", "buongiorno", "buonasera")) {
+      return `Ciao${memory.name ? ` ${memory.name}` : ""}! Sono Hammy, il tuo compagno di studio. Possiamo chiacchierare, tradurre una parola o fare un quiz: da cosa vuoi cominciare?`;
+    }
+    if (includesAny("grazie", "gentile", "gentilissimo")) {
+      return "Prego! Mi fa piacere studiare con te. Ogni parola imparata è un semino in più nel nostro barattolo dei progressi.";
+    }
+    if (includesAny("battuta", "barzelletta", "fai ridere", "fammi ridere", "divertent", "scherzo", "qualcosa di divertente")) {
+      return getHamsterJoke("it");
+    }
+    if (includesAny("aiuto", "insegn", "impar", "consiglio", "suggerimento", "come si studia")) {
+      return `Volentieri! Hai selezionato il livello ${selectedLevel}. Leggi la frase, prova a tradurla senza fretta e poi confronta la tua risposta: sbagliare fa parte dell'allenamento.`;
+    }
+    const entry = normalized.split(" ").length <= 5 && !chatStopWords.has(normalized)
+      ? findChatDictionaryEntry(message)
+      : null;
+    if (entry) return getChatTranslationReply(entry);
+    return `Ciao! Sono Hammy e ti ascolto volentieri. Posso tradurre parole e frasi, farti un quiz, insegnarti una parola nuova o raccontarti una barzelletta. Prova a scrivere «come si dice gatto», «fammi una domanda» oppure «insegnami una parola». Nel frattempo puoi allenarti con le ${lessons.length} frasi del livello ${selectedLevel}.`;
   }
 
   if (hamsterLanguage === "hi") {
-    if (includesAny("मज़ाक", "मजाक", "चुटकुला", "हँसाओ", "हंसाओ")) {
-      return getHamsterJoke("hi");
+    if (includesAny("तुम बहुत अच्छे", "तुम बहुत प्यारे", "तुम प्यारे हो", "तुम मेरे दोस्त", "मुझे तुम पसंद")) {
+      return "अरे, शुक्रिया! तुम्हारी बातों से मेरे कान गुलाबी हो गए। चलो, अब कुछ मज़ेदार सीखते हैं!";
+    }
+    if (includesAny("क्या कर सकते", "क्या करते हो", "कैसे काम करते", "मेरी मदद कैसे", "क्या सकते हो")) {
+      return `मैं बातें कर सकता हूँ, ${allLessons.length} पाठों के शब्द और वाक्यों का अनुवाद कर सकता हूँ, नया शब्द सिखा सकता हूँ, झटपट क्विज़ ले सकता हूँ और चुटकुले सुना सकता हूँ। «सवाल पूछो» या «नया शब्द सिखाओ» लिखकर देखो!`;
+    }
+    if (includesAny("मैं उदास", "मैं दुखी", "मैं थक", "मुझे नींद", "बोर हो", "मन नहीं", "डर लग")) {
+      return "मुझे बहुत बुरा लगा सुनकर! चलो, थोड़ा मन हल्का करते हैं: एक चुटकुला सुनना चाहोगे या आसान सा क्विज़ खेलना चाहोगे?";
+    }
+    if (includesAny("मैं खुश", "बहुत अच्छा लग", "मज़ा आ रहा", "दिन अच्छा")) {
+      return "वाह, यह सुनकर मेरे पंजे नाच उठे! इसी खुशी के साथ एक झटपट क्विज़ कर लें?";
+    }
+    if (includesAny("क्या खाते", "पसंदीदा खाना", "क्या पसंद है खाने")) {
+      return "सूरजमुखी के बीज, मूँगफली और कभी-कभी एक कुरकुरी गाजर! लेकिन मेरा सबसे पसंदीदा व्यंजन है—इतालवी का कोई नया वाक्य।";
+    }
+    if (includesAny("कितने साल", "तुम्हारी उम्र", "कब पैदा")) {
+      return "हम्सटर के सालों में मेरी उम्र उतनी ही है जितने मेरे डिब्बे में बीज! मन से मैं जवान हूँ और पंजों से समझदार।";
+    }
+    if (includesAny("कहाँ रहते", "कहां रहते", "कहाँ रहती", "तुम्हारा घर")) {
+      return "मैं होम स्क्रीन के पीछे एक आरामदायक बिल में रहता हूँ, जहाँ बीजों का भंडार और तुम्हारे लिए ढेरों वाक्य तैयार हैं।";
+    }
+    if (includesAny("इतालवी सीखना", "इतालवी सिखाओ", "इतालवी में बात", "बातचीत करें", "कहाँ से शुरू", "शुरुआत कैसे", "इतालवी कैसे सीखूँ")) {
+      return "बिल्कुल! एक आसान वाक्य से शुरू करते हैं: «Come stai?» का मतलब है «तुम कैसे हो?» और जवाब है «Sto bene, grazie!» यानी «मैं ठीक हूँ, धन्यवाद!»। ज़ोर से दोहराओ, फिर «सवाल पूछो» लिखो और अभ्यास करते हैं।";
     }
     if (includesAny("मेरा नाम", "मुझे याद", "मैं कौन", "क्या याद")) {
       return memory.name
         ? `तुम्हारा नाम ${memory.name} है। मुझे यह भी याद है कि तुमने ${memory.correctAnswers} सही जवाब पूरे किए हैं। मैं चैट के संदेश सेव नहीं करता।`
         : "मुझे अभी तुम्हारा नाम नहीं पता। उसे होम पेज पर सेव कर सकते हो। मैं नाम और पढ़ाई की प्रगति याद रखूँगा, चैट के संदेश नहीं।";
     }
-    if (includesAny("मेरी प्रगति", "मैंने क्या किया", "कितने जवाब", "कितने अंक")) {
+    if (includesAny("मेरी प्रगति", "मैंने क्या किया", "कितने जवाब", "कितने अंक", "मेरा स्कोर")) {
       return memory.name
         ? `${memory.name}, तुमने ${memory.correctAnswers} सही जवाब पूरे किए हैं। यह गिनती सिर्फ़ इसी डिवाइस पर सेव है।`
         : `तुमने ${memory.correctAnswers} सही जवाब पूरे किए हैं। यह गिनती सिर्फ़ इसी डिवाइस पर सेव है।`;
     }
-    if (includesAny("मुझे क्या सिखाओगे", "मुझे क्या सीखना", "मेरा लक्ष्य")) {
+    if (includesAny("मुझे क्या सिखाओगे", "मुझे क्या सीखना", "मेरा लक्ष्य", "क्या सीख रहा")) {
       return `तुम्हारा लक्ष्य ${localizedLearningGoal(hamsterLanguage)} है। मेरे पाठ और जवाब offline तैयार हैं और इन्हीं विषयों तक सीमित हैं।`;
     }
-    if (includesAny("नमस्ते", "नमस्कार", "हैलो")) {
-      return "नमस्ते! मैं हैमी हूँ, तुम्हारा पढ़ाई का साथी। हम बातचीत कर सकते हैं या इतालवी शब्दों का अभ्यास कर सकते हैं—तुम कहाँ से शुरू करना चाहोगे?";
+    if (includesAny("कैसे हो", "कैसा चल रहा", "सब ठीक", "तुम कैसे")) {
+      return "मैं बढ़िया हूँ—पंजों की थोड़ी कसरत करके तैयार हूँ! तुम बताओ, तुम्हारा दिन कैसा है? चाहो तो एक इतालवी सवाल भी कर सकते हैं।";
     }
-    if (includesAny("कैसे हो", "कैसा चल रहा", "सब ठीक")) {
-      return "मैं बढ़िया हूँ—मेरे पंजे थोड़ी कसरत करके तैयार हैं! तुम बताओ, तुम्हारा दिन कैसा है? चाहो तो हम इतालवी का एक नया सवाल भी कर सकते हैं।";
-    }
-    if (includesAny("नाम", "कौन हो")) {
+    if (includesAny("नाम क्या", "तुम्हारा नाम", "कौन हो", "तुम कौन")) {
       return "मेरा नाम हैमी है। मैं एक जिज्ञासु हम्सटर हूँ और हर दिन तुम्हें इतालवी की एक नई अभिव्यक्ति सीखने में मदद करता हूँ।";
+    }
+    if (includesAny("किसने बनाया", "क्या हो तुम", "रोबोट", "असली हो")) {
+      return "मैं हैमी हूँ, इसी ऐप के अंदर रहने वाला डिजिटल हम्सटर। मेरे जवाब offline तैयार हैं, मैं इंटरनेट से जुड़ी कोई AI नहीं हूँ—लेकिन मेरा जोश पूरा है!";
     }
     if (includesAny("एनीमे", "ऐनिमे", "मंगा", "anime")) {
       return "बिल्कुल! मैं तुम्हें इतालवी में एनीमे के बारे में बात करने में मदद कर सकता हूँ: «personaggio» का अर्थ character, «trama» का अर्थ कहानी और «episodio» का अर्थ episode है। तुम्हें कौन-सी शैली पसंद है? कोई छोटा वाक्य लिखो, मैं समझाने की कोशिश करूँगा। मेरे जवाब offline हैं, इसलिए मुझे हर series की जानकारी नहीं होती और मैं पूरे scripts नहीं दे सकता।";
     }
-    if (includesAny("अनुवाद", "मतलब", "दोहर", "पाठ")) {
-      return `इस पाठ में «${currentLesson.prompt}» दिया गया है। इसका सही इतालवी अनुवाद «${currentLesson.correct}» है। इसे ज़ोर से बोलकर देखो, फिर स्क्रीन पर सही जवाब चुनो।`;
-    }
-    if (includesAny("मदद", "सीख", "सिखा", "सलाह")) {
-      return `ज़रूर! तुमने ${selectedLevel} स्तर चुना है। वाक्य को ध्यान से पढ़ो, इतालवी में अनुवाद करने की कोशिश करो, और फिर अपना जवाब जाँचो। गलती करना सीखने का हिस्सा है।`;
-    }
-    if (includesAny("धन्यवाद", "शुक्रिया", "अच्छे")) {
-      return "तुम्हारा स्वागत है! तुम्हारे साथ पढ़ना अच्छा लगता है। सीखा हुआ हर नया शब्द हमारी प्रगति के डिब्बे में एक और सूरजमुखी का बीज है।";
-    }
-    if (includesAny("अलविदा", "फिर मिलेंगे", "जाना")) {
+    if (includesAny("अलविदा", "फिर मिलेंगे", "जाना है", "चलता हूँ")) {
       return "जल्दी फिर मिलेंगे! आराम करो और जब चाहो लौट आना—मैं अगली इतालवी पंक्ति और एक बीज तैयार रखूँगा।";
     }
-    return "मैं सुन रहा हूँ! अभी मैं अभिवादन, परिचय, अनुवाद और पाठ के सुझावों में मदद कर सकता हूँ। स्क्रीन पर दिए गए वाक्य का अर्थ भी पूछ सकते हो।";
+    if (includesAny("नमस्ते", "नमस्कार", "हैलो", "सलाम")) {
+      return `नमस्ते${memory.name ? ` ${memory.name}` : ""}! मैं हैमी हूँ, तुम्हारा पढ़ाई का साथी। हम बातचीत कर सकते हैं, किसी शब्द का अनुवाद कर सकते हैं या क्विज़ खेल सकते हैं—कहाँ से शुरू करना चाहोगे?`;
+    }
+    if (includesAny("धन्यवाद", "शुक्रिया", "थैंक")) {
+      return "तुम्हारा स्वागत है! तुम्हारे साथ पढ़ना अच्छा लगता है। सीखा हुआ हर नया शब्द हमारी प्रगति के डिब्बे में एक और सूरजमुखी का बीज है।";
+    }
+    if (includesAny("मज़ाक", "मजाक", "चुटकुला", "हँसाओ", "हंसाओ")) {
+      return getHamsterJoke("hi");
+    }
+    if (includesAny("मदद", "सीख", "सिखा", "सलाह", "कैसे पढ़ूँ")) {
+      return `ज़रूर! तुमने ${selectedLevel} स्तर चुना है। वाक्य को ध्यान से पढ़ो, इतालवी में अनुवाद करने की कोशिश करो, और फिर अपना जवाब जाँचो। गलती करना सीखने का हिस्सा है।`;
+    }
+    const entry = normalized.split(" ").length <= 6 && !chatStopWords.has(normalized)
+      ? findChatDictionaryEntry(message)
+      : null;
+    if (entry) return getChatTranslationReply(entry);
+    return `मैं सुन रहा हूँ! «सवाल पूछो» से क्विज़ शुरू करो, «नया शब्द सिखाओ» से शब्द सीखो, या «पानी इतालवी में कैसे कहते हैं» जैसा सवाल पूछो। हम मिलकर मज़े से इतालवी सीखेंगे!`;
   }
 
-  if (includesAny("joke", "funny", "make me laugh", "tell me a joke")) {
-    return getHamsterJoke("en");
+  const englishIntro = message.match(/^\s*my name is\s+([a-z][a-z\s'-]{1,24})/i);
+  if (englishIntro) {
+    const introName = englishIntro[1].trim().replace(/\s+/g, " ");
+    return `Nice to meet you, ${introName}! I'm Hammy. If you like, save your name on the home page so I can remember it; in the meantime, what would you like to start with?`;
+  }
+  if (includesAny("i love you", "love you", "you are great", "you re great", "you re cute", "you are cute", "you re the best", "you are the best", "good job", "well done", "you re sweet", "you are sweet")) {
+    return "Aww, thank you! You're making my whiskers blush. I love studying with you too—now shall we learn something fun together?";
+  }
+  if (includesAny("what can you do", "how do you work", "what do you do", "what are you doing", "how can you help", "what are you for")) {
+    return `I can chat with you, translate words and sentences from ${allLessons.length} lessons, teach you a new word, quiz you with quick questions and tell hamster jokes. Try “quiz me” or “how do you say grazie”!`;
+  }
+  if (includesAny("i am sad", "i m sad", "i feel sad", "i am tired", "i m tired", "i feel bad", "i am bored", "i m bored", "i am worried", "i m worried", "i am sick", "i m sick")) {
+    const who = memory.name ? `${memory.name}, I'm sorry` : "I'm sorry";
+    return `${who} you're feeling that way. I can cheer you up in two ways: with a hamster joke or with a super-easy quiz. Which one would you like?`;
+  }
+  if (includesAny("i am happy", "i m happy", "i feel great", "great day", "i am excited", "i m excited", "i feel good")) {
+    return "That's wonderful! Your good mood has reached my little paws—they're already dancing. Shall we celebrate with a quick quiz?";
+  }
+  if (includesAny("what do you eat", "favourite food", "favorite food", "what do you like to eat", "what do you drink")) {
+    return "Sunflower seeds, peanuts and the occasional crunchy carrot! But my favourite dish is a freshly learned Italian phrase.";
+  }
+  if (includesAny("how old are you", "your age", "when were you born")) {
+    return "In hamster years I'm exactly... as old as the seeds in my jar! Let's just say I'm young at heart and wise on my paws.";
+  }
+  if (includesAny("where do you live", "where are you from", "where is your home", "your home")) {
+    return "I live in a cosy burrow behind the home screen, with a stash of seeds and lots of phrases ready for you.";
+  }
+  if (includesAny("teach me italian", "i want to learn italian", "let s speak italian", "lets speak italian", "how do i learn italian", "how do i start", "where do i start", "help me learn italian")) {
+    return "Happy to help! Let's begin with an easy phrase: “Come stai?” means “How are you?” and you can answer “Sto bene, grazie!”—“I'm fine, thanks!”. Say it aloud, then type “quiz me” to practise.";
+  }
+  if (includesAny("good night", "merry christmas", "happy new year", "happy birthday", "happy weekend", "enjoy your meal", "good afternoon")) {
+    return "Thank you, same to you! May your day bring you a new word and plenty of little smiles.";
   }
   if (includesAny("my name", "who am i", "remember me", "what do you remember")) {
     return memory.name
       ? `Your name is ${memory.name}. I also remember that you've completed ${memory.correctAnswers} correct answers; I don't save chat messages.`
       : "I don't know your name yet. You can save it on the home page; I'll remember your name and learning progress, not your chat messages.";
   }
-  if (includesAny("my progress", "what have i done", "how many answers", "how many points")) {
+  if (includesAny("my progress", "what have i done", "how many answers", "how many points", "how am i doing", "my score")) {
     return memory.name
       ? `${memory.name}, you've completed ${memory.correctAnswers} correct answers. This count is saved only on this device.`
       : `You've completed ${memory.correctAnswers} correct answers. This count is saved only on this device.`;
   }
-  if (includesAny("what are you teaching me", "what should i learn", "my goal")) {
+  if (includesAny("what are you teaching me", "what should i learn", "my goal", "what am i learning")) {
     return `Your goal is ${localizedLearningGoal(hamsterLanguage)}. My lessons and replies are prepared offline and stay within these topics.`;
   }
-  if (includesAny("hello", "hey", "good morning", "good evening") || /\bhi\b/.test(normalized)) {
-    return "Hello! I'm Hammy, your study buddy. We can chat or practise Italian translations together. What would you like to start with?";
-  }
-  if (includesAny("how are you", "how's it going", "how are things")) {
+  if (includesAny("how are you", "how s it going", "how are things", "how do you feel")) {
     return "I'm doing well, thank you. I've stretched my tiny paws and I'm ready to learn. How are you—and would you like to chat or try an Italian question?";
   }
-  if (includesAny("your name", "who are you", "what are you")) {
+  if (includesAny("your name", "who are you", "what is your name", "introduce yourself")) {
     return "I'm Hammy, a curious little hamster and your Italian-learning companion. I'll help you practise one useful expression at a time.";
+  }
+  if (includesAny("who made you", "who created you", "are you real", "are you a robot", "are you an ai", "are you a program")) {
+    return "I'm Hammy, a digital hamster living inside this app. My replies are prepared offline—I'm not a connected AI, but I bring plenty of enthusiasm!";
   }
   if (includesAny("anime", "manga")) {
     return "Sure! I can help you talk about anime in Italian: «personaggio» means character, «trama» means plot, and «episodio» means episode. Tell me what kind of story you enjoy or type a short phrase you'd like to understand. My replies are offline, so I may not know every series and can't provide full scripts.";
   }
-  if (includesAny("translate", "translation", "what does", "meaning", "repeat", "lesson")) {
-    return `The current lesson says “${currentLesson.prompt}”. Its correct Italian translation is “${currentLesson.correct}”. Try saying it aloud, then choose your answer on the screen.`;
-  }
-  if (includesAny("help", "teach", "learn", "advice", "tip")) {
-    return `Of course. You've selected the ${selectedLevel} level. Read the prompt, try translating it, then check your answer. Making mistakes is a normal part of learning.`;
-  }
-  if (includesAny("thank", "thanks", "great", "kind")) {
-    return "You're welcome! I enjoy learning with you. Every new word is another sunflower seed in our little progress jar.";
-  }
-  if (includesAny("goodbye", "bye", "see you", "got to go")) {
+  if (includesAny("goodbye", "bye", "see you", "got to go", "good bye")) {
     return "See you soon! Come back whenever you're ready; I'll have another Italian phrase and a sunflower seed waiting for you.";
   }
-  return `I'm listening! I'm Hammy and I'm happy to help. Ask me to translate a word or phrase, say hello, ask about your goal or about the current lesson. Offline I can answer right away, and you can practise with ${lessons.length} phrases at the ${selectedLevel} level.`;
+  if (includesAny("hello", "hey", "good morning", "good evening") || /\bhi\b/.test(normalized)) {
+    return `Hello${memory.name ? ` ${memory.name}` : ""}! I'm Hammy, your study buddy. We can chat, translate a word or play a quiz: what would you like to start with?`;
+  }
+  if (includesAny("thank", "thanks", "you re kind", "so kind")) {
+    return "You're welcome! I enjoy learning with you. Every new word is another sunflower seed in our little progress jar.";
+  }
+  if (includesAny("joke", "funny", "make me laugh", "tell me a joke", "cheer me up")) {
+    return getHamsterJoke("en");
+  }
+  if (includesAny("help", "teach", "learn", "advice", "tip", "how do i study")) {
+    return `Of course. You've selected the ${selectedLevel} level. Read the prompt, try translating it, then check your answer. Making mistakes is a normal part of learning.`;
+  }
+  const entry = normalized.split(" ").length <= 5 && !chatStopWords.has(normalized)
+    ? findChatDictionaryEntry(message)
+    : null;
+  if (entry) return getChatTranslationReply(entry);
+  return `I'm all ears! I can translate words and phrases, quiz you, teach you a new word or tell you a hamster joke. Try “how do you say gatto”, “quiz me” or “teach me a word”. You can also practise with ${lessons.length} phrases at the ${selectedLevel} level.`;
 }
 
 function addChatMessage(text, role) {
-  const message = document.createElement("p");
+  const message = document.createElement("div");
   message.className = `chat-line ${role}`;
-  message.textContent = text;
-  message.lang = hamsterDialogues[hamsterLanguage].locale;
+  const content = document.createElement("span");
+  content.className = "chat-text";
+  content.textContent = text;
+  content.lang = hamsterDialogues[hamsterLanguage].locale;
+  message.appendChild(content);
+  if (role === "hamster") {
+    const listen = document.createElement("button");
+    listen.type = "button";
+    listen.className = "chat-listen";
+    listen.setAttribute("aria-label", "Ascolta Hammy");
+    listen.title = "Ascolta";
+    listen.textContent = "🔊";
+    listen.addEventListener("click", () => {
+      speak(text, hamsterDialogues[hamsterLanguage].locale);
+    });
+    message.appendChild(listen);
+  }
   chatMessages.appendChild(message);
   chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function removeChatTypingIndicator() {
+  chatMessages.querySelector("#chatTypingIndicator")?.remove();
+}
+
+function showChatTypingIndicator() {
+  removeChatTypingIndicator();
+  const typing = document.createElement("div");
+  typing.className = "chat-line hamster typing";
+  typing.id = "chatTypingIndicator";
+  typing.setAttribute("role", "status");
+  typing.setAttribute("aria-label", "Hammy sta scrivendo…");
+  typing.innerHTML = '<span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span>';
+  chatMessages.appendChild(typing);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getChatSuggestions() {
+  const sets = {
+    it: {
+      idle: ["Fammi una domanda", "Come stai?", "Insegnami una parola", "Una barzelletta"],
+      quiz: ["Indizio", "Passa", "Annulla quiz"]
+    },
+    en: {
+      idle: ["Quiz me", "How are you?", "Teach me a word", "Tell me a joke"],
+      quiz: ["Hint", "Skip", "Cancel quiz"]
+    },
+    hi: {
+      idle: ["सवाल पूछो", "कैसे हो?", "नया शब्द सिखाओ", "एक चुटकुला"],
+      quiz: ["संकेत", "अगला सवाल", "रद्द करो"]
+    }
+  };
+  const localeSet = sets[hamsterLanguage] || sets.it;
+  return chatQuiz ? localeSet.quiz : localeSet.idle;
+}
+
+function updateChatModeLabel() {
+  if (!chatModeLabel) return;
+  const providerNames = { openai: "OpenAI", gemini: "Gemini", custom: "endpoint personale" };
+  const endpointReady = chatEndpointInput.value.trim().length > 0;
+  let text;
+  if (memory.chatProvider === "offline") {
+    text = hamsterLanguage === "hi"
+      ? "Offline · तैयार जवाब"
+      : hamsterLanguage === "en"
+        ? "Offline · ready replies"
+        : "Offline · risposte pronte";
+  } else if (!endpointReady) {
+    text = hamsterLanguage === "hi"
+      ? "Offline · AI बैकएंड नहीं जुड़ा"
+      : hamsterLanguage === "en"
+        ? "Offline · AI backend not set"
+        : "Offline · backend IA non impostato";
+  } else {
+    const onlineLabel = hamsterLanguage === "hi" ? "AI ऑनलाइन" : hamsterLanguage === "en" ? "AI online" : "IA online";
+    text = `${onlineLabel} · ${providerNames[memory.chatProvider] || memory.chatProvider}`;
+  }
+  chatModeLabel.textContent = text;
+}
+
+function renderChatSuggestions() {
+  if (!chatSuggestions) return;
+  chatSuggestions.replaceChildren();
+  getChatSuggestions().forEach(label => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "chat-suggestion";
+    button.textContent = label;
+    button.disabled = chatSending;
+    button.addEventListener("click", () => {
+      sendChatMessage(label);
+    });
+    chatSuggestions.appendChild(button);
+  });
+  if (chatQuiz) {
+    chatInput.placeholder = hamsterLanguage === "hi"
+      ? "जवाब यहाँ लिखो…"
+      : hamsterLanguage === "en"
+        ? "Type your answer…"
+        : "Scrivi la risposta…";
+  } else {
+    chatInput.placeholder = hamsterLanguage === "hi"
+      ? "हैमी को संदेश लिखो…"
+      : hamsterLanguage === "en"
+        ? "Write to Hammy…"
+        : "Scrivi a Hammy…";
+  }
 }
 
 function setChatBusy(isBusy) {
@@ -4457,6 +4971,9 @@ function setChatBusy(isBusy) {
   chatForm.querySelector(".chat-send").disabled = isBusy;
   chatMicButton.disabled = isBusy;
   chatInput.disabled = isBusy;
+  chatSuggestions?.querySelectorAll("button").forEach(button => {
+    button.disabled = isBusy;
+  });
 }
 
 function backendUrl(resource) {
@@ -4527,54 +5044,86 @@ async function requestLessonTranslations(language, phrases) {
   return result.translations;
 }
 
+function appendHamsterReply(reply) {
+  removeChatTypingIndicator();
+  addChatMessage(reply, "hamster");
+  chatHistory.push({ role: "assistant", content: reply });
+  chatHistory = chatHistory.slice(-12);
+  renderChatSuggestions();
+  speak(reply, hamsterDialogues[hamsterLanguage].locale);
+}
+
 async function sendChatMessage(rawMessage) {
-  const message = rawMessage.trim();
+  const message = String(rawMessage || "").trim();
   if (!message || chatSending) return;
   addChatMessage(message, "user");
   chatInput.value = "";
   chatHistory.push({ role: "user", content: message });
   chatHistory = chatHistory.slice(-12);
+  const endpoint = chatEndpointInput.value.trim();
+  const wantsOnline = memory.chatProvider !== "offline" && Boolean(endpoint);
 
-  if (memory.chatProvider === "offline") {
-    const reply = getOfflineChatReply(message);
-    addChatMessage(reply, "hamster");
-    chatHistory.push({ role: "assistant", content: reply });
-    chatHistory = chatHistory.slice(-12);
-    speak(reply, hamsterDialogues[hamsterLanguage].locale);
+  setChatBusy(true);
+  showChatTypingIndicator();
+
+  if (!wantsOnline) {
+    let notice = "";
+    if (memory.chatProvider !== "offline" && !endpoint) {
+      notice = hamsterLanguage === "hi"
+        ? "AI बैकएंड का URL सेट नहीं है: अभी offline जवाब दे रहा हूँ।"
+        : hamsterLanguage === "en"
+          ? "The AI backend URL is missing: replying offline for now."
+          : "Manca l'URL del backend IA: ti rispondo in modalità offline.";
+    }
+    let reply;
+    try {
+      await new Promise(resolve => setTimeout(resolve, 420));
+      reply = getOfflineChatReply(message);
+    } finally {
+      removeChatTypingIndicator();
+      setChatBusy(false);
+    }
+    appendHamsterReply(reply);
+    if (notice) chatStatus.textContent = notice;
     return;
   }
 
-  setChatBusy(true);
-  chatStatus.textContent = "Hammy sta pensando…";
+  chatStatus.textContent = hamsterLanguage === "hi"
+    ? "हैमी सोच रहा है…"
+    : hamsterLanguage === "en"
+      ? "Hammy is thinking…"
+      : "Hammy sta pensando…";
   try {
     const reply = await requestOnlineChatReply();
-    addChatMessage(reply, "hamster");
-    chatHistory.push({ role: "assistant", content: reply });
-    chatHistory = chatHistory.slice(-12);
-    speak(reply, hamsterDialogues[hamsterLanguage].locale);
+    chatStatus.textContent = "";
+    setChatBusy(false);
+    appendHamsterReply(reply);
   } catch (error) {
     console.error("La risposta online di Hammy non è riuscita:", error);
     const fallback = getOfflineChatReply(message);
-    addChatMessage(fallback, "hamster");
-    chatHistory.push({ role: "assistant", content: fallback });
-    chatHistory = chatHistory.slice(-12);
     const reason = error instanceof Error ? error.message : "Non riesco a raggiungere il backend IA.";
-    chatStatus.textContent = reason + " Ti rispondo in modalità offline.";
-    speak(fallback, hamsterDialogues[hamsterLanguage].locale);
-  } finally {
+    removeChatTypingIndicator();
     setChatBusy(false);
+    appendHamsterReply(fallback);
+    chatStatus.textContent = reason + (hamsterLanguage === "hi"
+      ? " अभी offline जवाब दे रहा हूँ।"
+      : hamsterLanguage === "en"
+        ? " Replying offline for now."
+        : " Ti rispondo in modalità offline.");
   }
 }
 
 function openChat(shouldFocusInput = true) {
   if (chatMessages.childElementCount === 0) {
     const welcome = {
-      it: `Ciao${memory.name ? ` ${memory.name}` : ""}! Sono Hammy. Oggi ci concentriamo su ${localizedLearningGoal("it")}.`,
-      hi: `नमस्ते${memory.name ? ` ${memory.name}` : ""}! मैं हैमी हूँ। आज हम ${localizedLearningGoal("hi")} पर ध्यान देंगे।`,
-      en: `Hello${memory.name ? ` ${memory.name}` : ""}! I'm Hammy. Today we'll focus on ${localizedLearningGoal("en")}.`
+      it: `Ciao${memory.name ? ` ${memory.name}` : ""}! Sono Hammy 🐹. Possiamo chiacchierare, tradurre parole o fare un quiz: scegli un suggerimento qui sotto oppure scrivimi!`,
+      hi: `नमस्ते${memory.name ? ` ${memory.name}` : ""}! मैं हैमी हूँ 🐹। हम बातें कर सकते हैं, शब्दों का अनुवाद कर सकते हैं या क्विज़ खेल सकते हैं—नीचे कोई सुझाव चुनो या सीधे लिखो!`,
+      en: `Hello${memory.name ? ` ${memory.name}` : ""}! I'm Hammy 🐹. We can chat, translate words or play a quiz: pick a suggestion below or just write to me!`
     };
     addChatMessage(welcome[hamsterLanguage], "hamster");
   }
+  updateChatModeLabel();
+  renderChatSuggestions();
   chatDialog.showModal();
   updateChatVoiceStatus();
   if (shouldFocusInput) chatInput.focus();
@@ -4921,14 +5470,18 @@ document.querySelector("#homeChatButton").addEventListener("click", openChat);
 document.querySelector("#closeChatButton").addEventListener("click", () => chatDialog.close());
 chatProviderSelect.addEventListener("change", () => {
   memory.chatProvider = chatProviderSelect.value;
+  chatQuiz = null;
   saveLocalMemory();
   refreshLessonLanguageStatus();
+  updateChatModeLabel();
+  if (chatDialog.open) renderChatSuggestions();
 });
 chatEndpointInput.addEventListener("change", () => {
   memory.chatEndpoint = chatEndpointInput.value.trim().slice(0, 500);
   chatEndpointInput.value = memory.chatEndpoint;
   saveLocalMemory();
   refreshLessonLanguageStatus();
+  updateChatModeLabel();
 });
 refreshLessonLanguageStatus();
 chatDialog.addEventListener("close", () => {
