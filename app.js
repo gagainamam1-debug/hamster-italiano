@@ -3630,6 +3630,7 @@ let activeChatRecognition;
 let chatHistory = [];
 let chatSending = false;
 let chatQuiz = null;
+let chatTopicsOpen = false;
 let chatDictionaryCache = null;
 let chatLastWordIndex = -1;
 let memory = readLocalMemory();
@@ -4748,6 +4749,133 @@ function chatAnswerMatches(message, correct) {
   return correctTokens.length > 1 && correctTokens.every(token => userTokens.has(token));
 }
 
+const chatTopics = [
+  {
+    id: "film",
+    label: { it: "Film e serie", en: "Movies & TV", hi: "फ़िल्में" },
+    keywords: ["film", "cinema", "serie tv", "movie", "movies", "tv series", "फिल्म", "फिल्में", "सिनेमा"],
+    reply: {
+      it: "Luci, camera, azione! 🎬 In italiano puoi dire: «film» (movie), «attore» (actor), «episodio» (episode). Che film o serie guardi in questi giorni? Posso aiutarti a raccontarlo in italiano!",
+      en: "Lights, camera, action! 🎬 In Italian you can say “film” (movie), “attore” (actor), “episodio” (episode). What film or series are you watching these days? I can help you describe it in Italian!",
+      hi: "लाइट्स, कैमरा, एक्शन! 🎬 इतालवी में कह सकते हो: «film» (फिल्म), «attore» (अभिनेता), «episodio» (एपिसोड)। आजकल तुम कौन-सी फिल्म या सीरीज़ देख रहे हो? मैं उसे इतालवी में बताने में मदद कर सकता हूँ!"
+    }
+  },
+  {
+    id: "giochi",
+    label: { it: "Giochi", en: "Games", hi: "गेम्स" },
+    keywords: ["giochi", "gioco", "giocare", "videogiochi", "videogioco", "games", "game", "gaming", "board game", "card game", "गेम", "गेम्स", "वीडियो गेम"],
+    reply: {
+      it: "Che bella idea parlare di giochi! 🎮 In italiano puoi dire: «gioco» (game), «giocare» (to play), «videogioco» (video game). A me piace anche giocare con i quiz e i giochi di questa app! A te che tipo di giochi piace: da tavolo, videogiochi o sport?",
+      en: "Great idea to talk about games! 🎮 In Italian you can say “gioco” (game), “giocare” (to play), “videogioco” (video game). I also love playing quizzes and the games in this app! What kind of games do you enjoy: board games, video games or sports?",
+      hi: "गेम्स के बारे में बात करना मज़ेदार है! 🎮 इतालवी में कह सकते हो: «gioco» (गेम), «giocare» (खेलना), «videogioco» (वीडियो गेम)। मुझे इस ऐप के क्विज़ और गेम्स खेलना भी पसंद है! तुम्हें किस तरह के गेम पसंद हैं: बोर्ड गेम, वीडियो गेम या खेल?"
+    }
+  },
+  {
+    id: "sport",
+    label: { it: "Sport", en: "Sport", hi: "खेल" },
+    keywords: ["sport", "calcio", "basket", "palestra", "खेल", "फुटबॉल"],
+    reply: {
+      it: "Che energia! ⚽ In italiano puoi dire: «pallone» (ball), «nuotare» (to swim), «squadra» (team). Io faccio stretching alle zampette: tu che sport ami?",
+      en: "So much energy! ⚽ In Italian you can say “pallone” (ball), “nuotare” (to swim), “squadra” (team). I do paw stretches: what sport do you love?",
+      hi: "कितनी ऊर्जा है! ⚽ इतालवी में कह सकते हो: «pallone» (गेंद), «nuotare» (तैरना), «squadra» (टीम)। मैं अपने पंजों की कसरत करता हूँ: तुम्हें कौन-सा खेल पसंद है?"
+    }
+  },
+  {
+    id: "musica",
+    label: { it: "Musica", en: "Music", hi: "संगीत" },
+    keywords: ["musica", "canzoni", "canzone", "music", "song", "songs", "संगीत", "गाने", "गाना"],
+    reply: {
+      it: "Evviva la musica! 🎵 In italiano puoi dire: «canzone» (song), «chitarra» (guitar), «concerto» (concert). Che musica ascolti quando studi o ti rilassi?",
+      en: "Music time! 🎵 In Italian you can say “canzone” (song), “chitarra” (guitar), “concerto” (concert). What music do you listen to when you study or relax?",
+      hi: "संगीत की बातें! 🎵 इतालवी में कह सकते हो: «canzone» (गाना), «chitarra» (गिटार), «concerto» (कॉन्सर्ट)। पढ़ाई या आराम करते समय तुम कौन-सा संगीत सुनते हो?"
+    }
+  },
+  {
+    id: "animali",
+    label: { it: "Animali", en: "Animals", hi: "जानवर" },
+    keywords: ["animali", "animale", "animal", "animals", "pets", "pet", "जानवर", "पालतू"],
+    reply: {
+      it: "Che bella idea parlare di animali! 🐾 In italiano puoi dire: «cane» (dog), «gatto» (cat), «uccellino» (little bird). Io, per esempio, sono un «criceto» (hamster)! Qual è il tuo animale preferito?",
+      en: "What a lovely idea to talk about animals! 🐾 In Italian you can say “cane” (dog), “gatto” (cat), “uccellino” (little bird). I, for example, am a “criceto” (hamster)! What's your favourite animal?",
+      hi: "जानवरों के बारे में बात करना बहुत अच्छा विचार है! 🐾 इतालवी में कह सकते हो: «cane» (कुत्ता), «gatto» (बिल्ली), «uccellino» (छोटी चिड़िया)। मैं, उदाहरण के लिए, «criceto» (हम्सटर) हूँ! तुम्हारा पसंदीदा जानवर कौन है?"
+    }
+  },
+  {
+    id: "cibo",
+    label: { it: "Cibo", en: "Food", hi: "खाना" },
+    keywords: ["cibo", "cibi", "alimentazione", "food", "खाना", "भोजन"],
+    reply: {
+      it: "Parliamo di cibo! 🍕 In italiano puoi dire: «pane» (bread), «pasta» (pasta), «gelato» (ice cream). La mia parola preferita è «semi di girasole» (sunflower seeds)! Qual è il tuo piatto preferito?",
+      en: "Let's talk about food! 🍕 In Italian you can say “pane” (bread), “pasta” (pasta), “gelato” (ice cream). My favourite phrase is “semi di girasole” (sunflower seeds)! What's your favourite dish?",
+      hi: "चलो खाने के बारे में बात करते हैं! 🍕 इतालवी में कह सकते हो: «pane» (रोटी/ब्रेड), «pasta» (पास्ता), «gelato» (आइसक्रीम)। मेरा पसंदीदा शब्द है «semi di girasole» (सूरजमुखी के बीज)! तुम्हारा पसंदीदा खाना क्या है?"
+    }
+  },
+  {
+    id: "viaggi",
+    label: { it: "Viaggi", en: "Travel", hi: "यात्रा" },
+    keywords: ["viaggi", "viaggio", "travel", "trip", "vacanza", "vacanze", "यात्रा", "घूमना", "सफर"],
+    reply: {
+      it: "Che voglia di partire! ✈️ In italiano puoi dire: «treno» (train), «aereo» (plane), «valigia» (suitcase). Dove vorresti andare: Roma, Firenze o... la mia tana piena di semi?",
+      en: "I'm ready for a trip! ✈️ In Italian you can say “treno” (train), “aereo” (plane), “valigia” (suitcase). Where would you like to go: Rome, Florence or... my cosy burrow full of seeds?",
+      hi: "यात्रा की सोचकर मन खुश हो जाता है! ✈️ इतालवी में कह सकते हो: «treno» (ट्रेन), «aereo» (हवाई जहाज़), «valigia» (सूटकेस)। तुम कहाँ जाना चाहोगे: रोम, फ्लोरेंस या... बीजों से भरी मेरी ताने?"
+    }
+  },
+  {
+    id: "scuola-lavoro",
+    label: { it: "Scuola e lavoro", en: "School & work", hi: "पढ़ाई और काम" },
+    keywords: ["scuola", "lavoro", "studio", "studiare", "school", "work", "job", "study", "स्कूल", "पढ़ाई", "काम", "नौकरी"],
+    reply: {
+      it: "Parliamo di scuola e lavoro! 📚 In italiano puoi dire: «libro» (book), «compito» (homework), «ufficio» (office). Cosa studi o che lavoro ti piacerebbe fare?",
+      en: "Let's talk about school and work! 📚 In Italian you can say “libro” (book), “compito” (homework), “ufficio” (office). What do you study, or what job would you like to do?",
+      hi: "पढ़ाई और काम की बात करते हैं! 📚 इतालवी में कह सकते हो: «libro» (किताब), «compito» (होमवर्क), «ufficio» (ऑफ़िस)। तुम क्या पढ़ते हो या कौन-सा काम करना चाहोगे?"
+    }
+  },
+  {
+    id: "famiglia-amici",
+    label: { it: "Famiglia e amici", en: "Family & friends", hi: "परिवार और दोस्त" },
+    keywords: ["famiglia", "amici", "amico", "family", "friends", "friend", "परिवार", "दोस्त", "दोस्ती"],
+    reply: {
+      it: "Che bel tema! 💛 In italiano puoi dire: «amico» (friend), «famiglia» (family), «fratello» (brother). Raccontami di una persona a cui vuoi bene: come la chiameresti in italiano?",
+      en: "What a lovely topic! 💛 In Italian you can say “amico” (friend), “famiglia” (family), “fratello” (brother). Tell me about someone you care about: how would you describe them in Italian?",
+      hi: "कितना अच्छा विषय है! 💛 इतालवी में कह सकते हो: «amico» (दोस्त), «famiglia» (परिवार), «fratello» (भाई)। अपने किसी प्रिय व्यक्ति के बारे में बताओ: उसे इतालवी में कैसे बताओगे?"
+    }
+  }
+];
+
+const chatTopicMenuTerms = [
+  "di cosa parliamo", "di cosa possiamo parlare", "di cosa puoi parlare", "di cosa sai parlare",
+  "di che cosa parliamo", "di cosa vuoi parlare", "che argomenti", "quali argomenti", "gli argomenti",
+  "argomenti", "parliamo di qualcosa", "cambiamo argomento", "cambiamo discorso", "di che parliamo",
+  "what can we talk about", "what do you want to talk about", "what can you talk about",
+  "what shall we talk about", "what should we talk about", "what topics", "which topics", "topics",
+  "किस बारे में बात", "किस विषय", "किन विषयों", "विषय", "क्या बात करें", "किस चीज़ पर बात"
+];
+
+function getChatTopicBackLabel() {
+  if (hamsterLanguage === "hi") return "↩︎ सुझावों पर वापस";
+  if (hamsterLanguage === "en") return "↩︎ Back to suggestions";
+  return "↩︎ Torna ai suggerimenti";
+}
+
+function getChatTopicsMenuReply() {
+  const names = chatTopics.map(topic => topic.label[hamsterLanguage] || topic.label.it);
+  const list = names.join(" · ");
+  if (hamsterLanguage === "hi") {
+    return `ज़रूर! हम इन विषयों पर बात कर सकते हैं: ${list}। नीचे कोई विषय चुनो या सीधे लिखो, जैसे «जानवरों के बारे में बात करें»!`;
+  }
+  if (hamsterLanguage === "en") {
+    return `Sure! Here's what we can talk about: ${list}. Pick a topic below or type it yourself, for example “let's talk about animals”!`;
+  }
+  return `Certo! Ecco di cosa possiamo parlare: ${list}. Scegli un argomento qui sotto oppure scrivilo direttamente, per esempio «parliamo di animali»!`;
+}
+
+function findChatTopic(normalized) {
+  return chatTopics.find(topic => topic.keywords.some(keyword => {
+    const needle = chatNormalize(keyword);
+    return needle && normalized.includes(needle);
+  })) || null;
+}
+
 function getOfflineChatReply(message) {
   const normalized = chatNormalize(message);
   const includesAny = (...terms) => terms.some(term => normalized.includes(chatNormalize(term)));
@@ -4788,6 +4916,8 @@ function getOfflineChatReply(message) {
     return chatQuizWrongText(lesson);
   }
 
+  chatTopicsOpen = false;
+
   if (includesAny("fammi una domanda", "fai una domanda", "chiedimi una domanda", "chiedimi qualcosa", "mettimi alla prova", "interrogami", "facciamo un quiz", "un quiz", "quiz", "domanda di italiano", "esercitiamoci", "alleniamoci", "quiz me", "ask me a question", "give me a question", "test me", "let s do a quiz", "सवाल पूछो", "सवाल पूछ", "मुझसे पूछो", "क्विज़", "क्विज", "परीक्षा लो", "अभ्यास कराओ") || normalized === "domanda") {
     const lesson = pickChatQuizLesson();
     chatQuiz = { lesson, tries: 0 };
@@ -4815,6 +4945,13 @@ function getOfflineChatReply(message) {
     return entry ? getChatTranslationReply(entry) : getChatNotFoundReply(message);
   }
 
+  if (chatTopicMenuTerms.some(term => includesAny(term))) {
+    chatTopicsOpen = true;
+    return getChatTopicsMenuReply();
+  }
+  const matchedTopic = findChatTopic(normalized);
+  if (matchedTopic) return matchedTopic.reply[hamsterLanguage] || matchedTopic.reply.it;
+
   if (hamsterLanguage === "it") {
     const introMatch = message.match(/^\s*(?:mi chiamo|io sono)\s+([\p{L}][\p{L}\s'-]{1,24})/iu);
     if (introMatch && !includesAny("come si dice", "in inglese", "in hindi", "italiano", "criceto")) {
@@ -4825,7 +4962,7 @@ function getOfflineChatReply(message) {
       return "Ma grazie! Mi fai arrossire sotto il pelo... Ti voglio bene anch'io, piccolo umano. Ora studiamo qualcosa insieme?";
     }
     if (includesAny("cosa sai fare", "cosa puoi fare", "come funzioni", "in cosa mi puoi aiutare", "cosa fai", "che fai", "cosa stai facendo", "come mi puoi aiutare")) {
-      return `Posso chiacchierare, tradurre parole e frasi delle ${allLessons.length} lezioni, insegnarti una parola nuova, farti un quiz lampo e raccontarti barzellette da criceto. Prova a scrivere «fammi una domanda» oppure «come si dice grazie»!`;
+      return `Posso chiacchierare di film, giochi, sport, musica, animali, cibo, viaggi, scuola e famiglia, tradurre parole e frasi delle ${allLessons.length} lezioni, insegnarti una parola nuova, farti un quiz lampo e raccontarti barzellette da criceto. Prova a scrivere «di cosa parliamo?» oppure «fammi una domanda»!`;
     }
     if (includesAny("sono triste", "sono giu", "mi sento giu", "sono stanco", "sono stanca", "sto male", "sono annoiato", "sono annoiata", "che noia", "mi annoio", "ho sonno", "sono preoccupato", "sono preoccupata")) {
       const who = memory.name ? `${memory.name}, mi dispiace` : "Mi dispiace";
@@ -4893,7 +5030,7 @@ function getOfflineChatReply(message) {
       ? findChatDictionaryEntry(message)
       : null;
     if (entry) return getChatTranslationReply(entry);
-    return `Ciao! Sono Hammy e ti ascolto volentieri. Posso tradurre parole e frasi, farti un quiz, insegnarti una parola nuova o raccontarti una barzelletta. Prova a scrivere «come si dice gatto», «fammi una domanda» oppure «insegnami una parola». Nel frattempo puoi allenarti con le ${lessons.length} frasi del livello ${selectedLevel}.`;
+    return `Ciao! Sono Hammy e ti ascolto volentieri. Possiamo parlare di film, giochi, sport, musica e altri argomenti, tradurre parole e frasi, fare un quiz o raccontare una barzelletta. Prova a scrivere «di cosa parliamo?», «come si dice gatto» oppure «fammi una domanda». Nel frattempo puoi allenarti con le ${lessons.length} frasi del livello ${selectedLevel}.`;
   }
 
   if (hamsterLanguage === "hi") {
@@ -4901,7 +5038,7 @@ function getOfflineChatReply(message) {
       return "अरे, शुक्रिया! तुम्हारी बातों से मेरे कान गुलाबी हो गए। चलो, अब कुछ मज़ेदार सीखते हैं!";
     }
     if (includesAny("क्या कर सकते", "क्या करते हो", "कैसे काम करते", "मेरी मदद कैसे", "क्या सकते हो")) {
-      return `मैं बातें कर सकता हूँ, ${allLessons.length} पाठों के शब्द और वाक्यों का अनुवाद कर सकता हूँ, नया शब्द सिखा सकता हूँ, झटपट क्विज़ ले सकता हूँ और चुटकुले सुना सकता हूँ। «सवाल पूछो» या «नया शब्द सिखाओ» लिखकर देखो!`;
+      return `मैं फिल्मों, गेम्स, खेल, संगीत, जानवरों, खाने, यात्रा, पढ़ाई और परिवार के बारे में बात कर सकता हूँ, ${allLessons.length} पाठों के शब्द और वाक्यों का अनुवाद कर सकता हूँ, नया शब्द सिखा सकता हूँ, झटपट क्विज़ ले सकता हूँ और चुटकुले सुना सकता हूँ। «किस बारे में बात करें?» या «सवाल पूछो» लिखकर देखो!`;
     }
     if (includesAny("मैं उदास", "मैं दुखी", "मैं थक", "मुझे नींद", "बोर हो", "मन नहीं", "डर लग")) {
       return "मुझे बहुत बुरा लगा सुनकर! चलो, थोड़ा मन हल्का करते हैं: एक चुटकुला सुनना चाहोगे या आसान सा क्विज़ खेलना चाहोगे?";
@@ -4965,7 +5102,7 @@ function getOfflineChatReply(message) {
       ? findChatDictionaryEntry(message)
       : null;
     if (entry) return getChatTranslationReply(entry);
-    return `मैं सुन रहा हूँ! «सवाल पूछो» से क्विज़ शुरू करो, «नया शब्द सिखाओ» से शब्द सीखो, या «पानी इतालवी में कैसे कहते हैं» जैसा सवाल पूछो। हम मिलकर मज़े से इतालवी सीखेंगे!`;
+    return `मैं सुन रहा हूँ! हम फिल्मों, गेम्स, खेल, संगीत और अन्य विषयों पर बात कर सकते हैं, «सवाल पूछो» से क्विज़ शुरू कर सकते हैं, «नया शब्द सिखाओ» से शब्द सीख सकते हैं, या «पानी इतालवी में कैसे कहते हैं» जैसा सवाल पूछ सकते हैं। हम मिलकर मज़े से इतालवी सीखेंगे!`;
   }
 
   const englishIntro = message.match(/^\s*my name is\s+([a-z][a-z\s'-]{1,24})/i);
@@ -4977,7 +5114,7 @@ function getOfflineChatReply(message) {
     return "Aww, thank you! You're making my whiskers blush. I love studying with you too—now shall we learn something fun together?";
   }
   if (includesAny("what can you do", "how do you work", "what do you do", "what are you doing", "how can you help", "what are you for")) {
-    return `I can chat with you, translate words and sentences from ${allLessons.length} lessons, teach you a new word, quiz you with quick questions and tell hamster jokes. Try “quiz me” or “how do you say grazie”!`;
+    return `I can chat about films, games, sport, music, animals, food, travel, school and family, translate words and sentences from ${allLessons.length} lessons, teach you a new word, quiz you with quick questions and tell hamster jokes. Try “what can we talk about?” or “quiz me”!`;
   }
   if (includesAny("i am sad", "i m sad", "i feel sad", "i am tired", "i m tired", "i feel bad", "i am bored", "i m bored", "i am worried", "i m worried", "i am sick", "i m sick")) {
     const who = memory.name ? `${memory.name}, I'm sorry` : "I'm sorry";
@@ -5045,7 +5182,7 @@ function getOfflineChatReply(message) {
     ? findChatDictionaryEntry(message)
     : null;
   if (entry) return getChatTranslationReply(entry);
-  return `I'm all ears! I can translate words and phrases, quiz you, teach you a new word or tell you a hamster joke. Try “how do you say gatto”, “quiz me” or “teach me a word”. You can also practise with ${lessons.length} phrases at the ${selectedLevel} level.`;
+  return `I'm all ears! We can talk about films, games, sport, music and more, translate words and phrases, play a quiz or share a hamster joke. Try “what can we talk about?”, “how do you say gatto” or “quiz me”. You can also practise with ${lessons.length} phrases at the ${selectedLevel} level.`;
 }
 
 function addChatMessage(text, role) {
@@ -5089,22 +5226,20 @@ function showChatTypingIndicator() {
 }
 
 function getChatSuggestions() {
-  const sets = {
-    it: {
-      idle: ["Fammi una domanda", "Come stai?", "Insegnami una parola", "Una barzelletta"],
-      quiz: ["Indizio", "Passa", "Annulla quiz"]
-    },
-    en: {
-      idle: ["Quiz me", "How are you?", "Teach me a word", "Tell me a joke"],
-      quiz: ["Hint", "Skip", "Cancel quiz"]
-    },
-    hi: {
-      idle: ["सवाल पूछो", "कैसे हो?", "नया शब्द सिखाओ", "एक चुटकुला"],
-      quiz: ["संकेत", "अगला सवाल", "रद्द करो"]
-    }
-  };
-  const localeSet = sets[hamsterLanguage] || sets.it;
-  return chatQuiz ? localeSet.quiz : localeSet.idle;
+  if (chatQuiz) {
+    return hamsterLanguage === "hi"
+      ? ["संकेत", "अगला सवाल", "रद्द करो"]
+      : hamsterLanguage === "en"
+        ? ["Hint", "Skip", "Cancel quiz"]
+        : ["Indizio", "Passa", "Annulla quiz"];
+  }
+  if (chatTopicsOpen) {
+    const topics = chatTopics.map(topic => topic.label[hamsterLanguage] || topic.label.it);
+    return [...topics, getChatTopicBackLabel()];
+  }
+  if (hamsterLanguage === "hi") return ["किस बारे में बात करें?", "सवाल पूछो", "नया शब्द सिखाओ", "एक चुटकुला"];
+  if (hamsterLanguage === "en") return ["What can we talk about?", "Quiz me", "Teach me a word", "Tell me a joke"];
+  return ["Di cosa parliamo?", "Fammi una domanda", "Insegnami una parola", "Una barzelletta"];
 }
 
 function updateChatModeLabel() {
@@ -5134,13 +5269,22 @@ function updateChatModeLabel() {
 function renderChatSuggestions() {
   if (!chatSuggestions) return;
   chatSuggestions.replaceChildren();
+  const backLabel = getChatTopicBackLabel();
   getChatSuggestions().forEach(label => {
+    const isTopic = chatTopicsOpen && label !== backLabel;
+    const isBack = chatTopicsOpen && label === backLabel;
     const button = document.createElement("button");
     button.type = "button";
-    button.className = "chat-suggestion";
+    button.className = `chat-suggestion${isTopic ? " topic" : ""}${isBack ? " back" : ""}`;
     button.textContent = label;
     button.disabled = chatSending;
     button.addEventListener("click", () => {
+      if (isBack) {
+        chatTopicsOpen = false;
+        renderChatSuggestions();
+        chatInput.focus();
+        return;
+      }
       sendChatMessage(label);
     });
     chatSuggestions.appendChild(button);
@@ -5256,6 +5400,7 @@ async function sendChatMessage(rawMessage) {
   chatHistory = chatHistory.slice(-12);
   const endpoint = chatEndpointInput.value.trim();
   const wantsOnline = memory.chatProvider !== "offline" && Boolean(endpoint);
+  if (wantsOnline) chatTopicsOpen = false;
 
   setChatBusy(true);
   showChatTypingIndicator();
@@ -5310,9 +5455,9 @@ async function sendChatMessage(rawMessage) {
 function openChat(shouldFocusInput = true) {
   if (chatMessages.childElementCount === 0) {
     const welcome = {
-      it: `Ciao${memory.name ? ` ${memory.name}` : ""}! Sono Hammy 🐹. Possiamo chiacchierare, tradurre parole o fare un quiz: scegli un suggerimento qui sotto oppure scrivimi!`,
-      hi: `नमस्ते${memory.name ? ` ${memory.name}` : ""}! मैं हैमी हूँ 🐹। हम बातें कर सकते हैं, शब्दों का अनुवाद कर सकते हैं या क्विज़ खेल सकते हैं—नीचे कोई सुझाव चुनो या सीधे लिखो!`,
-      en: `Hello${memory.name ? ` ${memory.name}` : ""}! I'm Hammy 🐹. We can chat, translate words or play a quiz: pick a suggestion below or just write to me!`
+      it: `Ciao${memory.name ? ` ${memory.name}` : ""}! Sono Hammy 🐹. Possiamo chiacchierare di film, giochi, sport, musica e tanto altro, tradurre parole o fare un quiz: scegli un suggerimento qui sotto oppure scrivimi!`,
+      hi: `नमस्ते${memory.name ? ` ${memory.name}` : ""}! मैं हैमी हूँ 🐹। हम फिल्मों, गेम्स, खेल, संगीत और बहुत कुछ पर बात कर सकते हैं, शब्दों का अनुवाद कर सकते हैं या क्विज़ खेल सकते हैं—नीचे कोई सुझाव चुनो या सीधे लिखो!`,
+      en: `Hello${memory.name ? ` ${memory.name}` : ""}! I'm Hammy 🐹. We can chat about films, games, sport, music and more, translate words or play a quiz: pick a suggestion below or just write to me!`
     };
     addChatMessage(welcome[hamsterLanguage], "hamster");
   }
@@ -5657,6 +5802,7 @@ document.querySelector("#closeChatButton").addEventListener("click", () => chatD
 chatProviderSelect.addEventListener("change", () => {
   memory.chatProvider = chatProviderSelect.value;
   chatQuiz = null;
+  chatTopicsOpen = false;
   saveLocalMemory();
   refreshLessonLanguageStatus();
   updateChatModeLabel();
@@ -5675,6 +5821,7 @@ chatDialog.addEventListener("close", () => {
   activeChatRecognition = undefined;
   chatMicButton.classList.remove("listening");
   chatStatus.textContent = "";
+  chatTopicsOpen = false;
 });
 chatForm.addEventListener("submit", event => {
   event.preventDefault();

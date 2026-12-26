@@ -1033,6 +1033,9 @@ body {
   transition: background .15s ease, border-color .15s ease, transform .15s ease;
 }
 .chat-suggestion:hover:not(:disabled) { background: #fff1d9; border-color: #e5bd84; transform: translateY(-1px); }
+.chat-suggestion.topic { background: #fff4df; border-color: #e6bd7f; }
+.chat-suggestion.topic:hover:not(:disabled) { background: #ffe9c6; }
+.chat-suggestion.back { background: #f6efe4; color: #80664a; border-style: dashed; }
 .chat-suggestion:active:not(:disabled) { transform: translateY(0); }
 .chat-suggestion:focus-visible { outline: 2px solid #e08f3c; outline-offset: 2px; }
 .chat-suggestion:disabled { opacity: .55; cursor: wait; }
