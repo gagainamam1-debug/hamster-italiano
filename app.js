@@ -4244,39 +4244,118 @@ function nextLesson() {
   applyHamsterColor(hamsterColorSelect.value);
 }
 
-function findSpeechVoice(locale) {
-  const languageCode = locale.split("-")[0].toLowerCase();
-  const voices = window.speechSynthesis.getVoices()
-    .filter(voice => voice.lang.toLowerCase().startsWith(languageCode));
-  return voices.find(voice =>
-    voice.localService && hasEnhancedSpeechVoice(voice)
-  ) || voices.find(voice => voice.localService && voice.default) ||
-    voices.find(voice => voice.localService) ||
-    voices.find(voice => voice.default) ||
-    voices[0];
+function hasNativeVoice() {
+  try {
+    return typeof window.AndroidVoice !== "undefined" && window.AndroidVoice !== null;
+  } catch (error) {
+    return false;
+  }
+}
+
+function hasSpeechSupport() {
+  return hasNativeVoice() || "speechSynthesis" in window;
 }
 
 function hasEnhancedSpeechVoice(voice) {
-  return /natural|neural|enhanced|premium/i.test(`${voice.name} ${voice.voiceURI}`);
+  if (!voice) return false;
+  return /natural|neural|online|enhanced|premium|wavenet|studio|google/i.test(`${voice.name || ""} ${voice.voiceURI || ""}`);
+}
+
+function getSpeechVoices() {
+  if (!("speechSynthesis" in window)) return [];
+  try {
+    return window.speechSynthesis.getVoices() || [];
+  } catch (error) {
+    return [];
+  }
+}
+
+function speechVoiceScore(voice, locale, preferLocal) {
+  if (!voice) return -1;
+  const target = String(locale || "it-IT").toLowerCase().replace("_", "-");
+  const lang = String(voice.lang || "").toLowerCase().replace("_", "-");
+  const base = target.split("-")[0];
+  if (!lang) return -1;
+  let score = 0;
+  if (lang === target) score += 60;
+  else if (lang === base) score += 50;
+  else if (lang.startsWith(`${base}-`)) score += 40;
+  else if (lang.startsWith(base)) score += 30;
+  else return -1;
+
+  const name = `${voice.name || ""} ${voice.voiceURI || ""}`.toLowerCase();
+  if (/natural|neural/.test(name)) score += 140;
+  else if (/online|wavenet|studio|premium|enhanced/.test(name)) score += 95;
+  if (/google/.test(name)) score += 75;
+  if (/compact|espeak|festival|pico|robot|synthetic/.test(name)) score -= 80;
+  if (!voice.localService) {
+    // Le voci online (es. Microsoft ... Online Natural) suonano molto meglio,
+    // ma non funzionano senza connessione: restano dietro alle locali se offline.
+    score += preferLocal ? -150 : 30;
+  } else {
+    score += 12;
+  }
+  if (voice.default) score += 4;
+  return score;
+}
+
+function findSpeechVoice(locale, options = {}) {
+  const voices = getSpeechVoices();
+  if (!voices.length) return null;
+  const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+  const preferLocal = options.preferLocal ?? offline;
+  let best = null;
+  let bestScore = -1;
+  voices.forEach(voice => {
+    const score = speechVoiceScore(voice, locale, preferLocal);
+    if (score > bestScore) {
+      best = voice;
+      bestScore = score;
+    }
+  });
+  return bestScore >= 0 ? best : null;
 }
 
 function missingVoiceMessage(locale) {
   const languageNames = { "it-IT": "italiana", "hi-IN": "hindi", "en-US": "inglese" };
+  if (hasNativeVoice()) {
+    return `La voce ${languageNames[locale] || locale} non è disponibile sul dispositivo. Puoi installarla dalle impostazioni di sintesi vocale di Android.`;
+  }
   return `Non trovo una voce ${languageNames[locale] || locale} installata. Aggiungila nelle impostazioni vocali del dispositivo per ascoltare Hammy in questa lingua.`;
 }
 
 function speechVoiceStatus(locale, voice) {
   if (!voice) return missingVoiceMessage(locale);
   if (hasEnhancedSpeechVoice(voice)) return "";
-  return `La voce di sistema "${voice.name}" potrebbe sembrare sintetica. Installa una voce avanzata nelle impostazioni vocali del dispositivo per un suono più naturale.`;
+  return `Voce di sistema: ${voice.name}. Per un suono più naturale puoi installare una voce neurale nelle impostazioni vocali del dispositivo.`;
+}
+
+function getNativeVoiceInfo(locale) {
+  if (!hasNativeVoice() || typeof window.AndroidVoice.getVoiceInfo !== "function") return null;
+  try {
+    const raw = window.AndroidVoice.getVoiceInfo(locale);
+    return raw ? JSON.parse(raw) : null;
+  } catch (error) {
+    return null;
+  }
 }
 
 function updateChatVoiceStatus() {
+  if (!chatDialog.open) return;
+  const locale = hamsterDialogues[hamsterLanguage].locale;
+  if (hasNativeVoice()) {
+    const info = getNativeVoiceInfo(locale);
+    if (!info || info.ready === false) {
+      chatStatus.textContent = "Voce del dispositivo in preparazione…";
+      return;
+    }
+    chatStatus.textContent = info.available ? "" : missingVoiceMessage(locale);
+    return;
+  }
   if (!("speechSynthesis" in window)) {
     chatStatus.textContent = "La sintesi vocale non è supportata da questo browser.";
     return;
   }
-  const locale = hamsterDialogues[hamsterLanguage].locale;
   chatStatus.textContent = speechVoiceStatus(locale, findSpeechVoice(locale));
 }
 
@@ -4286,27 +4365,142 @@ if ("speechSynthesis" in window) {
   });
 }
 
-function speak(text, locale = "it-IT") {
+function cleanSpeechText(text) {
+  return String(text || "")
+    .replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}\u{200D}\u{20E3}]/gu, " ")
+    .replace(/[\u{1F3FB}-\u{1F3FF}]/gu, " ")
+    .replace(/[«»“”"]/g, " ")
+    .replace(/[—–]/g, ", ")
+    .replace(/[…·•|]/g, ", ")
+    .replace(/\s*,\s*/g, ", ")
+    .replace(/,\s*([.!?;:])/g, "$1")
+    .replace(/\s+([.!?;:,])/g, "$1")
+    .replace(/^[,\s]+|[,\s]+$/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function splitSpeechText(text, maxLength = 180) {
+  const clean = cleanSpeechText(text);
+  if (!clean) return [];
+  const sentences = clean.match(/[^.!?;]+[.!?;]*/g) || [clean];
+  const grouped = [];
+  let current = "";
+  sentences.forEach(sentence => {
+    const piece = sentence.trim();
+    if (!piece) return;
+    if (current && (current.length + 1 + piece.length) > maxLength) {
+      grouped.push(current);
+      current = piece;
+    } else {
+      current = current ? `${current} ${piece}` : piece;
+    }
+  });
+  if (current) grouped.push(current);
+
+  const chunks = [];
+  grouped.forEach(chunk => {
+    let rest = chunk.trim();
+    while (rest.length > maxLength) {
+      let cut = rest.lastIndexOf(", ", maxLength);
+      if (cut < Math.floor(maxLength * 0.5)) cut = rest.lastIndexOf(" ", maxLength);
+      if (cut <= 0) cut = maxLength;
+      chunks.push(rest.slice(0, cut + 1).trim());
+      rest = rest.slice(cut + 1).trim();
+    }
+    if (rest) chunks.push(rest);
+  });
+  return chunks;
+}
+
+let speechRunId = 0;
+
+function stopSpeech() {
+  speechRunId += 1;
+  if (hasNativeVoice()) {
+    try {
+      window.AndroidVoice.stop?.();
+    } catch (error) {
+      // ignora: il bridge nativo potrebbe non essere pronto
+    }
+  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
+
+function speak(text, locale = "it-IT", options = {}) {
   if (!soundEnabled) return;
+  const chunks = splitSpeechText(text);
+  if (!chunks.length) return;
+  const rate = options.rate ?? 0.95;
+  const pitch = options.pitch ?? 1;
+  const runId = ++speechRunId;
+
+  if (hasNativeVoice()) {
+    try {
+      const info = getNativeVoiceInfo(locale);
+      if (info && info.ready && info.available === false) {
+        if (chatDialog.open) chatStatus.textContent = missingVoiceMessage(locale);
+        return;
+      }
+      window.AndroidVoice.stop?.();
+      chunks.forEach((chunk, index) => {
+        window.AndroidVoice.speak(chunk, locale, rate, pitch, index === 0);
+      });
+      return;
+    } catch (error) {
+      console.warn("Voce Android non disponibile:", error);
+    }
+  }
+
   if (!("speechSynthesis" in window)) {
     if (chatDialog.open) chatStatus.textContent = "La sintesi vocale non è supportata da questo browser.";
     return;
   }
-  const voice = findSpeechVoice(locale);
-  if (!voice) {
+  const synth = window.speechSynthesis;
+  const initialVoice = findSpeechVoice(locale);
+  if (!initialVoice) {
     if (chatDialog.open) chatStatus.textContent = missingVoiceMessage(locale);
     return;
   }
+  synth.cancel();
+  if (chatDialog.open) chatStatus.textContent = speechVoiceStatus(locale, initialVoice);
 
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(text);
-  utterance.lang = locale;
-  utterance.rate = 0.9;
-  utterance.pitch = 1;
-  utterance.volume = 0.82;
-  utterance.voice = voice;
-  if (chatDialog.open) chatStatus.textContent = speechVoiceStatus(locale, voice);
-  window.speechSynthesis.speak(utterance);
+  let index = 0;
+  let forceLocal = false;
+  const speakNext = () => {
+    if (runId !== speechRunId || index >= chunks.length) return;
+    const chunk = chunks[index];
+    const voice = findSpeechVoice(locale, { preferLocal: forceLocal }) || initialVoice;
+    const utterance = new SpeechSynthesisUtterance(chunk);
+    utterance.lang = locale;
+    utterance.rate = rate;
+    utterance.pitch = pitch;
+    utterance.volume = 1;
+    utterance.voice = voice;
+    utterance.onend = () => {
+      if (runId !== speechRunId) return;
+      index += 1;
+      if (index < chunks.length) {
+        setTimeout(() => {
+          if (runId === speechRunId) speakNext();
+        }, 45);
+      }
+    };
+    utterance.onerror = event => {
+      if (runId !== speechRunId) return;
+      const reason = event?.error || "";
+      if (reason === "canceled" || reason === "interrupted") return;
+      if (!forceLocal && (!voice.localService || reason === "network" || reason === "synthesis-failed")) {
+        forceLocal = true;
+        speakNext();
+        return;
+      }
+      index += 1;
+      if (index < chunks.length) speakNext();
+    };
+    synth.speak(utterance);
+  };
+  speakNext();
 }
 
 function chatNormalize(text) {
@@ -5324,20 +5518,12 @@ function startListeningGame() {
 }
 
 function playListeningPrompt(lesson) {
-  if (!soundEnabled || !("speechSynthesis" in window)) {
+  if (!soundEnabled || !hasSpeechSupport()) {
     const prompt = gameContent.querySelector(".game-prompt");
-    prompt.hidden = false;
+    if (prompt) prompt.hidden = false;
     return;
   }
-
-  window.speechSynthesis.cancel();
-  const utterance = new SpeechSynthesisUtterance(lesson.prompt);
-  utterance.lang = lesson.lang === "hi" ? "hi-IN" : "en-US";
-  utterance.rate = 0.82;
-  const voice = window.speechSynthesis.getVoices()
-    .find(item => item.lang.toLowerCase().startsWith(lesson.lang));
-  if (voice) utterance.voice = voice;
-  window.speechSynthesis.speak(utterance);
+  speak(lesson.prompt, lesson.lang === "hi" ? "hi-IN" : "en-US", { rate: 0.85, pitch: 1 });
 }
 
 function renderListeningQuestion() {
@@ -5359,7 +5545,7 @@ function renderListeningQuestion() {
   prompt.className = "game-prompt";
   prompt.textContent = lesson.prompt;
   prompt.lang = lesson.lang;
-  prompt.hidden = soundEnabled && "speechSynthesis" in window;
+  prompt.hidden = soundEnabled && hasSpeechSupport();
   const replay = makeButton("🔊 Riascolta", "game-secondary-button listen-button", () => playListeningPrompt(lesson));
   const answers = document.createElement("div");
   answers.className = "game-answers";
@@ -5388,7 +5574,7 @@ function renderListeningQuestion() {
 
 function finishListeningGame() {
   clearGameTimers();
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  stopSpeech();
   gameContent.replaceChildren();
   const result = document.createElement("p");
   result.className = "game-result";
@@ -5578,7 +5764,7 @@ document.querySelector("#resetButton").addEventListener("click", () => {
 document.querySelector("#soundButton").addEventListener("click", event => {
   soundEnabled = !soundEnabled;
   event.currentTarget.textContent = soundEnabled ? "🔊" : "🔇";
-  if (!soundEnabled && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (!soundEnabled) stopSpeech();
 });
 
 renderMemory();
