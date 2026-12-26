@@ -3532,6 +3532,7 @@ const chatEndpointInput = document.querySelector("#chatEndpointInput");
 const booksDialog = document.querySelector("#booksDialog");
 const bookList = document.querySelector("#bookList");
 const booksStatus = document.querySelector("#booksStatus");
+const courseStatus = document.querySelector("#courseStatus");
 const memoryStorageKey = "hamster-italiano-memory-v1";
 const learningGoals = [
   "Parole e vocaboli",
@@ -3545,6 +3546,66 @@ const learningGoalTranslations = {
   "Conversazione in italiano": { it: "conversazione in italiano", hi: "इतालवी बातचीत", en: "Italian conversation" },
   "Parole per parlare di anime": { it: "parole per parlare di anime", hi: "एनीमे के बारे में इतालवी शब्द", en: "Italian words for talking about anime" }
 };
+const courseLevels = {
+  A1: {
+    name: "Base",
+    matches: lesson => lesson.level === "easy" && lesson.topic === "base"
+  },
+  A2: {
+    name: "Elementare",
+    matches: lesson =>
+      (lesson.level === "easy" && lesson.topic === "vocabolario") ||
+      (lesson.level === "medium" && lesson.topic === "frasi")
+  },
+  B1: {
+    name: "Intermedio",
+    matches: lesson => lesson.level === "hard"
+  }
+};
+let activeCourse = null;
+
+function createEmptyCourseProgress() {
+  return { A1: [], A2: [], B1: [] };
+}
+
+function normalizeCourseProgress(savedProgress) {
+  const progress = createEmptyCourseProgress();
+  if (!savedProgress || typeof savedProgress !== "object") return progress;
+  Object.keys(courseLevels).forEach(code => {
+    const config = courseLevels[code];
+    const raw = Array.isArray(savedProgress[code]) ? savedProgress[code] : [];
+    progress[code] = [...new Set(raw.filter(index =>
+      Number.isInteger(index) &&
+      index >= 0 &&
+      index < allLessons.length &&
+      config.matches(allLessons[index])
+    ))];
+  });
+  return progress;
+}
+
+function getCourseLessonEntries(code) {
+  const config = courseLevels[code];
+  if (!config) return [];
+  return allLessons
+    .map((lesson, index) => ({ lesson, index }))
+    .filter(entry => config.matches(entry.lesson));
+}
+
+function getCourseLanguageEntries(code, languageCode) {
+  const entries = getCourseLessonEntries(code);
+  if (languageCode === "all") return entries;
+  if (languageCode === "en" || languageCode === "hi") {
+    return entries.filter(entry => entry.lesson.lang === languageCode);
+  }
+  return entries.filter(entry => entry.lesson.lang === "en");
+}
+
+function getCourseResumeIndex(code, courseLessons) {
+  const completed = new Set(memory.courseProgress?.[code] || []);
+  const firstUnfinished = courseLessons.findIndex(lesson => !completed.has(lesson.sourceIndex));
+  return firstUnfinished === -1 ? 0 : firstUnfinished;
+}
 
 function localizedLearningGoal(language) {
   return learningGoalTranslations[memory.goal]?.[language] || memory.goal;
@@ -3612,6 +3673,7 @@ function readLocalMemory() {
         ? saved.chatProvider
         : "offline",
       chatEndpoint: typeof saved.chatEndpoint === "string" ? saved.chatEndpoint.trim().slice(0, 500) : "",
+      courseProgress: normalizeCourseProgress(saved.courseProgress),
       onboardingComplete: saved.onboardingComplete === true &&
         typeof saved.name === "string" && saved.name.trim().length > 0 &&
         learningGoals.includes(saved.goal),
@@ -3623,6 +3685,7 @@ function readLocalMemory() {
       name: "", correctAnswers: 0, lastActivity: "", goal: learningGoals[0],
       level: "easy", language: "it", color: "honey",
       lessonLanguage: "all", chatProvider: "openai", chatEndpoint: "",
+      courseProgress: createEmptyCourseProgress(),
       onboardingComplete: false, storageWarning: true
     };
   }
@@ -3641,6 +3704,7 @@ function saveLocalMemory() {
       color: memory.color,
       chatProvider: memory.chatProvider,
       chatEndpoint: memory.chatEndpoint,
+      courseProgress: memory.courseProgress,
       onboardingComplete: memory.onboardingComplete
     }));
     memory.storageWarning = false;
@@ -3651,6 +3715,32 @@ function saveLocalMemory() {
     memoryStatus.textContent = "Non riesco a salvare la memoria su questo dispositivo.";
     return false;
   }
+}
+
+function renderCourseProgress() {
+  const languageCode = memory.lessonLanguage;
+  document.querySelectorAll(".course-level-card").forEach(card => {
+    const code = card.dataset.course;
+    const config = courseLevels[code];
+    if (!config) return;
+    const available = getCourseLanguageEntries(code, languageCode);
+    const availableIndexes = new Set(available.map(entry => entry.index));
+    const completed = new Set(memory.courseProgress?.[code] || []);
+    const done = [...completed].filter(index => availableIndexes.has(index)).length;
+    const total = available.length;
+    const ratio = total ? Math.min(1, done / total) : 0;
+    const bar = card.querySelector(".course-level-bar > span");
+    if (bar) bar.style.width = `${ratio * 100}%`;
+    const meta = card.querySelector(".course-level-meta");
+    const complete = total > 0 && done >= total;
+    const label = total === 0
+      ? "Non disponibile in questa lingua"
+      : complete
+        ? `${total} / ${total} · Completato ✓`
+        : `${done} / ${total} · ${done > 0 ? "Continua" : "Inizia"}`;
+    if (meta) meta.textContent = label;
+    card.setAttribute("aria-label", `Corso ${code} ${config.name}: ${label}`);
+  });
 }
 
 function renderMemory() {
@@ -3672,6 +3762,7 @@ function renderMemory() {
   } else {
     memoryStatus.textContent = "Nome e progressi restano solo su questo dispositivo.";
   }
+  renderCourseProgress();
 }
 
 function applyHamsterColor(colorName) {
@@ -3780,8 +3871,11 @@ document.querySelector("#clearMemoryButton").addEventListener("click", () => {
     name: "", correctAnswers: 0, lastActivity: "", goal: learningGoals[0],
     level: "easy", language: "it", color: "honey",
     lessonLanguage: "all", chatProvider: "offline", chatEndpoint: "",
+    courseProgress: createEmptyCourseProgress(),
     onboardingComplete: false, storageWarning: false
   };
+  activeCourse = null;
+  courseStatus.textContent = "";
   lessons = allLessons.filter(lesson => lesson.level === memory.level);
   index = 0;
   lessonLevelSelect.value = memory.level;
@@ -3805,6 +3899,8 @@ document.querySelector("#clearMemoryButton").addEventListener("click", () => {
 document.querySelector("#startLessonButton").addEventListener("click", async event => {
   const button = event.currentTarget;
   button.disabled = true;
+  activeCourse = null;
+  courseStatus.textContent = "";
   lessonLanguageStatus.textContent = "Hammy prepara la lezione…";
   const ready = await loadLessonsForPreferences();
   button.disabled = false;
@@ -3813,6 +3909,28 @@ document.querySelector("#startLessonButton").addEventListener("click", async eve
   lessonScreen.hidden = false;
   renderLesson();
   roamHamster();
+});
+
+document.querySelectorAll(".course-level-card").forEach(button => {
+  button.addEventListener("click", async () => {
+    const code = button.dataset.course;
+    if (!courseLevels[code]) return;
+    const cards = [...document.querySelectorAll(".course-level-card")];
+    cards.forEach(card => { card.disabled = true; });
+    activeCourse = code;
+    courseStatus.textContent = `Hammy prepara il corso ${code}…`;
+    const ready = await loadCourseLessons(code);
+    cards.forEach(card => { card.disabled = false; });
+    if (!ready) {
+      activeCourse = null;
+      return;
+    }
+    courseStatus.textContent = "";
+    homeScreen.hidden = true;
+    lessonScreen.hidden = false;
+    renderLesson();
+    roamHamster();
+  });
 });
 
 document.querySelector("#homeButton").addEventListener("click", () => {
@@ -3837,6 +3955,7 @@ lessonSourceLanguageSelect.addEventListener("change", () => {
   saveLocalMemory();
   index = 0;
   refreshLessonLanguageStatus();
+  renderCourseProgress();
 });
 
 hamsterLanguageSelect.addEventListener("change", () => {
@@ -3967,6 +4086,71 @@ async function loadLessonsForPreferences() {
   }
 }
 
+async function loadCourseLessons(code) {
+  const generation = ++lessonLoadGeneration;
+  const baseEntries = getCourseLessonEntries(code);
+  const languageCode = memory.lessonLanguage;
+  const language = lessonLanguages.find(item => item.code === languageCode);
+  if (!language) {
+    courseStatus.textContent = "Seleziona una lingua valida per il corso.";
+    return false;
+  }
+
+  if (languageCode === "all" || languageCode === "en" || languageCode === "hi") {
+    const matching = baseEntries.filter(entry =>
+      languageCode === "all" || entry.lesson.lang === languageCode
+    );
+    if (!matching.length) {
+      courseStatus.textContent = `Non ci sono ancora lezioni del corso ${code} in ${language.name}.`;
+      return false;
+    }
+    lessons = matching.map(entry => ({ ...entry.lesson, sourceIndex: entry.index }));
+    index = getCourseResumeIndex(code, lessons);
+    return true;
+  }
+
+  if (memory.chatProvider === "offline") {
+    courseStatus.textContent =
+      `${language.flag} Per il corso in ${language.name} serve una connessione IA online; scegli English o हिन्दी oppure attiva l'IA.`;
+    return false;
+  }
+
+  const templates = baseEntries.filter(entry => entry.lesson.lang === "en");
+  if (!templates.length) {
+    courseStatus.textContent = "Non ci sono ancora frasi modello per questo corso.";
+    return false;
+  }
+
+  courseStatus.textContent = `Hammy sta preparando il corso in ${language.name}…`;
+  try {
+    const translations = await requestLessonTranslations(
+      languageCode,
+      templates.map(entry => entry.lesson.prompt)
+    );
+    if (generation !== lessonLoadGeneration) return false;
+    if (!Array.isArray(translations) || translations.length !== templates.length ||
+        translations.some(text => typeof text !== "string" || !text.trim())) {
+      throw new Error("Il backend non ha restituito tutte le traduzioni del corso.");
+    }
+    lessons = templates.map((entry, lessonIndex) => ({
+      ...entry.lesson,
+      sourceIndex: entry.index,
+      hint: `Scegli la traduzione italiana della frase in ${language.name}`,
+      prompt: translations[lessonIndex],
+      lang: languageCode
+    }));
+    index = getCourseResumeIndex(code, lessons);
+    return true;
+  } catch (error) {
+    if (generation !== lessonLoadGeneration) return false;
+    console.error("Non riesco a preparare il corso tradotto:", error);
+    courseStatus.textContent = error instanceof Error
+      ? error.message
+      : "Non riesco a preparare il corso. Controlla il backend e riprova.";
+    return false;
+  }
+}
+
 function shuffleAnswers(answers) {
   const list = [...answers];
   for (let i = list.length - 1; i > 0; i--) {
@@ -3987,7 +4171,9 @@ function renderLesson() {
   promptHint.textContent = lesson.hint;
   promptText.textContent = lesson.prompt;
   promptText.lang = lesson.lang;
-  progressLabel.textContent = `${index + 1} / ${lessons.length}`;
+  progressLabel.textContent = activeCourse
+    ? `${activeCourse} · ${index + 1} / ${lessons.length}`
+    : `${index + 1} / ${lessons.length}`;
   progressBar.style.width = `${((index + 1) / lessons.length) * 100}%`;
   speechBubble.textContent = hamsterDialogues[hamsterLanguage].readyMessage;
   answerList.replaceChildren();
@@ -4008,6 +4194,14 @@ function checkAnswer(answer, button) {
   if (answer === lesson.correct) {
     locked = true;
     memory.correctAnswers += 1;
+    if (activeCourse && memory.courseProgress[activeCourse]) {
+      const sourceIndex = Number.isInteger(lesson.sourceIndex)
+        ? lesson.sourceIndex
+        : allLessons.indexOf(lesson);
+      if (sourceIndex >= 0 && !memory.courseProgress[activeCourse].includes(sourceIndex)) {
+        memory.courseProgress[activeCourse].push(sourceIndex);
+      }
+    }
     button.classList.add("correct");
     const dialogue = hamsterDialogues[hamsterLanguage];
     const praise = dialogue.correctMessages[index % dialogue.correctMessages.length];

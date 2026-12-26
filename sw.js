@@ -1,8 +1,8 @@
-﻿const CACHE_NAME = "hamster-italiano-v30";
+﻿const CACHE_NAME = "hamster-italiano-v31";
 const APP_FILES = [
   "./",
   "./index.html",
-  "./styles.css?v=30",
+  "./styles.css?v=31",
   "./books.js",
   "./app.js",
   "./manifest.webmanifest",
