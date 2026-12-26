@@ -9,6 +9,16 @@ Una web app installabile per esercitarsi con parole hindi e inglesi tradotte in 
 3. In **Settings → Pages**, scegli **GitHub Actions** come sorgente di pubblicazione.
 4. Attendi il completamento del workflow **Deploy to GitHub Pages** nella scheda **Actions**. Il sito sarà disponibile all'indirizzo `https://<nome-utente>.github.io/hamster-italiano/`.
 
+## Voce di Hammy
+
+Hammy legge le risposte della chat, le barzellette e i giochi con la sintesi vocale del dispositivo. L'app sceglie automaticamente la voce più naturale disponibile:
+
+- nel browser preferisce le voci neurali/naturali (ad esempio Microsoft Elsa Online Natural o Google) quando c'è connessione, con fallback alle voci locali offline;
+- nell'app Android usa la sintesi nativa `TextToSpeech` con la voce di qualità migliore installata sul telefono;
+- il testo viene ripulito da emoji e simboli e letto a blocchi brevi con pause naturali.
+
+Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impostazioni di sintesi vocale del dispositivo.
+
 ## Installare su iPhone
 
 1. Apri il link pubblico con Safari.
