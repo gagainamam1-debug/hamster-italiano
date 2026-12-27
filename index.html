@@ -8,10 +8,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
-    <!-- v35: voce naturale e argomenti di conversazione (film, giochi, sport, musica e altro) -->
+    <!-- v36: capitoli A1-B1 (1000), colore nero, spiegazione errori e correzioni -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=35" />
+    <link rel="stylesheet" href="styles.css?v=36" />
   </head>
   <body>
     <main class="app-shell">
@@ -56,6 +56,7 @@
                 <option value="cream">Crema</option>
                 <option value="gray">Grigio</option>
                 <option value="white">Bianco</option>
+                <option value="black">Nero</option>
               </select>
             </label>
             <label class="lesson-control" for="chatProviderSelect">
@@ -82,6 +83,10 @@
               <option value="Conversazione in italiano">Conversazione in italiano</option>
               <option value="Parole per parlare di anime">Parole per parlare di anime</option>
             </select>
+          </label>
+          <label class="home-check" for="showErrorsCheckbox">
+            <input id="showErrorsCheckbox" type="checkbox" checked />
+            <span>Mostra gli errori con la traduzione e la risposta esatta</span>
           </label>
         </section>
 
@@ -112,6 +117,33 @@
           <p class="course-status" id="courseStatus" aria-live="polite"></p>
         </section>
 
+        <section class="home-chapters" aria-labelledby="chaptersHomeTitle">
+          <p class="home-eyebrow course-eyebrow">1000 CAPITOLI · A1 · A2 · B1</p>
+          <h2 id="chaptersHomeTitle">Capitoli per livello e categoria</h2>
+          <p class="home-help">Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
+          <div class="chapter-picker-grid">
+            <label class="lesson-control" for="chapterLevelSelect">
+              <span>Livello del capitolo</span>
+              <select id="chapterLevelSelect">
+                <option value="A1">A1 · Base</option>
+                <option value="A2">A2 · Elementare</option>
+                <option value="B1">B1 · Intermedio</option>
+              </select>
+            </label>
+            <label class="lesson-control" for="chapterCategorySelect">
+              <span>Categoria</span>
+              <select id="chapterCategorySelect"></select>
+            </label>
+            <label class="lesson-control chapter-select" for="chapterSelect">
+              <span>Capitolo</span>
+              <select id="chapterSelect"></select>
+            </label>
+          </div>
+          <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
+          <p class="course-status" id="chapterStatus" aria-live="polite"></p>
+          <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
+        </section>
+
         <section class="home-memory" aria-labelledby="memoryTitle">
           <h2 id="memoryTitle">Hammy si ricorda di te</h2>
           <p class="home-help">Salva il tuo nome e i progressi per ritrovarli sullo stesso dispositivo.</p>
@@ -128,7 +160,7 @@
         <button class="home-start" id="startLessonButton" type="button">Inizia a imparare <span aria-hidden="true">→</span></button>
 
         <section class="home-shortcuts" aria-label="Altre attività">
-          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Scarica i libri</strong><small>Racconti da leggere offline</small></button>
+          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Libri e capitoli</strong><small>49 racconti + 1000 capitoli A1–B1</small></button>
           <button class="home-shortcut" id="homeChatButton" type="button"><span>💬</span><strong>Parla e chatta</strong><small>Scrivi o usa il microfono</small></button>
           <button class="home-shortcut" id="homeGamesButton" type="button"><span>🎮</span><strong>Mini-giochi</strong><small>Allena le parole con i giochi</small></button>
         </section>
@@ -151,6 +183,7 @@
           <p id="promptHint" class="prompt-hint">Traduci dall'hindi all'italiano</p>
           <h1 id="promptText" lang="hi">नमस्ते</h1>
           <div class="answer-list" id="answerList"></div>
+          <div class="error-panel" id="errorPanel" aria-live="polite" hidden></div>
         </section>
 
         <section class="stage" id="stage">
@@ -266,17 +299,37 @@
     <dialog class="books-dialog" id="booksDialog" aria-labelledby="booksTitle">
       <section class="books-panel">
         <header class="games-header">
-          <h2 id="booksTitle">Letture facili</h2>
+          <h2 id="booksTitle">Libri e capitoli</h2>
           <button class="icon-button close-game" id="closeBooksButton" type="button" aria-label="Chiudi biblioteca">×</button>
         </header>
-        <p class="books-intro">Racconti originali per giovani lettori (12–17 anni), in italiano facile con traduzione inglese e hindi. Scarica un file HTML e leggilo anche senza connessione.</p>
+        <p class="books-intro">49 racconti originali per giovani lettori (12–17 anni) e 1000 capitoli in italiano facile (A1–B1, 9 categorie) con traduzione inglese e hindi. Scarica un file HTML per leggerlo anche senza connessione oppure allenati con Hammy.</p>
+        <h3 class="library-heading">Racconti</h3>
         <div class="book-list" id="bookList"></div>
+        <h3 class="library-heading" id="chapterLibraryTitle">Capitoli A1–B1</h3>
+        <p class="chapter-library-help">Scegli livello e categoria: i capitoli si aprono come lezioni con frasi e parole da tradurre. Se fai più di 5 errori, il capitolo ricomincia.</p>
+        <div class="chapter-library-filters">
+          <label class="lesson-control" for="libraryChapterLevel">
+            <span>Livello</span>
+            <select id="libraryChapterLevel">
+              <option value="A1">A1 · Base</option>
+              <option value="A2">A2 · Elementare</option>
+              <option value="B1">B1 · Intermedio</option>
+            </select>
+          </label>
+          <label class="lesson-control" for="libraryChapterCategory">
+            <span>Categoria</span>
+            <select id="libraryChapterCategory"></select>
+          </label>
+        </div>
+        <p class="chapter-library-meta" id="chapterListMeta" aria-live="polite"></p>
+        <div class="chapter-list" id="chapterList"></div>
         <p class="chat-status" id="booksStatus" aria-live="polite"></p>
       </section>
     </dialog>
 
-    <script src="books.js?v=35"></script>
-    <script src="app.js?v=35"></script>
+    <script src="books.js?v=36"></script>
+    <script src="chapters.js?v=36"></script>
+    <script src="app.js?v=36"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {

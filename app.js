@@ -47,6 +47,35 @@ const lessonLanguages = [
   { code: "zu", name: "isiZulu", flag: "🇿🇦", locale: "zu-ZA" }
 ];
 
+const chapterLevels = ["A1", "A2", "B1"];
+const chapterCategories = [
+  { id: "film", label: "Film e serie" },
+  { id: "giochi", label: "Giochi" },
+  { id: "sport", label: "Sport" },
+  { id: "musica", label: "Musica" },
+  { id: "animali", label: "Animali" },
+  { id: "cibo", label: "Cibo" },
+  { id: "viaggi", label: "Viaggi" },
+  { id: "scuola-lavoro", label: "Scuola e lavoro" },
+  { id: "famiglia-amici", label: "Famiglia e amici" }
+];
+const chapterCategoryIds = chapterCategories.map(category => category.id);
+const chapterCategoryLabels = Object.fromEntries(chapterCategories.map(category => [category.id, category.label]));
+const chapterData = typeof hamsterChapters !== "undefined" && Array.isArray(hamsterChapters)
+  ? hamsterChapters
+  : [];
+const chapterById = new Map(chapterData.map(chapter => [chapter.id, chapter]));
+const chapterGroups = new Map();
+chapterData.forEach(chapter => {
+  const key = `${chapter.level}|${chapter.category}`;
+  if (!chapterGroups.has(key)) chapterGroups.set(key, []);
+  chapterGroups.get(key).push(chapter);
+});
+
+function getChapterGroup(level, category) {
+  return chapterGroups.get(`${level}|${category}`) || [];
+}
+
 const allLessons = [
   {
     "level": "easy",
@@ -3488,6 +3517,11 @@ let index = 0;
 let soundEnabled = true;
 let locked = false;
 let lessonTimeout;
+let activeChapter = null;
+let chapterMistakes = 0;
+let chapterRestartPending = false;
+let lessonRestartNotice = "";
+let lessonMistakes = [];
 
 const promptHint = document.querySelector("#promptHint");
 const promptText = document.querySelector("#promptText");
@@ -3534,6 +3568,18 @@ const chatEndpointInput = document.querySelector("#chatEndpointInput");
 const booksDialog = document.querySelector("#booksDialog");
 const bookList = document.querySelector("#bookList");
 const booksStatus = document.querySelector("#booksStatus");
+const showErrorsCheckbox = document.querySelector("#showErrorsCheckbox");
+const errorPanel = document.querySelector("#errorPanel");
+const chapterLevelSelect = document.querySelector("#chapterLevelSelect");
+const chapterCategorySelect = document.querySelector("#chapterCategorySelect");
+const chapterSelect = document.querySelector("#chapterSelect");
+const chapterStatus = document.querySelector("#chapterStatus");
+const startChapterButton = document.querySelector("#startChapterButton");
+const browseChaptersButton = document.querySelector("#browseChaptersButton");
+const libraryChapterLevel = document.querySelector("#libraryChapterLevel");
+const libraryChapterCategory = document.querySelector("#libraryChapterCategory");
+const chapterList = document.querySelector("#chapterList");
+const chapterListMeta = document.querySelector("#chapterListMeta");
 const courseStatus = document.querySelector("#courseStatus");
 const memoryStorageKey = "hamster-italiano-memory-v1";
 const learningGoals = [
@@ -3652,10 +3698,11 @@ lessonLanguages.forEach(language => {
 lessonSourceLanguageSelect.value = memory.lessonLanguage;
 
 const hamsterColors = {
-  honey: { face: "#e8a75b", body: "#dfa154", paw: "#f0b66e", ear: "#c88745", innerEar: "#efa4a0" },
-  cream: { face: "#f0d7ad", body: "#ddc092", paw: "#f5e5c9", ear: "#b99b72", innerEar: "#e8b9ad" },
-  gray: { face: "#c1c8d1", body: "#a3adb9", paw: "#d3d8df", ear: "#778391", innerEar: "#d6aeb0" },
-  white: { face: "#f1eee8", body: "#dedad3", paw: "#faf8f4", ear: "#aaa39a", innerEar: "#e4b8b3" }
+  honey: { face: "#e8a75b", body: "#dfa154", paw: "#f0b66e", ear: "#c88745", innerEar: "#efa4a0", outline: "#552638", belly: "#ffffff" },
+  cream: { face: "#f0d7ad", body: "#ddc092", paw: "#f5e5c9", ear: "#b99b72", innerEar: "#e8b9ad", outline: "#5b4638", belly: "#fffdf8" },
+  gray: { face: "#c1c8d1", body: "#a3adb9", paw: "#d3d8df", ear: "#778391", innerEar: "#d6aeb0", outline: "#3f4652", belly: "#f7f9fb" },
+  white: { face: "#f1eee8", body: "#dedad3", paw: "#faf8f4", ear: "#aaa39a", innerEar: "#e4b8b3", outline: "#5a5048", belly: "#ffffff" },
+  black: { face: "#34313a", body: "#232128", paw: "#3c3943", ear: "#24222a", innerEar: "#cf9aa0", outline: "#17151b", belly: "#ece7df" }
 };
 
 function readLocalMemory() {
@@ -3674,7 +3721,12 @@ function readLocalMemory() {
         ? saved.lessonLanguage
         : "all",
       language: ["it", "hi", "en"].includes(saved.language) ? saved.language : "it",
-      color: ["honey", "cream", "gray", "white"].includes(saved.color) ? saved.color : "honey",
+      color: ["honey", "cream", "gray", "white", "black"].includes(saved.color) ? saved.color : "honey",
+      showErrors: saved.showErrors !== false,
+      chapterLevel: chapterLevels.includes(saved.chapterLevel) ? saved.chapterLevel : "A1",
+      chapterCategory: chapterCategoryIds.includes(saved.chapterCategory) ? saved.chapterCategory : "film",
+      completedChapters: [...new Set((Array.isArray(saved.completedChapters) ? saved.completedChapters : [])
+        .filter(id => typeof id === "string" && chapterById.has(id)))],
       chatProvider: ["openai", "gemini", "custom", "offline"].includes(saved.chatProvider)
         ? saved.chatProvider
         : "offline",
@@ -3690,7 +3742,9 @@ function readLocalMemory() {
     return {
       name: "", correctAnswers: 0, lastActivity: "", goal: learningGoals[0],
       level: "easy", language: "it", color: "honey",
-      lessonLanguage: "all", chatProvider: "openai", chatEndpoint: "",
+      showErrors: true, chapterLevel: "A1", chapterCategory: "film",
+      completedChapters: [],
+      lessonLanguage: "all", chatProvider: "offline", chatEndpoint: "",
       courseProgress: createEmptyCourseProgress(),
       onboardingComplete: false, storageWarning: true
     };
@@ -3708,6 +3762,10 @@ function saveLocalMemory() {
       lessonLanguage: memory.lessonLanguage,
       language: memory.language,
       color: memory.color,
+      showErrors: memory.showErrors,
+      chapterLevel: memory.chapterLevel,
+      chapterCategory: memory.chapterCategory,
+      completedChapters: memory.completedChapters,
       chatProvider: memory.chatProvider,
       chatEndpoint: memory.chatEndpoint,
       courseProgress: memory.courseProgress,
@@ -3768,18 +3826,23 @@ function renderMemory() {
   } else {
     memoryStatus.textContent = "Nome e progressi restano solo su questo dispositivo.";
   }
+  if (showErrorsCheckbox) showErrorsCheckbox.checked = memory.showErrors !== false;
   renderCourseProgress();
+  if (typeof updateChapterPickerStatus === "function") updateChapterPickerStatus();
 }
 
 function applyHamsterColor(colorName) {
-  const color = hamsterColors[colorName];
-  if (!color) return;
+  const selectedName = hamsterColors[colorName] ? colorName : "honey";
+  const color = hamsterColors[selectedName];
   const root = document.documentElement.style;
   root.setProperty("--hamster-face", color.face);
   root.setProperty("--hamster-body", color.body);
   root.setProperty("--hamster-paw", color.paw);
   root.setProperty("--hamster-ear", color.ear);
   root.setProperty("--hamster-inner-ear", color.innerEar);
+  root.setProperty("--hamster-outline", color.outline);
+  root.setProperty("--hamster-belly", color.belly);
+  document.documentElement.dataset.hamsterColor = selectedName;
 }
 
 function getHamsterJoke(language = hamsterLanguage) {
@@ -3876,12 +3939,34 @@ document.querySelector("#clearMemoryButton").addEventListener("click", () => {
   memory = {
     name: "", correctAnswers: 0, lastActivity: "", goal: learningGoals[0],
     level: "easy", language: "it", color: "honey",
+    showErrors: true, chapterLevel: "A1", chapterCategory: "film",
+    completedChapters: [],
     lessonLanguage: "all", chatProvider: "offline", chatEndpoint: "",
     courseProgress: createEmptyCourseProgress(),
     onboardingComplete: false, storageWarning: false
   };
+  clearTimeout(lessonTimeout);
+  lessonTimeout = undefined;
   activeCourse = null;
+  activeChapter = null;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  lessonRestartNotice = "";
+  lessonMistakes = [];
+  locked = false;
+  hideErrorPanel();
   courseStatus.textContent = "";
+  chapterStatus.textContent = "";
+  chatHistory = [];
+  chatQuiz = null;
+  chatTopicsOpen = false;
+  activeChatRecognition?.abort();
+  activeChatRecognition = undefined;
+  chatMessages.replaceChildren();
+  removeChatTypingIndicator();
+  chatStatus.textContent = "";
+  setChatBusy(false);
+  stopSpeech();
   lessons = allLessons.filter(lesson => lesson.level === memory.level);
   index = 0;
   lessonLevelSelect.value = memory.level;
@@ -3892,20 +3977,32 @@ document.querySelector("#clearMemoryButton").addEventListener("click", () => {
   chatEndpointInput.value = memory.chatEndpoint;
   setHamsterLanguage(memory.language);
   applyHamsterColor(memory.color);
+  syncChapterPickerControls();
   const saved = saveLocalMemory();
   renderMemory();
+  renderLesson();
+  onboardingNameInput.value = "";
+  onboardingGoalSelect.value = memory.goal;
+  onboardingStatus.textContent = saved
+    ? ""
+    : "Il browser non riesce a conservare le tue scelte, ma puoi continuare a usare l'app.";
   if (saved) {
     memoryStatus.textContent = "Memoria e preferenze cancellate da questo dispositivo.";
-    onboardingNameInput.value = "";
-    onboardingGoalSelect.value = memory.goal;
-    onboardingDialog.showModal();
   }
+  if (!onboardingDialog.open) onboardingDialog.showModal();
 });
 
 document.querySelector("#startLessonButton").addEventListener("click", async event => {
   const button = event.currentTarget;
   button.disabled = true;
   activeCourse = null;
+  activeChapter = null;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  lessonRestartNotice = "";
+  lessonMistakes = [];
+  locked = false;
+  hideErrorPanel();
   courseStatus.textContent = "";
   lessonLanguageStatus.textContent = "Hammy prepara la lezione…";
   const ready = await loadLessonsForPreferences();
@@ -3924,6 +4021,13 @@ document.querySelectorAll(".course-level-card").forEach(button => {
     const cards = [...document.querySelectorAll(".course-level-card")];
     cards.forEach(card => { card.disabled = true; });
     activeCourse = code;
+    activeChapter = null;
+    chapterMistakes = 0;
+    chapterRestartPending = false;
+    lessonRestartNotice = "";
+    lessonMistakes = [];
+    locked = false;
+    hideErrorPanel();
     courseStatus.textContent = `Hammy prepara il corso ${code}…`;
     const ready = await loadCourseLessons(code);
     cards.forEach(card => { card.disabled = false; });
@@ -3942,6 +4046,15 @@ document.querySelectorAll(".course-level-card").forEach(button => {
 document.querySelector("#homeButton").addEventListener("click", () => {
   clearTimeout(lessonTimeout);
   lessonTimeout = undefined;
+  activeCourse = null;
+  activeChapter = null;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  lessonRestartNotice = "";
+  lessonMistakes = [];
+  locked = false;
+  hideErrorPanel();
+  renderMemory();
   lessonScreen.hidden = true;
   homeScreen.hidden = false;
   roamHamster();
@@ -3950,10 +4063,20 @@ document.querySelector("#homeButton").addEventListener("click", () => {
 lessonLevelSelect.addEventListener("change", () => {
   memory.level = lessonLevelSelect.value;
   saveLocalMemory();
+  activeCourse = null;
+  activeChapter = null;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  lessonRestartNotice = "";
+  lessonMistakes = [];
+  lessons = allLessons.filter(lesson => lesson.level === memory.level);
   index = 0;
   locked = false;
   clearTimeout(lessonTimeout);
+  lessonTimeout = undefined;
+  hideErrorPanel();
   refreshLessonLanguageStatus();
+  renderLesson();
 });
 
 lessonSourceLanguageSelect.addEventListener("change", () => {
@@ -3974,7 +4097,9 @@ function setHamsterLanguage(language) {
   memory.language = language;
   saveLocalMemory();
   hamsterLanguageSelect.value = language;
-  speechBubble.textContent = hamsterDialogues[language].readyMessage;
+  chatQuiz = null;
+  chatTopicsOpen = false;
+  setSpeechBubble(hamsterDialogues[language].readyMessage);
   if (chatDialog.open) {
     updateChatVoiceStatus();
     updateChatModeLabel();
@@ -3987,6 +4112,14 @@ hamsterColorSelect.addEventListener("change", () => {
   saveLocalMemory();
   applyHamsterColor(hamsterColorSelect.value);
 });
+
+if (showErrorsCheckbox) {
+  showErrorsCheckbox.addEventListener("change", () => {
+    memory.showErrors = showErrorsCheckbox.checked;
+    saveLocalMemory();
+    if (!memory.showErrors) hideErrorPanel();
+  });
+}
 
 window.addEventListener("beforeinstallprompt", event => {
   event.preventDefault();
@@ -4178,14 +4311,16 @@ function renderLesson() {
     lessonLanguageStatus.textContent = "Non è stato possibile caricare una lezione.";
     return;
   }
-  promptHint.textContent = lesson.hint;
+  promptHint.textContent = activeChapter ? `${activeChapter.title} · ${lesson.hint}` : lesson.hint;
   promptText.textContent = lesson.prompt;
   promptText.lang = lesson.lang;
-  progressLabel.textContent = activeCourse
-    ? `${activeCourse} · ${index + 1} / ${lessons.length}`
-    : `${index + 1} / ${lessons.length}`;
+  progressLabel.textContent = activeChapter
+    ? `${activeChapter.level} · ${index + 1} / ${lessons.length}`
+    : activeCourse
+      ? `${activeCourse} · ${index + 1} / ${lessons.length}`
+      : `${index + 1} / ${lessons.length}`;
   progressBar.style.width = `${((index + 1) / lessons.length) * 100}%`;
-  speechBubble.textContent = hamsterDialogues[hamsterLanguage].readyMessage;
+  setSpeechBubble(hamsterDialogues[hamsterLanguage].readyMessage);
   answerList.replaceChildren();
 
   shuffleAnswers(lesson.answers).forEach(answer => {
@@ -4200,6 +4335,7 @@ function renderLesson() {
 function checkAnswer(answer, button) {
   if (locked) return;
   const lesson = lessons[index];
+  if (!lesson) return;
 
   if (answer === lesson.correct) {
     locked = true;
@@ -4212,6 +4348,9 @@ function checkAnswer(answer, button) {
         memory.courseProgress[activeCourse].push(sourceIndex);
       }
     }
+    if (activeChapter && !memory.completedChapters.includes(activeChapter.id)) {
+      memory.completedChapters.push(activeChapter.id);
+    }
     button.classList.add("correct");
     const dialogue = hamsterDialogues[hamsterLanguage];
     const praise = dialogue.correctMessages[index % dialogue.correctMessages.length];
@@ -4219,19 +4358,63 @@ function checkAnswer(answer, button) {
       Math.floor(Math.random() * dialogue.continuationMessages.length)
     ];
     const message = `${praise} ${encouragement}`;
-    speechBubble.textContent = message;
+    setSpeechBubble(message);
     hamster.classList.add("dancing");
     speak(message, dialogue.locale);
     clearTimeout(lessonTimeout);
-    lessonTimeout = setTimeout(nextLesson, 2400);
+    if (activeChapter && index >= lessons.length - 1) {
+      lessonTimeout = setTimeout(finishChapter, 2400);
+    } else {
+      lessonTimeout = setTimeout(nextLesson, 2400);
+    }
   } else {
     button.classList.add("wrong");
     const dialogue = hamsterDialogues[hamsterLanguage];
-    const message = dialogue.wrongMessages[Math.floor(Math.random() * dialogue.wrongMessages.length)];
-    speechBubble.textContent = message;
+    const message = mistakeExplanation(lesson, answer);
+    setSpeechBubble(message, true);
     hamster.classList.add("angry");
     speak(message, dialogue.locale);
     setTimeout(() => hamster.classList.remove("angry"), 1100);
+    if (!lessonScreen.hidden) setTimeout(roamHamster, 80);
+
+    lessonMistakes.push({
+      prompt: lesson.prompt,
+      promptLang: lesson.lang,
+      yourAnswer: answer,
+      correctAnswer: lesson.correct,
+      translation: lesson.translation || lesson.correct
+    });
+    if (lessonMistakes.length > 20) lessonMistakes = lessonMistakes.slice(-20);
+
+    if (activeChapter) {
+      chapterMistakes += 1;
+      if (chapterMistakes > 5) {
+        chapterRestartPending = true;
+        locked = true;
+        const mistakeCount = chapterMistakes;
+        const restartNotice = chapterRestartText(mistakeCount);
+        setSpeechBubble(restartNotice, true);
+        speak(restartNotice, dialogue.locale);
+        if (!lessonScreen.hidden) setTimeout(roamHamster, 80);
+        renderErrorPanel(restartNotice);
+        clearTimeout(lessonTimeout);
+        lessonTimeout = setTimeout(() => {
+          lessonTimeout = undefined;
+          if (!activeChapter) return;
+          chapterRestartPending = false;
+          chapterMistakes = 0;
+          index = 0;
+          locked = false;
+          renderLesson();
+          renderErrorPanel(restartNotice);
+        }, 2800);
+        memory.lastActivity = new Date().toISOString();
+        saveLocalMemory();
+        renderMemory();
+        return;
+      }
+    }
+    renderErrorPanel();
   }
   memory.lastActivity = new Date().toISOString();
   saveLocalMemory();
@@ -4240,7 +4423,11 @@ function checkAnswer(answer, button) {
 
 function nextLesson() {
   lessonTimeout = undefined;
-  index = (index + 1) % lessons.length;
+  if (activeChapter) {
+    index = Math.min(index + 1, lessons.length - 1);
+  } else {
+    index = (index + 1) % lessons.length;
+  }
   renderLesson();
   applyHamsterColor(hamsterColorSelect.value);
 }
@@ -5400,7 +5587,10 @@ async function sendChatMessage(rawMessage) {
   chatHistory = chatHistory.slice(-12);
   const endpoint = chatEndpointInput.value.trim();
   const wantsOnline = memory.chatProvider !== "offline" && Boolean(endpoint);
-  if (wantsOnline) chatTopicsOpen = false;
+  if (wantsOnline) {
+    chatTopicsOpen = false;
+    chatQuiz = null;
+  }
 
   setChatBusy(true);
   showChatTypingIndicator();
@@ -5418,6 +5608,13 @@ async function sendChatMessage(rawMessage) {
     try {
       await new Promise(resolve => setTimeout(resolve, 420));
       reply = getOfflineChatReply(message);
+    } catch (error) {
+      console.error("La risposta offline di Hammy non è riuscita:", error);
+      reply = hamsterLanguage === "hi"
+        ? "क्षमा करो, अभी मैं जवाब नहीं ढूँढ पाया। कोई दूसरा सवाल पूछो या कोई सुझाव चुनो।"
+        : hamsterLanguage === "en"
+          ? "Sorry, I couldn't find a reply just now. Try another question or pick a suggestion."
+          : "Scusa, ora non trovo una risposta. Prova un'altra domanda o scegli un suggerimento.";
     } finally {
       removeChatTypingIndicator();
       setChatBusy(false);
@@ -5551,6 +5748,392 @@ function renderBookCatalog() {
     card.append(title, description, download);
     bookList.appendChild(card);
   });
+}
+
+const chapterQuestionCache = new Map();
+
+function chapterSourceLanguage() {
+  return memory.lessonLanguage === "hi" ? "hi" : "en";
+}
+
+function getChapterGroupVocabulary(level, category) {
+  const seen = new Set();
+  const words = [];
+  getChapterGroup(level, category).forEach(chapter => {
+    (chapter.vocabulary || []).forEach(word => {
+      if (!word || seen.has(word.italian)) return;
+      seen.add(word.italian);
+      words.push(word);
+    });
+  });
+  return words;
+}
+
+function pickChapterDistractors(pool, correct, count = 3) {
+  const picked = [];
+  const used = new Set([correct]);
+  shuffleAnswers(pool).forEach(item => {
+    if (picked.length >= count || used.has(item)) return;
+    used.add(item);
+    picked.push(item);
+  });
+  return picked;
+}
+
+function buildChapterQuestions(chapter) {
+  const sourceLang = chapterSourceLanguage();
+  const cacheKey = `${chapter.id}|${sourceLang}`;
+  if (chapterQuestionCache.has(cacheKey)) return chapterQuestionCache.get(cacheKey);
+  const sourceKey = sourceLang === "hi" ? "hindi" : "english";
+  const sourceLabel = sourceLang === "hi" ? "hindi" : "inglese";
+  const sentencePool = [...new Set(getChapterGroup(chapter.level, chapter.category)
+    .flatMap(item => item.italian || []))];
+  const wordPool = getChapterGroupVocabulary(chapter.level, chapter.category)
+    .map(word => word.italian);
+  const questions = [];
+
+  (chapter.italian || []).forEach((italian, sentenceIndex) => {
+    const source = (chapter[sourceKey] || [])[sentenceIndex] ||
+      (chapter.english || [])[sentenceIndex] || italian;
+    questions.push({
+      level: chapter.level,
+      topic: "capitolo",
+      chapterId: chapter.id,
+      lang: sourceLang,
+      kind: "frase",
+      hint: `Scegli la traduzione italiana della frase in ${sourceLabel}`,
+      prompt: source,
+      correct: italian,
+      translation: italian,
+      answers: shuffleAnswers([italian, ...pickChapterDistractors(sentencePool, italian)])
+    });
+  });
+
+  (chapter.vocabulary || []).forEach(word => {
+    questions.push({
+      level: chapter.level,
+      topic: "capitolo",
+      chapterId: chapter.id,
+      lang: sourceLang,
+      kind: "parola",
+      hint: "Scegli la parola italiana",
+      prompt: word[sourceKey] || word.english || word.italian,
+      correct: word.italian,
+      translation: word.italian,
+      answers: shuffleAnswers([word.italian, ...pickChapterDistractors(wordPool, word.italian)])
+    });
+  });
+
+  chapterQuestionCache.set(cacheKey, questions);
+  return questions;
+}
+
+function buildChapterHtml(chapter) {
+  const categoryLabel = chapterCategoryLabels[chapter.category] || chapter.category;
+  const sentenceRows = (chapter.italian || []).map((italian, sentenceIndex) => `
+      <tr>
+        <td>${escapeHtml(italian)}</td>
+        <td lang="en">${escapeHtml((chapter.english || [])[sentenceIndex] || "")}</td>
+        <td lang="hi">${escapeHtml((chapter.hindi || [])[sentenceIndex] || "")}</td>
+      </tr>`).join("");
+  const vocabularyRows = (chapter.vocabulary || []).map(word => `
+      <tr>
+        <td>${escapeHtml(word.italian)}</td>
+        <td lang="en">${escapeHtml(word.english || "")}</td>
+        <td lang="hi">${escapeHtml(word.hindi || "")}</td>
+      </tr>`).join("");
+
+  return `<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${escapeHtml(chapter.title)} · Capitolo ${chapter.number} · Hamster Italiano</title>
+  <style>
+    :root{font-family:system-ui,sans-serif;color:#302820;background:#fff8ed}
+    body{max-width:760px;margin:0 auto;padding:24px;line-height:1.7}
+    h1{color:#805a37}h2{margin-top:2rem;color:#805a37}
+    .chapter-meta{color:#9a7549;font-weight:700}
+    section{padding:16px;margin:16px 0;background:#fff;border-radius:16px}
+    table{width:100%;border-collapse:collapse}th,td{padding:8px;border-bottom:1px solid #eadbbd;text-align:left;vertical-align:top}
+    @media(max-width:480px){body{padding:16px}th,td{padding:6px;font-size:14px}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Capitolo ${chapter.number} · ${escapeHtml(chapter.title)}</h1>
+    <p class="chapter-meta">${escapeHtml(chapter.level)} · ${escapeHtml(categoryLabel)} · Hamster Italiano</p>
+    <section>
+      <h2>Italiano facile · English · हिंदी</h2>
+      <table>
+        <thead><tr><th>Italiano</th><th lang="en">English</th><th lang="hi">हिन्दी</th></tr></thead>
+        <tbody>${sentenceRows}</tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Parole utili · Useful words · उपयोगी शब्द</h2>
+      <table>
+        <thead><tr><th>Italiano</th><th lang="en">English</th><th lang="hi">हिन्दी</th></tr></thead>
+        <tbody>${vocabularyRows}</tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>`;
+}
+
+function downloadHtmlFile(filename, html, statusNode) {
+  const file = new Blob([html], { type: "text/html;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1500);
+  if (statusNode) {
+    statusNode.textContent = "Download avviato. Su iPhone, se si apre un'anteprima, usa Condividi > Salva su File.";
+  }
+}
+
+function getSelectedChapterFromPicker() {
+  return chapterSelect ? chapterById.get(chapterSelect.value) || null : null;
+}
+
+function updateChapterPickerStatus() {
+  if (!chapterStatus) return;
+  const group = getChapterGroup(memory.chapterLevel, memory.chapterCategory);
+  if (!group.length) {
+    chapterStatus.textContent = "Nessun capitolo disponibile per questa scelta.";
+    return;
+  }
+  const completed = new Set(memory.completedChapters || []);
+  const done = group.filter(chapter => completed.has(chapter.id)).length;
+  const selected = getSelectedChapterFromPicker();
+  const categoryLabel = chapterCategoryLabels[memory.chapterCategory] || memory.chapterCategory;
+  chapterStatus.textContent = selected
+    ? `Capitolo n. ${selected.number} · ${memory.chapterLevel} ${categoryLabel} · completati ${done}/${group.length}`
+    : `Capitoli ${memory.chapterLevel} ${categoryLabel} · completati ${done}/${group.length}`;
+}
+
+function fillChapterCategorySelect(select) {
+  if (!select) return;
+  const previous = select.value;
+  select.replaceChildren();
+  chapterCategories.forEach(category => {
+    const option = document.createElement("option");
+    option.value = category.id;
+    option.textContent = category.label;
+    select.appendChild(option);
+  });
+  if (chapterCategoryIds.includes(previous)) select.value = previous;
+}
+
+function renderChapterLibrary() {
+  if (!chapterList) return;
+  const group = getChapterGroup(memory.chapterLevel, memory.chapterCategory);
+  const completed = new Set(memory.completedChapters || []);
+  const categoryLabel = chapterCategoryLabels[memory.chapterCategory] || memory.chapterCategory;
+  chapterList.replaceChildren();
+  if (chapterListMeta) {
+    const done = group.filter(chapter => completed.has(chapter.id)).length;
+    chapterListMeta.textContent = `${group.length} capitoli · ${memory.chapterLevel} ${categoryLabel} · completati ${done}`;
+  }
+  group.forEach(chapter => {
+    const card = document.createElement("article");
+    card.className = "chapter-card";
+    card.dataset.chapterId = chapter.id;
+    const title = document.createElement("h4");
+    title.textContent = `${chapter.number}. ${chapter.title}${completed.has(chapter.id) ? " ✓" : ""}`;
+    const description = document.createElement("p");
+    description.textContent = `${chapter.level} · ${categoryLabel} · ${chapter.italian.length} frasi + ${chapter.vocabulary.length} parole`;
+    const actions = document.createElement("div");
+    actions.className = "chapter-card-actions";
+    const train = document.createElement("button");
+    train.type = "button";
+    train.className = "chapter-train";
+    train.textContent = completed.has(chapter.id) ? "Riallena" : "Allenati";
+    train.addEventListener("click", () => startChapterLesson(chapter));
+    const download = document.createElement("button");
+    download.type = "button";
+    download.textContent = "Scarica HTML";
+    download.addEventListener("click", () => {
+      downloadHtmlFile(
+        `capitolo-${String(chapter.number).padStart(4, "0")}.html`,
+        buildChapterHtml(chapter),
+        booksStatus
+      );
+    });
+    actions.append(train, download);
+    card.append(title, description, actions);
+    chapterList.appendChild(card);
+  });
+}
+
+function syncChapterPickerControls() {
+  fillChapterCategorySelect(chapterCategorySelect);
+  fillChapterCategorySelect(libraryChapterCategory);
+  if (!chapterLevels.includes(memory.chapterLevel)) memory.chapterLevel = "A1";
+  if (!chapterCategoryIds.includes(memory.chapterCategory)) memory.chapterCategory = "film";
+  if (chapterLevelSelect) chapterLevelSelect.value = memory.chapterLevel;
+  if (chapterCategorySelect) chapterCategorySelect.value = memory.chapterCategory;
+  if (libraryChapterLevel) libraryChapterLevel.value = memory.chapterLevel;
+  if (libraryChapterCategory) libraryChapterCategory.value = memory.chapterCategory;
+  const group = getChapterGroup(memory.chapterLevel, memory.chapterCategory);
+  if (chapterSelect) {
+    const previous = chapterSelect.value;
+    chapterSelect.replaceChildren();
+    group.forEach(chapter => {
+      const option = document.createElement("option");
+      option.value = chapter.id;
+      option.textContent = `${chapter.number}. ${chapter.title}`;
+      chapterSelect.appendChild(option);
+    });
+    chapterSelect.value = group.some(chapter => chapter.id === previous)
+      ? previous
+      : (group[0]?.id || "");
+  }
+  updateChapterPickerStatus();
+  renderChapterLibrary();
+}
+
+const errorPanelLabels = {
+  it: {
+    title: "Errori da ripassare",
+    translation: "traduzione",
+    yourAnswer: "la tua risposta",
+    more: count => `…e altri ${count} errori precedenti`
+  },
+  hi: {
+    title: "दोहराने के लिए गलतियाँ",
+    translation: "इतालवी अनुवाद",
+    yourAnswer: "आपका जवाब",
+    more: count => `…और ${count} पुरानी गलतियाँ`
+  },
+  en: {
+    title: "Mistakes to review",
+    translation: "Italian translation",
+    yourAnswer: "your answer",
+    more: count => `…and ${count} earlier mistakes`
+  }
+};
+
+function getErrorPanelLabels() {
+  return errorPanelLabels[hamsterLanguage] || errorPanelLabels.it;
+}
+
+function setSpeechBubble(message, isLong = false) {
+  speechBubble.textContent = message;
+  if (stage) stage.classList.toggle("bubble-long", Boolean(isLong));
+}
+
+function hideErrorPanel() {
+  if (!errorPanel) return;
+  errorPanel.hidden = true;
+  errorPanel.replaceChildren();
+}
+
+function renderErrorPanel(restartNotice = "") {
+  if (!errorPanel) return;
+  if (!memory.showErrors || !lessonMistakes.length) {
+    hideErrorPanel();
+    return;
+  }
+  const labels = getErrorPanelLabels();
+  errorPanel.replaceChildren();
+  const title = document.createElement("p");
+  title.className = "error-panel-title";
+  title.textContent = labels.title;
+  const list = document.createElement("ul");
+  const visible = lessonMistakes.slice(-6);
+  const older = lessonMistakes.length - visible.length;
+  if (older > 0) {
+    const item = document.createElement("li");
+    item.textContent = labels.more(older);
+    list.appendChild(item);
+  }
+  visible.forEach(mistake => {
+    const item = document.createElement("li");
+    const strong = document.createElement("strong");
+    strong.textContent = `«${mistake.correctAnswer}»`;
+    item.append(
+      `«${mistake.prompt}» → `,
+      strong,
+      ` (${labels.translation}) · ${labels.yourAnswer}: «${mistake.yourAnswer}» ✗`
+    );
+    list.appendChild(item);
+  });
+  errorPanel.append(title, list);
+  if (restartNotice) {
+    const notice = document.createElement("p");
+    notice.className = "error-panel-restart";
+    notice.textContent = restartNotice;
+    errorPanel.appendChild(notice);
+  }
+  errorPanel.hidden = false;
+}
+
+function chapterRestartText(count) {
+  if (hamsterLanguage === "hi") {
+    return `आपने ${count} गलतियाँ कीं—5 से ज़्यादा! अध्याय शुरुआत से फिर शुरू होता है।`;
+  }
+  if (hamsterLanguage === "en") {
+    return `You made ${count} mistakes—more than 5! The chapter starts over from the beginning.`;
+  }
+  return `Hai fatto ${count} errori: più di 5! Il capitolo ricomincia da capo.`;
+}
+
+function mistakeExplanation(lesson, wrongAnswer) {
+  if (hamsterLanguage === "hi") {
+    return `आपने गलती की: आपने «${wrongAnswer}» चुना, लेकिन «${lesson.prompt}» का इतालवी अनुवाद «${lesson.correct}» है। सही जवाब «${lesson.correct}» है।`;
+  }
+  if (hamsterLanguage === "en") {
+    return `You made a mistake: you chose "${wrongAnswer}", but "${lesson.prompt}" in Italian is "${lesson.correct}". The correct answer is "${lesson.correct}".`;
+  }
+  return `Hai sbagliato: hai scelto «${wrongAnswer}», ma «${lesson.prompt}» in italiano si dice «${lesson.correct}». La risposta esatta è «${lesson.correct}».`;
+}
+
+function startChapterLesson(chapter) {
+  if (!chapter) return;
+  clearTimeout(lessonTimeout);
+  lessonTimeout = undefined;
+  activeCourse = null;
+  activeChapter = chapter;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  lessonRestartNotice = "";
+  locked = false;
+  lessonMistakes = [];
+  index = 0;
+  lessons = buildChapterQuestions(chapter);
+  hideErrorPanel();
+  if (booksDialog.open) booksDialog.close();
+  homeScreen.hidden = true;
+  lessonScreen.hidden = false;
+  renderLesson();
+  applyHamsterColor(hamsterColorSelect.value);
+  roamHamster();
+}
+
+function finishChapter() {
+  lessonTimeout = undefined;
+  const chapter = activeChapter;
+  activeChapter = null;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  locked = false;
+  lessonMistakes = [];
+  hideErrorPanel();
+  index = 0;
+  renderMemory();
+  syncChapterPickerControls();
+  if (chapter && chapterStatus) {
+    chapterStatus.textContent = `🎉 Capitolo ${chapter.number} «${chapter.title}» completato! Complimenti!`;
+  }
+  lessonScreen.hidden = true;
+  homeScreen.hidden = false;
+  roamHamster();
 }
 
 function clearGameTimers() {
@@ -5793,9 +6376,47 @@ function startMemoryGame() {
 
 document.querySelector("#gamesButton").addEventListener("click", openGameMenu);
 document.querySelector("#homeGamesButton").addEventListener("click", openGameMenu);
-document.querySelector("#homeBooksButton").addEventListener("click", () => booksDialog.showModal());
+document.querySelector("#homeBooksButton").addEventListener("click", () => {
+  syncChapterPickerControls();
+  booksDialog.showModal();
+});
 document.querySelector("#closeBooksButton").addEventListener("click", () => booksDialog.close());
 renderBookCatalog();
+syncChapterPickerControls();
+
+chapterLevelSelect?.addEventListener("change", () => {
+  memory.chapterLevel = chapterLevelSelect.value;
+  saveLocalMemory();
+  syncChapterPickerControls();
+});
+chapterCategorySelect?.addEventListener("change", () => {
+  memory.chapterCategory = chapterCategorySelect.value;
+  saveLocalMemory();
+  syncChapterPickerControls();
+});
+chapterSelect?.addEventListener("change", updateChapterPickerStatus);
+startChapterButton?.addEventListener("click", () => {
+  const chapter = getSelectedChapterFromPicker();
+  if (!chapter) {
+    chapterStatus.textContent = "Scegli un capitolo dall'elenco.";
+    return;
+  }
+  startChapterLesson(chapter);
+});
+browseChaptersButton?.addEventListener("click", () => {
+  syncChapterPickerControls();
+  booksDialog.showModal();
+});
+libraryChapterLevel?.addEventListener("change", () => {
+  memory.chapterLevel = libraryChapterLevel.value;
+  saveLocalMemory();
+  syncChapterPickerControls();
+});
+libraryChapterCategory?.addEventListener("change", () => {
+  memory.chapterCategory = libraryChapterCategory.value;
+  saveLocalMemory();
+  syncChapterPickerControls();
+});
 document.querySelector("#chatButton").addEventListener("click", openChat);
 document.querySelector("#homeChatButton").addEventListener("click", openChat);
 document.querySelector("#closeChatButton").addEventListener("click", () => chatDialog.close());
@@ -5905,6 +6526,11 @@ document.querySelector("#resetButton").addEventListener("click", () => {
   clearTimeout(lessonTimeout);
   lessonTimeout = undefined;
   index = 0;
+  locked = false;
+  chapterRestartPending = false;
+  chapterMistakes = 0;
+  lessonMistakes = [];
+  hideErrorPanel();
   renderLesson();
 });
 
@@ -5965,17 +6591,17 @@ function roamHamster() {
     if (!targetSeed || targetSeed.hidden) return;
     targetSeed.hidden = true;
     hamster.classList.add("eating");
-    speechBubble.textContent = {
+    setSpeechBubble({
       it: "Gnam, un semino! 🌻",
       hi: "कुरकुर, एक बीज! 🌻",
       en: "Crunch, a seed! 🌻"
-    }[hamsterLanguage];
+    }[hamsterLanguage]);
     hamsterPlayTimeout = setTimeout(() => hamster.classList.remove("eating"), 1800);
     setTimeout(() => {
       if (speechBubble.textContent === "Gnam, un semino! 🌻" ||
           speechBubble.textContent === "कुरकुर, एक बीज! 🌻" ||
           speechBubble.textContent === "Crunch, a seed! 🌻") {
-        speechBubble.textContent = hamsterDialogues[hamsterLanguage].readyMessage;
+        setSpeechBubble(hamsterDialogues[hamsterLanguage].readyMessage);
       }
     }, 2200);
     const hiddenSeeds = [...stage.querySelectorAll(".meadow-seed[hidden]")];
