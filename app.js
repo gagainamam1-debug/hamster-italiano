@@ -3649,10 +3649,24 @@ function getCourseLanguageEntries(code, languageCode) {
   return entries.filter(entry => entry.lesson.lang === "en");
 }
 
+function getCourseChapters(code) {
+  return chapterData
+    .filter(chapter => chapter.level === code)
+    .sort((a, b) => a.number - b.number);
+}
+
 function getCourseResumeIndex(code, courseLessons) {
-  const completed = new Set(memory.courseProgress?.[code] || []);
-  const firstUnfinished = courseLessons.findIndex(lesson => !completed.has(lesson.sourceIndex));
-  return firstUnfinished === -1 ? 0 : firstUnfinished;
+  const completedLessons = new Set(memory.courseProgress?.[code] || []);
+  const completedChapters = new Set(memory.completedChapters || []);
+  for (let i = 0; i < courseLessons.length; i += 1) {
+    const question = courseLessons[i];
+    if (question.chapterId) {
+      if (!completedChapters.has(question.chapterId)) return i;
+    } else if (!completedLessons.has(question.sourceIndex)) {
+      return i;
+    }
+  }
+  return 0;
 }
 
 function localizedLearningGoal(language) {
@@ -3789,13 +3803,19 @@ function renderCourseProgress() {
     if (!config) return;
     const available = getCourseLanguageEntries(code, languageCode);
     const availableIndexes = new Set(available.map(entry => entry.index));
-    const completed = new Set(memory.courseProgress?.[code] || []);
-    const done = [...completed].filter(index => availableIndexes.has(index)).length;
-    const total = available.length;
+    const completedLessons = new Set(memory.courseProgress?.[code] || []);
+    const doneLessons = [...completedLessons].filter(index => availableIndexes.has(index)).length;
+    const chapters = getCourseChapters(code);
+    const completedChapters = new Set(memory.completedChapters || []);
+    const doneChapters = chapters.filter(chapter => completedChapters.has(chapter.id)).length;
+    const total = available.length + chapters.length;
+    const done = doneLessons + doneChapters;
     const ratio = total ? Math.min(1, done / total) : 0;
     const bar = card.querySelector(".course-level-bar > span");
     if (bar) bar.style.width = `${ratio * 100}%`;
     const meta = card.querySelector(".course-level-meta");
+    const desc = card.querySelector(".course-level-desc");
+    if (desc) desc.textContent = `${available.length} lezioni + ${chapters.length} capitoli`;
     const complete = total > 0 && done >= total;
     const label = total === 0
       ? "Non disponibile in questa lingua"
@@ -3803,7 +3823,7 @@ function renderCourseProgress() {
         ? `${total} / ${total} · Completato ✓`
         : `${done} / ${total} · ${done > 0 ? "Continua" : "Inizia"}`;
     if (meta) meta.textContent = label;
-    card.setAttribute("aria-label", `Corso ${code} ${config.name}: ${label}`);
+    card.setAttribute("aria-label", `Corso ${code} ${config.name} con ${chapters.length} capitoli: ${label}`);
   });
 }
 
@@ -4232,6 +4252,7 @@ async function loadLessonsForPreferences() {
 async function loadCourseLessons(code) {
   const generation = ++lessonLoadGeneration;
   const baseEntries = getCourseLessonEntries(code);
+  const chapters = getCourseChapters(code);
   const languageCode = memory.lessonLanguage;
   const language = lessonLanguages.find(item => item.code === languageCode);
   if (!language) {
@@ -4239,59 +4260,91 @@ async function loadCourseLessons(code) {
     return false;
   }
 
+  let standardLessons = [];
   if (languageCode === "all" || languageCode === "en" || languageCode === "hi") {
-    const matching = baseEntries.filter(entry =>
-      languageCode === "all" || entry.lesson.lang === languageCode
-    );
-    if (!matching.length) {
-      courseStatus.textContent = `Non ci sono ancora lezioni del corso ${code} in ${language.name}.`;
+    standardLessons = baseEntries
+      .filter(entry => languageCode === "all" || entry.lesson.lang === languageCode)
+      .map(entry => ({ ...entry.lesson, sourceIndex: entry.index }));
+  } else {
+    if (memory.chatProvider === "offline") {
+      courseStatus.textContent =
+        `${language.flag} Per le lezioni del corso in ${language.name} serve una connessione IA online; scegli English o हिन्दी oppure attiva l'IA.`;
       return false;
     }
-    lessons = matching.map(entry => ({ ...entry.lesson, sourceIndex: entry.index }));
-    index = getCourseResumeIndex(code, lessons);
-    return true;
-  }
-
-  if (memory.chatProvider === "offline") {
-    courseStatus.textContent =
-      `${language.flag} Per il corso in ${language.name} serve una connessione IA online; scegli English o हिन्दी oppure attiva l'IA.`;
-    return false;
-  }
-
-  const templates = baseEntries.filter(entry => entry.lesson.lang === "en");
-  if (!templates.length) {
-    courseStatus.textContent = "Non ci sono ancora frasi modello per questo corso.";
-    return false;
-  }
-
-  courseStatus.textContent = `Hammy sta preparando il corso in ${language.name}…`;
-  try {
-    const translations = await requestLessonTranslations(
-      languageCode,
-      templates.map(entry => entry.lesson.prompt)
-    );
-    if (generation !== lessonLoadGeneration) return false;
-    if (!Array.isArray(translations) || translations.length !== templates.length ||
-        translations.some(text => typeof text !== "string" || !text.trim())) {
-      throw new Error("Il backend non ha restituito tutte le traduzioni del corso.");
+    const templates = baseEntries.filter(entry => entry.lesson.lang === "en");
+    if (!templates.length && !chapters.length) {
+      courseStatus.textContent = "Non ci sono ancora frasi modello per questo corso.";
+      return false;
     }
-    lessons = templates.map((entry, lessonIndex) => ({
-      ...entry.lesson,
-      sourceIndex: entry.index,
-      hint: `Scegli la traduzione italiana della frase in ${language.name}`,
-      prompt: translations[lessonIndex],
-      lang: languageCode
-    }));
-    index = getCourseResumeIndex(code, lessons);
-    return true;
-  } catch (error) {
-    if (generation !== lessonLoadGeneration) return false;
-    console.error("Non riesco a preparare il corso tradotto:", error);
-    courseStatus.textContent = error instanceof Error
-      ? error.message
-      : "Non riesco a preparare il corso. Controlla il backend e riprova.";
+    if (templates.length) {
+      courseStatus.textContent = `Hammy sta preparando il corso in ${language.name}…`;
+      try {
+        const translations = await requestLessonTranslations(
+          languageCode,
+          templates.map(entry => entry.lesson.prompt)
+        );
+        if (generation !== lessonLoadGeneration) return false;
+        if (!Array.isArray(translations) || translations.length !== templates.length ||
+            translations.some(text => typeof text !== "string" || !text.trim())) {
+          throw new Error("Il backend non ha restituito tutte le traduzioni del corso.");
+        }
+        standardLessons = templates.map((entry, lessonIndex) => ({
+          ...entry.lesson,
+          sourceIndex: entry.index,
+          hint: `Scegli la traduzione italiana della frase in ${language.name}`,
+          prompt: translations[lessonIndex],
+          lang: languageCode
+        }));
+      } catch (error) {
+        if (generation !== lessonLoadGeneration) return false;
+        console.error("Non riesco a preparare il corso tradotto:", error);
+        courseStatus.textContent = error instanceof Error
+          ? error.message
+          : "Non riesco a preparare il corso. Controlla il backend e riprova.";
+        return false;
+      }
+    }
+  }
+
+  if (generation !== lessonLoadGeneration) return false;
+  const unitCount = standardLessons.length + chapters.length;
+  if (!unitCount) {
+    courseStatus.textContent = `Non ci sono ancora lezioni o capitoli per il corso ${code}.`;
     return false;
   }
+
+  const courseQuestions = [];
+  let unitIndex = 0;
+  standardLessons.forEach(lesson => {
+    courseQuestions.push({
+      ...lesson,
+      unitType: "lesson",
+      unitIndex,
+      unitCount,
+      unitQuestionIndex: 0,
+      unitQuestionCount: 1
+    });
+    unitIndex += 1;
+  });
+  chapters.forEach(chapter => {
+    const questions = buildChapterQuestions(chapter);
+    const chapterUnitIndex = unitIndex;
+    unitIndex += 1;
+    questions.forEach((question, questionIndex) => {
+      courseQuestions.push({
+        ...question,
+        unitType: "chapter",
+        unitIndex: chapterUnitIndex,
+        unitCount,
+        unitQuestionIndex: questionIndex,
+        unitQuestionCount: questions.length
+      });
+    });
+  });
+
+  lessons = courseQuestions;
+  index = getCourseResumeIndex(code, lessons);
+  return true;
 }
 
 function shuffleAnswers(answers) {
@@ -4311,15 +4364,30 @@ function renderLesson() {
     lessonLanguageStatus.textContent = "Non è stato possibile caricare una lezione.";
     return;
   }
+  activeChapter = lesson.chapterId ? chapterById.get(lesson.chapterId) || null : null;
   promptHint.textContent = activeChapter ? `${activeChapter.title} · ${lesson.hint}` : lesson.hint;
   promptText.textContent = lesson.prompt;
   promptText.lang = lesson.lang;
-  progressLabel.textContent = activeChapter
-    ? `${activeChapter.level} · ${index + 1} / ${lessons.length}`
-    : activeCourse
-      ? `${activeCourse} · ${index + 1} / ${lessons.length}`
-      : `${index + 1} / ${lessons.length}`;
-  progressBar.style.width = `${((index + 1) / lessons.length) * 100}%`;
+  if (activeChapter && activeCourse) {
+    const questionPart = lesson.unitQuestionCount > 1
+      ? ` · ${lesson.unitQuestionIndex + 1}/${lesson.unitQuestionCount}`
+      : "";
+    progressLabel.textContent = `${activeCourse} · Cap. ${activeChapter.number}${questionPart}`;
+  } else if (activeChapter) {
+    progressLabel.textContent = `${activeChapter.level} · ${index + 1} / ${lessons.length}`;
+  } else if (activeCourse) {
+    progressLabel.textContent = `${activeCourse} · ${(Number.isInteger(lesson.unitIndex) ? lesson.unitIndex : index) + 1} / ${lesson.unitCount || lessons.length}`;
+  } else {
+    progressLabel.textContent = `${index + 1} / ${lessons.length}`;
+  }
+  if (activeCourse && Number.isInteger(lesson.unitIndex) && lesson.unitCount) {
+    const partial = lesson.unitQuestionCount > 1
+      ? (lesson.unitQuestionIndex + 1) / lesson.unitQuestionCount
+      : 1;
+    progressBar.style.width = `${Math.min(100, ((lesson.unitIndex + partial) / lesson.unitCount) * 100)}%`;
+  } else {
+    progressBar.style.width = `${((index + 1) / lessons.length) * 100}%`;
+  }
   setSpeechBubble(hamsterDialogues[hamsterLanguage].readyMessage);
   answerList.replaceChildren();
 
@@ -4336,20 +4404,29 @@ function checkAnswer(answer, button) {
   if (locked) return;
   const lesson = lessons[index];
   if (!lesson) return;
+  const chapter = lesson.chapterId ? chapterById.get(lesson.chapterId) || null : null;
+  if (chapter) activeChapter = chapter;
 
   if (answer === lesson.correct) {
     locked = true;
     memory.correctAnswers += 1;
-    if (activeCourse && memory.courseProgress[activeCourse]) {
-      const sourceIndex = Number.isInteger(lesson.sourceIndex)
-        ? lesson.sourceIndex
-        : allLessons.indexOf(lesson);
+    if (activeCourse && memory.courseProgress[activeCourse] &&
+        !chapter && Number.isInteger(lesson.sourceIndex)) {
+      const sourceIndex = lesson.sourceIndex;
       if (sourceIndex >= 0 && !memory.courseProgress[activeCourse].includes(sourceIndex)) {
         memory.courseProgress[activeCourse].push(sourceIndex);
       }
     }
-    if (activeChapter && !memory.completedChapters.includes(activeChapter.id)) {
-      memory.completedChapters.push(activeChapter.id);
+    let chapterJustCompleted = false;
+    if (chapter) {
+      const isLastChapterQuestion = Number.isInteger(lesson.unitQuestionIndex) &&
+        Number.isInteger(lesson.unitQuestionCount)
+        ? lesson.unitQuestionIndex >= lesson.unitQuestionCount - 1
+        : (!activeCourse && index >= lessons.length - 1);
+      if (isLastChapterQuestion && !memory.completedChapters.includes(chapter.id)) {
+        memory.completedChapters.push(chapter.id);
+        chapterJustCompleted = true;
+      }
     }
     button.classList.add("correct");
     const dialogue = hamsterDialogues[hamsterLanguage];
@@ -4362,11 +4439,14 @@ function checkAnswer(answer, button) {
     hamster.classList.add("dancing");
     speak(message, dialogue.locale);
     clearTimeout(lessonTimeout);
-    if (activeChapter && index >= lessons.length - 1) {
+    if (activeCourse && index >= lessons.length - 1) {
+      lessonTimeout = setTimeout(finishCourse, 2400);
+    } else if (chapter && !activeCourse && index >= lessons.length - 1) {
       lessonTimeout = setTimeout(finishChapter, 2400);
     } else {
       lessonTimeout = setTimeout(nextLesson, 2400);
     }
+    if (chapterJustCompleted) syncChapterPickerControls();
   } else {
     button.classList.add("wrong");
     const dialogue = hamsterDialogues[hamsterLanguage];
@@ -4386,13 +4466,15 @@ function checkAnswer(answer, button) {
     });
     if (lessonMistakes.length > 20) lessonMistakes = lessonMistakes.slice(-20);
 
-    if (activeChapter) {
+    if (chapter) {
       chapterMistakes += 1;
       if (chapterMistakes > 5) {
         chapterRestartPending = true;
         locked = true;
         const mistakeCount = chapterMistakes;
         const restartNotice = chapterRestartText(mistakeCount);
+        const restartChapterId = chapter.id;
+        const restartCourse = activeCourse;
         setSpeechBubble(restartNotice, true);
         speak(restartNotice, dialogue.locale);
         if (!lessonScreen.hidden) setTimeout(roamHamster, 80);
@@ -4400,10 +4482,15 @@ function checkAnswer(answer, button) {
         clearTimeout(lessonTimeout);
         lessonTimeout = setTimeout(() => {
           lessonTimeout = undefined;
-          if (!activeChapter) return;
+          const currentChapterId = lessons[index]?.chapterId;
+          const sameSession = restartCourse
+            ? activeCourse === restartCourse
+            : !activeCourse && activeChapter?.id === restartChapterId;
+          if (!sameSession || currentChapterId !== restartChapterId) return;
           chapterRestartPending = false;
           chapterMistakes = 0;
-          index = 0;
+          const chapterStart = lessons.findIndex(item => item.chapterId === restartChapterId);
+          index = chapterStart === -1 ? 0 : chapterStart;
           locked = false;
           renderLesson();
           renderErrorPanel(restartNotice);
@@ -4423,10 +4510,26 @@ function checkAnswer(answer, button) {
 
 function nextLesson() {
   lessonTimeout = undefined;
-  if (activeChapter) {
-    index = Math.min(index + 1, lessons.length - 1);
+  const previous = lessons[index];
+  if (activeCourse) {
+    if (index >= lessons.length - 1) {
+      finishCourse();
+      return;
+    }
+    index += 1;
+  } else if (activeChapter) {
+    if (index >= lessons.length - 1) {
+      finishChapter();
+      return;
+    }
+    index += 1;
   } else {
     index = (index + 1) % lessons.length;
+  }
+  const next = lessons[index];
+  if (!next || next.chapterId !== previous?.chapterId) {
+    chapterMistakes = 0;
+    chapterRestartPending = false;
   }
   renderLesson();
   applyHamsterColor(hamsterColorSelect.value);
@@ -6106,7 +6209,15 @@ function startChapterLesson(chapter) {
   locked = false;
   lessonMistakes = [];
   index = 0;
-  lessons = buildChapterQuestions(chapter);
+  const questions = buildChapterQuestions(chapter);
+  lessons = questions.map((question, questionIndex) => ({
+    ...question,
+    unitType: "chapter",
+    unitIndex: 0,
+    unitCount: 1,
+    unitQuestionIndex: questionIndex,
+    unitQuestionCount: questions.length
+  }));
   hideErrorPanel();
   if (booksDialog.open) booksDialog.close();
   homeScreen.hidden = true;
@@ -6130,6 +6241,29 @@ function finishChapter() {
   syncChapterPickerControls();
   if (chapter && chapterStatus) {
     chapterStatus.textContent = `🎉 Capitolo ${chapter.number} «${chapter.title}» completato! Complimenti!`;
+  }
+  lessonScreen.hidden = true;
+  homeScreen.hidden = false;
+  roamHamster();
+}
+
+function finishCourse() {
+  lessonTimeout = undefined;
+  const code = activeCourse;
+  const config = code ? courseLevels[code] : null;
+  activeCourse = null;
+  activeChapter = null;
+  chapterMistakes = 0;
+  chapterRestartPending = false;
+  lessonRestartNotice = "";
+  lessonMistakes = [];
+  locked = false;
+  hideErrorPanel();
+  index = 0;
+  renderMemory();
+  syncChapterPickerControls();
+  if (code && courseStatus) {
+    courseStatus.textContent = `🎉 Corso ${code}${config ? ` ${config.name}` : ""} completato! Hai finito lezioni e capitoli.`;
   }
   lessonScreen.hidden = true;
   homeScreen.hidden = false;

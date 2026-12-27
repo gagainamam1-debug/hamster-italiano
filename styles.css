@@ -287,6 +287,19 @@ body {
 }
 .home-chapters .course-eyebrow { margin-bottom: 6px; background: rgba(255, 255, 255, .85); color: #8a5a1d; }
 .home-chapters h2 { margin: 0; color: #8a5a1d; font-size: 18px; }
+.home-chapters h3 { margin: 0; color: #8a5a1d; font-size: 16px; }
+.home-course .home-chapters {
+  margin-top: 16px;
+  padding: 14px 0 0;
+  border: 0;
+  border-top: 2px dashed #d9d7ff;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.home-course .home-chapters .course-eyebrow { color: #624375; background: rgba(255, 255, 255, .75); }
+.home-course .home-chapters h3 { color: #5d4b9a; }
+.home-course .home-chapters .home-help { color: #6f6572; }
 .chapter-picker-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,6 +322,8 @@ body {
 .chapter-picker-grid .chapter-select { grid-column: 1 / -1; }
 .chapter-start { min-height: 50px; }
 .chapter-browse { margin-top: 10px; }
+.home-chapters .chapter-start,
+.home-chapters .chapter-browse { width: 100%; }
 
 .home-start {
   display: flex;

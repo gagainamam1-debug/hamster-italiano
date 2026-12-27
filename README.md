@@ -21,8 +21,9 @@ Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impo
 
 ## 1000 capitoli, colori ed errori
 
+- **Corso A1–B1 con capitoli**: ogni livello del corso (A1 Base, A2 Elementare, B1 Intermedio) ora unisce le lezioni del corso ai capitoli dello stesso livello. Hammy parte dalle lezioni e prosegue con i capitoli, saltando quelli già completati e riprendendo dal primo non finito. La scheda del corso mostra il progresso complessivo (lezioni + capitoli) e il pulsante rapido nella home permette di scegliere subito un capitolo per livello e categoria.
 - **1000 capitoli** in italiano facile (A1, A2 e B1; 9 categorie: film e serie, giochi, sport, musica, animali, cibo, viaggi, scuola e lavoro, famiglia e amici). Ogni capitolo contiene frasi con traduzione inglese e hindi e parole utili. Si può leggere o scaricare come file HTML dalla biblioteca, oppure allenarsi come lezione: Hammy propone frasi e parole da tradurre.
-- **Più di 5 errori in un capitolo**: il capitolo ricomincia da capo e Hammy mostra gli errori commessi.
+- **Più di 5 errori in un capitolo**: il capitolo ricomincia da capo e Hammy mostra gli errori commessi (vale sia per il corso sia per l'allenamento rapido).
 - **Spiegazione degli errori**: quando la risposta è sbagliata, Hammy spiega cosa hai scelto e qual è la risposta esatta (nella lingua del criceto).
 - **Riquadro degli errori**: nella home puoi attivare o disattivare “Mostra gli errori con la traduzione e la risposta esatta” per rivedere le risposte sbagliate.
 - **Colori del criceto**: miele, crema, grigio, bianco e nero.

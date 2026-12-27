@@ -8,10 +8,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
-    <!-- v36: capitoli A1-B1 (1000), colore nero, spiegazione errori e correzioni -->
+    <!-- v37: corso A1-B1 unito ai capitoli (lezioni + capitoli), colore nero, spiegazione errori e correzioni -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=36" />
+    <link rel="stylesheet" href="styles.css?v=37" />
   </head>
   <body>
     <main class="app-shell">
@@ -91,57 +91,57 @@
         </section>
 
         <section class="home-course" aria-labelledby="courseTitle">
-          <p class="home-eyebrow course-eyebrow">PERCORSO GUIDATO · CEFR</p>
-          <h2 id="courseTitle">Corso A1–B1</h2>
-          <p class="home-help">Dall’italiano di base all’intermedio: scegli il livello, Hammy ti guida lezione dopo lezione.</p>
+          <p class="home-eyebrow course-eyebrow">PERCORSO GUIDATO · CEFR · 1000 CAPITOLI</p>
+          <h2 id="courseTitle">Corso A1–B1 con capitoli</h2>
+          <p class="home-help">Ogni livello unisce le lezioni del corso ai capitoli A1, A2 e B1: scegli un livello e Hammy ti accompagna attraverso tutto il percorso, fino ai capitoli.</p>
           <div class="course-level-grid">
             <button class="course-level-card" type="button" data-course="A1">
               <span class="course-level-top"><span class="course-level-code">A1</span><span class="course-level-name">Base</span></span>
-              <span class="course-level-desc">Saluti, numeri e prime parole di ogni giorno.</span>
+              <span class="course-level-desc">Lezioni base + 334 capitoli</span>
               <span class="course-level-bar" aria-hidden="true"><span></span></span>
               <span class="course-level-meta">Inizia il corso A1</span>
             </button>
             <button class="course-level-card" type="button" data-course="A2">
               <span class="course-level-top"><span class="course-level-code">A2</span><span class="course-level-name">Elementare</span></span>
-              <span class="course-level-desc">Vita quotidiana, viaggi e frasi utili.</span>
+              <span class="course-level-desc">Lezioni elementari + 333 capitoli</span>
               <span class="course-level-bar" aria-hidden="true"><span></span></span>
               <span class="course-level-meta">Inizia il corso A2</span>
             </button>
             <button class="course-level-card" type="button" data-course="B1">
               <span class="course-level-top"><span class="course-level-code">B1</span><span class="course-level-name">Intermedio</span></span>
-              <span class="course-level-desc">Frasi complesse, ipotesi e conversazione sicura.</span>
+              <span class="course-level-desc">Lezioni intermedie + 333 capitoli</span>
               <span class="course-level-bar" aria-hidden="true"><span></span></span>
               <span class="course-level-meta">Inizia il corso B1</span>
             </button>
           </div>
           <p class="course-status" id="courseStatus" aria-live="polite"></p>
-        </section>
 
-        <section class="home-chapters" aria-labelledby="chaptersHomeTitle">
-          <p class="home-eyebrow course-eyebrow">1000 CAPITOLI · A1 · A2 · B1</p>
-          <h2 id="chaptersHomeTitle">Capitoli per livello e categoria</h2>
-          <p class="home-help">Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
-          <div class="chapter-picker-grid">
-            <label class="lesson-control" for="chapterLevelSelect">
-              <span>Livello del capitolo</span>
-              <select id="chapterLevelSelect">
-                <option value="A1">A1 · Base</option>
-                <option value="A2">A2 · Elementare</option>
-                <option value="B1">B1 · Intermedio</option>
-              </select>
-            </label>
-            <label class="lesson-control" for="chapterCategorySelect">
-              <span>Categoria</span>
-              <select id="chapterCategorySelect"></select>
-            </label>
-            <label class="lesson-control chapter-select" for="chapterSelect">
-              <span>Capitolo</span>
-              <select id="chapterSelect"></select>
-            </label>
+          <div class="home-chapters" aria-labelledby="chaptersHomeTitle">
+            <p class="home-eyebrow course-eyebrow">CAPITOLI DEL CORSO</p>
+            <h3 id="chaptersHomeTitle">Scegli un capitolo</h3>
+            <p class="home-help">Vuoi allenarti subito su un capitolo? Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
+            <div class="chapter-picker-grid">
+              <label class="lesson-control" for="chapterLevelSelect">
+                <span>Livello del capitolo</span>
+                <select id="chapterLevelSelect">
+                  <option value="A1">A1 · Base</option>
+                  <option value="A2">A2 · Elementare</option>
+                  <option value="B1">B1 · Intermedio</option>
+                </select>
+              </label>
+              <label class="lesson-control" for="chapterCategorySelect">
+                <span>Categoria</span>
+                <select id="chapterCategorySelect"></select>
+              </label>
+              <label class="lesson-control chapter-select" for="chapterSelect">
+                <span>Capitolo</span>
+                <select id="chapterSelect"></select>
+              </label>
+            </div>
+            <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
+            <p class="course-status" id="chapterStatus" aria-live="polite"></p>
+            <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
           </div>
-          <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
-          <p class="course-status" id="chapterStatus" aria-live="polite"></p>
-          <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
         </section>
 
         <section class="home-memory" aria-labelledby="memoryTitle">
@@ -327,9 +327,9 @@
       </section>
     </dialog>
 
-    <script src="books.js?v=36"></script>
-    <script src="chapters.js?v=36"></script>
-    <script src="app.js?v=36"></script>
+    <script src="books.js?v=37"></script>
+    <script src="chapters.js?v=37"></script>
+    <script src="app.js?v=37"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {
