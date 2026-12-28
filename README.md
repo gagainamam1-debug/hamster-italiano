@@ -1,6 +1,6 @@
 # Hamster Italiano
 
-Una web app installabile per esercitarsi con parole e frasi tradotte in italiano, insieme al criceto Hammy, 51 racconti, 1000 capitoli e i suoi mini-giochi, con Hammy disponibile in tutte le lingue.
+Una web app installabile per esercitarsi con parole e frasi tradotte in italiano, insieme al criceto Hammy, 151 racconti, 1000 capitoli e i suoi mini-giochi, con Hammy disponibile in tutte le lingue.
 
 ## Pubblicare su GitHub Pages
 
@@ -27,6 +27,13 @@ Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impo
 - **Spiegazione degli errori**: quando la risposta è sbagliata, Hammy spiega cosa hai scelto e qual è la risposta esatta (nella lingua del criceto).
 - **Riquadro degli errori**: nella home puoi attivare o disattivare “Mostra gli errori con la traduzione e la risposta esatta” per rivedere le risposte sbagliate.
 - **Colori del criceto**: miele, crema, grigio, bianco e nero.
+
+## Novità della versione 40
+
+- **100 nuovi racconti**: il catalogo libri passa da 51 a **151 racconti** originali per ragazzi (12–17 anni), in italiano, inglese e hindi, con 4 parole utili ciascuno.
+- **Dieci nuovi temi**: quartiere e comunità, scuola, natura, animali, cibo e cucina, viaggi e città, musica e spettacolo, sport, famiglia e amici, mistero e tecnologia.
+- **Più parole per Hammy**: i nuovi racconti arricchiscono anche il dizionario della chat offline e degli esercizi.
+- **Versione Android 1.7** (`versionCode 8`).
 
 ## Novità della versione 39
 

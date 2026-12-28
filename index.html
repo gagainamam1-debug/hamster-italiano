@@ -8,10 +8,11 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
+    <!-- v40: 100 nuovi racconti (151 totali) in italiano, inglese e hindi -->
     <!-- v39: “Personalizza la tua esperienza” unisce preferenze, corso A1–B1 e capitoli in un'unica scheda con livelli sincronizzati -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=39" />
+    <link rel="stylesheet" href="styles.css?v=40" />
   </head>
   <body>
     <main class="app-shell">
@@ -183,7 +184,7 @@
         <button class="home-start" id="startLessonButton" type="button">Inizia a imparare <span aria-hidden="true">→</span></button>
 
         <section class="home-shortcuts" aria-label="Altre attività">
-          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Libri e capitoli</strong><small>51 racconti + 1000 capitoli A1–B1</small></button>
+          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Libri e capitoli</strong><small>151 racconti + 1000 capitoli A1–B1</small></button>
           <button class="home-shortcut" id="homeChatButton" type="button"><span>💬</span><strong>Parla e chatta</strong><small>Scrivi o usa il microfono</small></button>
           <button class="home-shortcut" id="homeGamesButton" type="button"><span>🎮</span><strong>Mini-giochi</strong><small>Allena le parole con i giochi</small></button>
         </section>
@@ -330,7 +331,7 @@
           <h2 id="booksTitle">Libri e capitoli</h2>
           <button class="icon-button close-game" id="closeBooksButton" type="button" aria-label="Chiudi biblioteca">×</button>
         </header>
-        <p class="books-intro">51 racconti originali per giovani lettori (12–17 anni) e 1000 capitoli in italiano facile (A1–B1, 9 categorie) con traduzione inglese e hindi. Scarica un file HTML per leggerlo anche senza connessione oppure allenati con Hammy.</p>
+        <p class="books-intro">151 racconti originali per giovani lettori (12–17 anni) e 1000 capitoli in italiano facile (A1–B1, 9 categorie) con traduzione inglese e hindi. Scarica un file HTML per leggerlo anche senza connessione oppure allenati con Hammy.</p>
         <h3 class="library-heading">Racconti</h3>
         <div class="book-list" id="bookList"></div>
         <h3 class="library-heading" id="chapterLibraryTitle">Capitoli A1–B1</h3>
@@ -368,9 +369,9 @@
       <button type="button" class="game-nudge-close" id="gameNudgeClose" aria-label="Chiudi proposta">×</button>
     </aside>
 
-    <script src="books.js?v=39"></script>
-    <script src="chapters.js?v=39"></script>
-    <script src="app.js?v=39"></script>
+    <script src="books.js?v=40"></script>
+    <script src="chapters.js?v=40"></script>
+    <script src="app.js?v=40"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {
