@@ -3655,6 +3655,7 @@ const stage = document.querySelector("#stage");
 const homeScreen = document.querySelector("#homeScreen");
 const lessonScreen = document.querySelector("#lessonScreen");
 const homeGreeting = document.querySelector("#homeGreeting");
+const personalizeSummary = document.querySelector("#personalizeSummary");
 const userNameInput = document.querySelector("#userNameInput");
 const learningGoalSelect = document.querySelector("#learningGoalSelect");
 const memorySummary = document.querySelector("#memorySummary");
@@ -3755,6 +3756,14 @@ const courseLevels = {
     matches: lesson => lesson.level === "hard"
   }
 };
+const lessonLevelToChapterLevel = { easy: "A1", medium: "A2", hard: "B1" };
+const chapterLevelToLessonLevel = { A1: "easy", A2: "medium", B1: "hard" };
+function getChapterLevelForLessonLevel(level) {
+  return lessonLevelToChapterLevel[level] || "A1";
+}
+function getLessonLevelForChapterLevel(chapterLevel) {
+  return chapterLevelToLessonLevel[chapterLevel] || "easy";
+}
 let activeCourse = null;
 
 function createEmptyCourseProgress() {
@@ -3820,6 +3829,14 @@ function localizedLearningGoal(language) {
   const pack = getHamsterPack(language);
   return pack?.strings?.categoryNames?.[goal] || translations?.[language] || translations?.en || getLearningGoalLabel(goal).toLowerCase();
 }
+function renderPersonalizeSummary() {
+  if (!personalizeSummary) return;
+  const cefr = chapterLevels.includes(memory.chapterLevel) ? memory.chapterLevel : "A1";
+  const levelName = courseLevels[cefr]?.name || "";
+  const goalLabel = getLearningGoalLabel(memory.chapterCategory);
+  const language = hamsterLanguageChoices.find(item => item.code === memory.language);
+  personalizeSummary.textContent = `Il tuo piano: ${cefr} ${levelName} · ${goalLabel} · Hammy in ${language?.name || "Italiano"}`;
+}
 let gameInterval;
 let gameTimeout;
 let hamsterMoveTimeout;
@@ -3882,6 +3899,10 @@ function readLocalMemory() {
     const saved = parsed && typeof parsed === "object" ? parsed : {};
     const goal = normalizeLearningGoal(saved.goal);
     const validSavedGoal = learningGoals.includes(saved.goal) || Boolean(legacyLearningGoalMap[saved.goal]);
+    const chapterLevel = chapterLevels.includes(saved.chapterLevel)
+      ? saved.chapterLevel
+      : getChapterLevelForLessonLevel(saved.level);
+    const level = getLessonLevelForChapterLevel(chapterLevel);
     return {
       name: typeof saved.name === "string" ? saved.name.trim().slice(0, 24) : "",
       correctAnswers: Number.isSafeInteger(saved.correctAnswers) && saved.correctAnswers >= 0
@@ -3889,14 +3910,14 @@ function readLocalMemory() {
         : 0,
       lastActivity: typeof saved.lastActivity === "string" ? saved.lastActivity : "",
       goal,
-      level: ["easy", "medium", "hard"].includes(saved.level) ? saved.level : "easy",
+      level,
       lessonLanguage: lessonLanguages.some(language => language.code === saved.lessonLanguage)
         ? saved.lessonLanguage
         : "all",
       language: hamsterLanguageChoices.some(language => language.code === saved.language) ? saved.language : "it",
       color: ["honey", "cream", "gray", "white", "black"].includes(saved.color) ? saved.color : "honey",
       showErrors: saved.showErrors !== false,
-      chapterLevel: chapterLevels.includes(saved.chapterLevel) ? saved.chapterLevel : "A1",
+      chapterLevel,
       chapterCategory: goal,
       completedChapters: [...new Set((Array.isArray(saved.completedChapters) ? saved.completedChapters : [])
         .filter(id => typeof id === "string" && chapterById.has(id)))],
@@ -4006,6 +4027,7 @@ function renderMemory() {
     memoryStatus.textContent = "Nome e progressi restano solo su questo dispositivo.";
   }
   if (showErrorsCheckbox) showErrorsCheckbox.checked = memory.showErrors !== false;
+  renderPersonalizeSummary();
   renderCourseProgress();
   if (typeof updateChapterPickerStatus === "function") updateChapterPickerStatus();
 }
@@ -4206,6 +4228,12 @@ document.querySelectorAll(".course-level-card").forEach(button => {
     if (!courseLevels[code]) return;
     const cards = [...document.querySelectorAll(".course-level-card")];
     cards.forEach(card => { card.disabled = true; });
+    memory.chapterLevel = code;
+    memory.level = getLessonLevelForChapterLevel(code);
+    lessonLevelSelect.value = memory.level;
+    saveLocalMemory();
+    syncChapterPickerControls();
+    renderMemory();
     activeCourse = code;
     activeChapter = null;
     chapterMistakes = 0;
@@ -4246,23 +4274,36 @@ document.querySelector("#homeButton").addEventListener("click", () => {
   roamHamster();
 });
 
-lessonLevelSelect.addEventListener("change", () => {
-  memory.level = lessonLevelSelect.value;
-  saveLocalMemory();
+function applyLevelSelection(level, chapterLevel) {
+  memory.level = ["easy", "medium", "hard"].includes(level)
+    ? level
+    : getLessonLevelForChapterLevel(chapterLevel);
+  memory.chapterLevel = chapterLevels.includes(chapterLevel)
+    ? chapterLevel
+    : getChapterLevelForLessonLevel(memory.level);
+  lessonLevelSelect.value = memory.level;
   activeCourse = null;
   activeChapter = null;
   chapterMistakes = 0;
   chapterRestartPending = false;
   lessonRestartNotice = "";
   lessonMistakes = [];
-  lessons = allLessons.filter(lesson => lesson.level === memory.level);
-  index = 0;
   locked = false;
   clearTimeout(lessonTimeout);
   lessonTimeout = undefined;
   hideErrorPanel();
+  lessons = allLessons.filter(lesson => lesson.level === memory.level);
+  index = 0;
+  saveLocalMemory();
   refreshLessonLanguageStatus();
   renderLesson();
+  syncChapterPickerControls();
+  renderMemory();
+}
+
+lessonLevelSelect.addEventListener("change", () => {
+  const level = lessonLevelSelect.value;
+  applyLevelSelection(level, getChapterLevelForLessonLevel(level));
 });
 
 lessonSourceLanguageSelect.addEventListener("change", () => {
@@ -4287,6 +4328,7 @@ function setHamsterLanguage(language) {
   chatQuiz = null;
   chatTopicsOpen = false;
   setSpeechBubble(getHamsterDialogue(nextLanguage).readyMessage);
+  renderPersonalizeSummary();
   if (chatDialog.open) {
     updateChatVoiceStatus();
     updateChatModeLabel();
@@ -6460,6 +6502,7 @@ function syncChapterPickerControls() {
   if (!chapterCategoryIds.includes(memory.chapterCategory)) memory.chapterCategory = "film";
   if (chapterLevelSelect) chapterLevelSelect.value = memory.chapterLevel;
   if (chapterCategorySelect) chapterCategorySelect.value = memory.chapterCategory;
+  if (lessonLevelSelect) lessonLevelSelect.value = memory.level;
   if (libraryChapterLevel) libraryChapterLevel.value = memory.chapterLevel;
   if (libraryChapterCategory) libraryChapterCategory.value = memory.chapterCategory;
   const group = getChapterGroup(memory.chapterLevel, memory.chapterCategory);
@@ -6476,6 +6519,7 @@ function syncChapterPickerControls() {
       ? previous
       : (group[0]?.id || "");
   }
+  renderPersonalizeSummary();
   updateChapterPickerStatus();
   renderChapterLibrary();
 }
@@ -7015,9 +7059,8 @@ renderBookCatalog();
 syncChapterPickerControls();
 
 chapterLevelSelect?.addEventListener("change", () => {
-  memory.chapterLevel = chapterLevelSelect.value;
-  saveLocalMemory();
-  syncChapterPickerControls();
+  const chapterLevel = chapterLevelSelect.value;
+  applyLevelSelection(getLessonLevelForChapterLevel(chapterLevel), chapterLevel);
 });
 chapterCategorySelect?.addEventListener("change", () => {
   memory.chapterCategory = normalizeLearningGoal(chapterCategorySelect.value);
@@ -7040,9 +7083,8 @@ browseChaptersButton?.addEventListener("click", () => {
   booksDialog.showModal();
 });
 libraryChapterLevel?.addEventListener("change", () => {
-  memory.chapterLevel = libraryChapterLevel.value;
-  saveLocalMemory();
-  syncChapterPickerControls();
+  const chapterLevel = libraryChapterLevel.value;
+  applyLevelSelection(getLessonLevelForChapterLevel(chapterLevel), chapterLevel);
 });
 libraryChapterCategory?.addEventListener("change", () => {
   memory.chapterCategory = normalizeLearningGoal(libraryChapterCategory.value);

@@ -8,10 +8,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
-    <!-- v38: tutte le lingue per Hammy, obiettivo unito alle 9 categorie, 51 libri, proposta di mini-giochi ogni 10 minuti -->
+    <!-- v39: “Personalizza la tua esperienza” unisce preferenze, corso A1–B1 e capitoli in un'unica scheda con livelli sincronizzati -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=38" />
+    <link rel="stylesheet" href="styles.css?v=39" />
   </head>
   <body>
     <main class="app-shell">
@@ -23,130 +23,148 @@
           <p id="homeGreeting">Impara l’italiano con Hammy: scegli le tue preferenze e comincia quando vuoi.</p>
         </header>
 
-        <section class="home-settings" aria-labelledby="settingsTitle">
-          <h2 id="settingsTitle">Personalizza la tua esperienza</h2>
-          <p class="home-help">L’italiano è la lingua da imparare. Scegli la lingua di Hammy, il suo colore e il livello.</p>
-          <div class="home-settings-grid">
-            <label class="lesson-control" for="lessonLevel">
-              <span>Livello</span>
-              <select id="lessonLevel">
-                <option value="easy">Facile</option>
-                <option value="medium">Medio</option>
-                <option value="hard">Difficile</option>
-              </select>
-            </label>
-            <label class="lesson-control" for="lessonSourceLanguage">
-              <span>La lingua che conosci</span>
-              <select id="lessonSourceLanguage">
-                <option value="all">🌐 Tutte</option>
-              </select>
-            </label>
-            <label class="lesson-control" for="hamsterLanguage">
-              <span>Lingua di Hammy</span>
-              <select id="hamsterLanguage">
-                <option value="it">Italiano</option>
-                <option value="hi">हिन्दी</option>
-                <option value="en">English</option>
-              </select>
-            </label>
-            <label class="lesson-control" for="hamsterColor">
-              <span>Colore del criceto</span>
-              <select id="hamsterColor">
-                <option value="honey">Miele</option>
-                <option value="cream">Crema</option>
-                <option value="gray">Grigio</option>
-                <option value="white">Bianco</option>
-                <option value="black">Nero</option>
-              </select>
-            </label>
-            <label class="lesson-control" for="chatProviderSelect">
-              <span>Conversazione con Hammy</span>
-              <select id="chatProviderSelect">
-                <option value="openai">IA online · OpenAI</option>
-                <option value="gemini">IA online · Gemini</option>
-                <option value="custom">IA online · endpoint personale</option>
-                <option value="offline">Offline · risposte preparate</option>
-              </select>
-            </label>
-            <label class="lesson-control" for="chatEndpointInput">
-              <span>URL del backend sicuro</span>
-              <input id="chatEndpointInput" type="url" inputmode="url" autocomplete="url" placeholder="https://…workers.dev" />
-            </label>
-          </div>
-          <p class="home-help" id="lessonLanguageStatus" aria-live="polite"></p>
-          <p class="home-help">Con l'IA online, inserisci qui l'URL del backend: non mettere chiavi o password nell'app. I messaggi inviati all'IA vengono trasmessi al provider selezionato.</p>
-          <label class="goal-label" for="learningGoalSelect">
-            <span>Cosa vuoi imparare?</span>
-            <select id="learningGoalSelect">
-              <option value="film">🎬 Film e serie</option>
-              <option value="giochi">🎮 Giochi</option>
-              <option value="sport">⚽ Sport</option>
-              <option value="musica">🎵 Musica</option>
-              <option value="animali">🐾 Animali</option>
-              <option value="cibo">🍕 Cibo</option>
-              <option value="viaggi">✈️ Viaggi</option>
-              <option value="scuola-lavoro">📚 Scuola e lavoro</option>
-              <option value="famiglia-amici">💛 Famiglia e amici</option>
-            </select>
-          </label>
-          <label class="home-check" for="showErrorsCheckbox">
-            <input id="showErrorsCheckbox" type="checkbox" checked />
-            <span>Mostra gli errori con la traduzione e la risposta esatta</span>
-          </label>
-        </section>
+        <section class="home-personalize" aria-labelledby="settingsTitle">
+          <header class="personalize-head">
+            <p class="home-eyebrow personalize-eyebrow">PERSONALIZZA · A1–B1 · 1000 CAPITOLI</p>
+            <h2 id="settingsTitle">Personalizza la tua esperienza</h2>
+            <p class="home-help">Preferenze, corso A1–B1 e capitoli in un unico posto: scegli come imparare e Hammy ti accompagna passo dopo passo.</p>
+            <p class="personalize-summary" id="personalizeSummary" aria-live="polite"></p>
+          </header>
 
-        <section class="home-course" aria-labelledby="courseTitle">
-          <p class="home-eyebrow course-eyebrow">PERCORSO GUIDATO · CEFR · 1000 CAPITOLI</p>
-          <h2 id="courseTitle">Corso A1–B1 con capitoli</h2>
-          <p class="home-help">Ogni livello unisce le lezioni del corso ai capitoli A1, A2 e B1: scegli un livello e Hammy ti accompagna attraverso tutto il percorso, fino ai capitoli.</p>
-          <div class="course-level-grid">
-            <button class="course-level-card" type="button" data-course="A1">
-              <span class="course-level-top"><span class="course-level-code">A1</span><span class="course-level-name">Base</span></span>
-              <span class="course-level-desc">Lezioni base + 334 capitoli</span>
-              <span class="course-level-bar" aria-hidden="true"><span></span></span>
-              <span class="course-level-meta">Inizia il corso A1</span>
-            </button>
-            <button class="course-level-card" type="button" data-course="A2">
-              <span class="course-level-top"><span class="course-level-code">A2</span><span class="course-level-name">Elementare</span></span>
-              <span class="course-level-desc">Lezioni elementari + 333 capitoli</span>
-              <span class="course-level-bar" aria-hidden="true"><span></span></span>
-              <span class="course-level-meta">Inizia il corso A2</span>
-            </button>
-            <button class="course-level-card" type="button" data-course="B1">
-              <span class="course-level-top"><span class="course-level-code">B1</span><span class="course-level-name">Intermedio</span></span>
-              <span class="course-level-desc">Lezioni intermedie + 333 capitoli</span>
-              <span class="course-level-bar" aria-hidden="true"><span></span></span>
-              <span class="course-level-meta">Inizia il corso B1</span>
-            </button>
-          </div>
-          <p class="course-status" id="courseStatus" aria-live="polite"></p>
-
-          <div class="home-chapters" aria-labelledby="chaptersHomeTitle">
-            <p class="home-eyebrow course-eyebrow">CAPITOLI DEL CORSO</p>
-            <h3 id="chaptersHomeTitle">Scegli un capitolo</h3>
-            <p class="home-help">Vuoi allenarti subito su un capitolo? Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
-            <div class="chapter-picker-grid">
-              <label class="lesson-control" for="chapterLevelSelect">
-                <span>Livello del capitolo</span>
-                <select id="chapterLevelSelect">
-                  <option value="A1">A1 · Base</option>
-                  <option value="A2">A2 · Elementare</option>
-                  <option value="B1">B1 · Intermedio</option>
+          <section class="personalize-block personalize-preferences" aria-labelledby="preferencesTitle">
+            <div class="personalize-block-head">
+              <span class="personalize-step" aria-hidden="true">1</span>
+              <div>
+                <h3 id="preferencesTitle">Le tue preferenze</h3>
+                <p class="home-help">Lingua di Hammy, livello, colore e argomento preferito.</p>
+              </div>
+            </div>
+            <label class="goal-label" for="learningGoalSelect">
+              <span>Cosa vuoi imparare?</span>
+              <select id="learningGoalSelect">
+                <option value="film">🎬 Film e serie</option>
+                <option value="giochi">🎮 Giochi</option>
+                <option value="sport">⚽ Sport</option>
+                <option value="musica">🎵 Musica</option>
+                <option value="animali">🐾 Animali</option>
+                <option value="cibo">🍕 Cibo</option>
+                <option value="viaggi">✈️ Viaggi</option>
+                <option value="scuola-lavoro">📚 Scuola e lavoro</option>
+                <option value="famiglia-amici">💛 Famiglia e amici</option>
+              </select>
+            </label>
+            <div class="home-settings-grid">
+              <label class="lesson-control" for="lessonLevel">
+                <span>Livello delle lezioni</span>
+                <select id="lessonLevel">
+                  <option value="easy">Facile · A1</option>
+                  <option value="medium">Medio · A2</option>
+                  <option value="hard">Difficile · B1</option>
                 </select>
               </label>
-              <label class="lesson-control" for="chapterCategorySelect">
-                <span>Categoria</span>
-                <select id="chapterCategorySelect"></select>
+              <label class="lesson-control" for="hamsterLanguage">
+                <span>Lingua di Hammy</span>
+                <select id="hamsterLanguage">
+                  <option value="it">Italiano</option>
+                  <option value="hi">हिन्दी</option>
+                  <option value="en">English</option>
+                </select>
               </label>
-              <label class="lesson-control chapter-select" for="chapterSelect">
-                <span>Capitolo</span>
-                <select id="chapterSelect"></select>
+              <label class="lesson-control" for="lessonSourceLanguage">
+                <span>La lingua che conosci</span>
+                <select id="lessonSourceLanguage">
+                  <option value="all">🌐 Tutte</option>
+                </select>
+              </label>
+              <label class="lesson-control" for="hamsterColor">
+                <span>Colore del criceto</span>
+                <select id="hamsterColor">
+                  <option value="honey">Miele</option>
+                  <option value="cream">Crema</option>
+                  <option value="gray">Grigio</option>
+                  <option value="white">Bianco</option>
+                  <option value="black">Nero</option>
+                </select>
+              </label>
+              <label class="lesson-control" for="chatProviderSelect">
+                <span>Conversazione con Hammy</span>
+                <select id="chatProviderSelect">
+                  <option value="openai">IA online · OpenAI</option>
+                  <option value="gemini">IA online · Gemini</option>
+                  <option value="custom">IA online · endpoint personale</option>
+                  <option value="offline">Offline · locale</option>
+                </select>
+              </label>
+              <label class="lesson-control" for="chatEndpointInput">
+                <span>URL del backend sicuro</span>
+                <input id="chatEndpointInput" type="url" inputmode="url" autocomplete="url" placeholder="https://…workers.dev" />
               </label>
             </div>
-            <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
-            <p class="course-status" id="chapterStatus" aria-live="polite"></p>
-            <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
-          </div>
+            <p class="home-help lesson-language-status" id="lessonLanguageStatus" aria-live="polite"></p>
+            <p class="home-note">Con l'IA online, inserisci qui l'URL del backend: non mettere chiavi o password nell'app. I messaggi inviati all'IA vengono trasmessi al provider selezionato.</p>
+            <label class="home-check" for="showErrorsCheckbox">
+              <input id="showErrorsCheckbox" type="checkbox" checked />
+              <span>Mostra gli errori con la traduzione e la risposta esatta</span>
+            </label>
+          </section>
+
+            <section class="personalize-block personalize-course" aria-labelledby="courseTitle">
+            <div class="personalize-block-head">
+              <span class="personalize-step" aria-hidden="true">2</span>
+              <div>
+                <h3 id="courseTitle">Corso A1–B1 con capitoli</h3>
+                <p class="home-help">Ogni livello unisce le lezioni del corso ai capitoli A1, A2 e B1: scegli un livello e Hammy ti accompagna attraverso tutto il percorso, fino ai capitoli.</p>
+              </div>
+            </div>
+            <div class="course-level-grid">
+              <button class="course-level-card" type="button" data-course="A1">
+                <span class="course-level-top"><span class="course-level-code">A1</span><span class="course-level-name">Base</span></span>
+                <span class="course-level-desc">Lezioni base + 334 capitoli</span>
+                <span class="course-level-bar" aria-hidden="true"><span></span></span>
+                <span class="course-level-meta">Inizia il corso A1</span>
+              </button>
+              <button class="course-level-card" type="button" data-course="A2">
+                <span class="course-level-top"><span class="course-level-code">A2</span><span class="course-level-name">Elementare</span></span>
+                <span class="course-level-desc">Lezioni elementari + 333 capitoli</span>
+                <span class="course-level-bar" aria-hidden="true"><span></span></span>
+                <span class="course-level-meta">Inizia il corso A2</span>
+              </button>
+              <button class="course-level-card" type="button" data-course="B1">
+                <span class="course-level-top"><span class="course-level-code">B1</span><span class="course-level-name">Intermedio</span></span>
+                <span class="course-level-desc">Lezioni intermedie + 333 capitoli</span>
+                <span class="course-level-bar" aria-hidden="true"><span></span></span>
+                <span class="course-level-meta">Inizia il corso B1</span>
+              </button>
+            </div>
+            <p class="course-status" id="courseStatus" aria-live="polite"></p>
+
+            <div class="home-chapters" aria-labelledby="chaptersHomeTitle">
+              <p class="home-eyebrow course-eyebrow">CAPITOLI DEL CORSO</p>
+              <h4 id="chaptersHomeTitle">Scegli un capitolo</h4>
+              <p class="home-help">Vuoi allenarti subito su un capitolo? Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
+              <div class="chapter-picker-grid">
+                <label class="lesson-control" for="chapterLevelSelect">
+                  <span>Livello del capitolo</span>
+                  <select id="chapterLevelSelect">
+                    <option value="A1">A1 · Base</option>
+                    <option value="A2">A2 · Elementare</option>
+                    <option value="B1">B1 · Intermedio</option>
+                  </select>
+                </label>
+                <label class="lesson-control" for="chapterCategorySelect">
+                  <span>Categoria</span>
+                  <select id="chapterCategorySelect"></select>
+                </label>
+                <label class="lesson-control chapter-select" for="chapterSelect">
+                  <span>Capitolo</span>
+                  <select id="chapterSelect"></select>
+                </label>
+              </div>
+              <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
+              <p class="course-status" id="chapterStatus" aria-live="polite"></p>
+              <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
+            </div>
+          </section>
         </section>
 
         <section class="home-memory" aria-labelledby="memoryTitle">
@@ -350,9 +368,9 @@
       <button type="button" class="game-nudge-close" id="gameNudgeClose" aria-label="Chiudi proposta">×</button>
     </aside>
 
-    <script src="books.js?v=38"></script>
-    <script src="chapters.js?v=38"></script>
-    <script src="app.js?v=38"></script>
+    <script src="books.js?v=39"></script>
+    <script src="chapters.js?v=39"></script>
+    <script src="app.js?v=39"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {
