@@ -8,10 +8,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
-    <!-- v37: corso A1-B1 unito ai capitoli (lezioni + capitoli), colore nero, spiegazione errori e correzioni -->
+    <!-- v38: tutte le lingue per Hammy, obiettivo unito alle 9 categorie, 51 libri, proposta di mini-giochi ogni 10 minuti -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=37" />
+    <link rel="stylesheet" href="styles.css?v=38" />
   </head>
   <body>
     <main class="app-shell">
@@ -78,10 +78,15 @@
           <label class="goal-label" for="learningGoalSelect">
             <span>Cosa vuoi imparare?</span>
             <select id="learningGoalSelect">
-              <option value="Parole e vocaboli">Parole e vocaboli</option>
-              <option value="Frasi utili per tutti i giorni">Frasi utili per tutti i giorni</option>
-              <option value="Conversazione in italiano">Conversazione in italiano</option>
-              <option value="Parole per parlare di anime">Parole per parlare di anime</option>
+              <option value="film">🎬 Film e serie</option>
+              <option value="giochi">🎮 Giochi</option>
+              <option value="sport">⚽ Sport</option>
+              <option value="musica">🎵 Musica</option>
+              <option value="animali">🐾 Animali</option>
+              <option value="cibo">🍕 Cibo</option>
+              <option value="viaggi">✈️ Viaggi</option>
+              <option value="scuola-lavoro">📚 Scuola e lavoro</option>
+              <option value="famiglia-amici">💛 Famiglia e amici</option>
             </select>
           </label>
           <label class="home-check" for="showErrorsCheckbox">
@@ -160,7 +165,7 @@
         <button class="home-start" id="startLessonButton" type="button">Inizia a imparare <span aria-hidden="true">→</span></button>
 
         <section class="home-shortcuts" aria-label="Altre attività">
-          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Libri e capitoli</strong><small>49 racconti + 1000 capitoli A1–B1</small></button>
+          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Libri e capitoli</strong><small>51 racconti + 1000 capitoli A1–B1</small></button>
           <button class="home-shortcut" id="homeChatButton" type="button"><span>💬</span><strong>Parla e chatta</strong><small>Scrivi o usa il microfono</small></button>
           <button class="home-shortcut" id="homeGamesButton" type="button"><span>🎮</span><strong>Mini-giochi</strong><small>Allena le parole con i giochi</small></button>
         </section>
@@ -236,10 +241,15 @@
         <input id="onboardingName" maxlength="24" autocomplete="given-name" placeholder="Scrivi il tuo nome" required />
         <label class="memory-label" for="onboardingGoal">Cosa vuoi imparare?</label>
         <select id="onboardingGoal" required>
-          <option value="Parole e vocaboli">Parole e vocaboli</option>
-          <option value="Frasi utili per tutti i giorni">Frasi utili per tutti i giorni</option>
-          <option value="Conversazione in italiano">Conversazione in italiano</option>
-          <option value="Parole per parlare di anime">Parole per parlare di anime</option>
+          <option value="film">🎬 Film e serie</option>
+          <option value="giochi">🎮 Giochi</option>
+          <option value="sport">⚽ Sport</option>
+          <option value="musica">🎵 Musica</option>
+          <option value="animali">🐾 Animali</option>
+          <option value="cibo">🍕 Cibo</option>
+          <option value="viaggi">✈️ Viaggi</option>
+          <option value="scuola-lavoro">📚 Scuola e lavoro</option>
+          <option value="famiglia-amici">💛 Famiglia e amici</option>
         </select>
         <p class="onboarding-note">Hammy usa lezioni e risposte preparate offline su questi argomenti; non salva i messaggi della chat. Nome e progressi restano su questo dispositivo.</p>
         <p class="memory-status" id="onboardingStatus" aria-live="polite"></p>
@@ -260,11 +270,11 @@
           </button>
           <button class="game-choice" id="memoryGameButton">
             <span>🃏</span><strong>Memory delle parole</strong>
-            <small>Abbina le parole hindi alla traduzione italiana.</small>
+            <small>Abbina ogni parola alla sua traduzione italiana.</small>
           </button>
           <button class="game-choice" id="listeningGameButton">
             <span>🎧</span><strong>Ascolta e indovina</strong>
-            <small>Ascolta una parola in hindi o in inglese e scegli la traduzione.</small>
+            <small>Ascolta una parola e scegli la traduzione italiana.</small>
           </button>
         </div>
         <section class="game-content" id="gameContent" hidden></section>
@@ -302,7 +312,7 @@
           <h2 id="booksTitle">Libri e capitoli</h2>
           <button class="icon-button close-game" id="closeBooksButton" type="button" aria-label="Chiudi biblioteca">×</button>
         </header>
-        <p class="books-intro">49 racconti originali per giovani lettori (12–17 anni) e 1000 capitoli in italiano facile (A1–B1, 9 categorie) con traduzione inglese e hindi. Scarica un file HTML per leggerlo anche senza connessione oppure allenati con Hammy.</p>
+        <p class="books-intro">51 racconti originali per giovani lettori (12–17 anni) e 1000 capitoli in italiano facile (A1–B1, 9 categorie) con traduzione inglese e hindi. Scarica un file HTML per leggerlo anche senza connessione oppure allenati con Hammy.</p>
         <h3 class="library-heading">Racconti</h3>
         <div class="book-list" id="bookList"></div>
         <h3 class="library-heading" id="chapterLibraryTitle">Capitoli A1–B1</h3>
@@ -327,9 +337,22 @@
       </section>
     </dialog>
 
-    <script src="books.js?v=37"></script>
-    <script src="chapters.js?v=37"></script>
-    <script src="app.js?v=37"></script>
+    <aside class="game-nudge" id="gameNudge" role="region" aria-labelledby="gameNudgeTitle" hidden>
+      <div class="game-nudge-mascot" aria-hidden="true">🐹</div>
+      <div class="game-nudge-body">
+        <strong id="gameNudgeTitle">Hammy ha un'idea!</strong>
+        <p id="gameNudgeText">Che ne dici di un mini-gioco veloce? Due minuti per allenare le parole divertendoti!</p>
+        <div class="game-nudge-actions">
+          <button type="button" id="gameNudgePlay">Gioca ora</button>
+          <button type="button" id="gameNudgeLater">Più tardi</button>
+        </div>
+      </div>
+      <button type="button" class="game-nudge-close" id="gameNudgeClose" aria-label="Chiudi proposta">×</button>
+    </aside>
+
+    <script src="books.js?v=38"></script>
+    <script src="chapters.js?v=38"></script>
+    <script src="app.js?v=38"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {

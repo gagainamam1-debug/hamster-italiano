@@ -1,389 +1,148 @@
-﻿const hamsterBooks = [
+const hamsterBooks = [
   {
-    slug: "la-luce-sul-tetto",
-    title: "La luce sul tetto",
-    subtitle: "Una piccola scoperta cambia il doposcuola.",
-    italian: [
+    "slug": "la-luce-sul-tetto",
+    "title": "La luce sul tetto",
+    "subtitle": "Una piccola scoperta cambia il doposcuola.",
+    "italian": [
       "Da settimane, Leo tornava a casa passando davanti a un vecchio palazzo. Ogni sera vedeva una luce accendersi sul tetto e si chiedeva chi fosse lassù.",
       "Un pomeriggio ne parlò con Sara e Amir, i suoi amici del corso di fotografia. Invece di inventare storie, decisero di bussare alla porta e chiedere con gentilezza.",
       "Ad aprire fu la signora Ada, che abitava all'ultimo piano. Mostrò ai ragazzi un piccolo telescopio e spiegò che stava preparando una serata per osservare la Luna.",
       "Leo portò il suo treppiede, Sara preparò una mappa del cielo e Amir invitò i vicini. Quando la Luna apparve nitida, nessuno guardò più il telefono.",
       "Da quella sera, il tetto diventò il loro posto preferito per imparare. Avevano scoperto che una domanda fatta con rispetto può aprire una porta, e anche un nuovo mondo."
     ],
-    english: [
+    "english": [
       "For weeks, Leo walked past an old building on his way home. Every evening he saw a light turn on the roof and wondered who was up there.",
       "One afternoon he told Sara and Amir, his friends from photography club. Instead of making up stories, they decided to knock and ask politely.",
       "Mrs Ada, who lived on the top floor, opened the door. She showed them a small telescope and explained that she was planning an evening to watch the Moon.",
       "Leo brought his tripod, Sara prepared a sky map, and Amir invited the neighbours. When the Moon came into view, nobody looked at a phone.",
       "After that evening, the roof became their favourite place to learn. They discovered that a respectful question can open a door—and a whole new world."
     ],
-    hindi: [
+    "hindi": [
       "कई हफ्तों से लियो घर जाते समय एक पुरानी इमारत के पास से गुज़रता था। हर शाम उसे छत पर एक रोशनी जलती दिखती और वह सोचता कि वहाँ कौन है।",
       "एक दोपहर उसने अपने फ़ोटोग्राफ़ी क्लब के दोस्तों सारा और आमिर को यह बात बताई। कहानियाँ गढ़ने के बजाय उन्होंने दरवाज़ा खटखटाकर विनम्रता से पूछने का फ़ैसला किया।",
       "ऊपरी मंज़िल पर रहने वाली श्रीमती आदा ने दरवाज़ा खोला। उन्होंने बच्चों को एक छोटी दूरबीन दिखाई और बताया कि वह चाँद देखने की एक शाम की तैयारी कर रही थीं।",
       "लियो अपना ट्राइपॉड लाया, सारा ने आकाश का नक्शा बनाया और आमिर ने पड़ोसियों को बुलाया। जब चाँद साफ़ दिखाई दिया, तो किसी ने फ़ोन नहीं देखा।",
       "उस शाम के बाद छत उनकी सीखने की पसंदीदा जगह बन गई। उन्हें समझ आया कि सम्मान से पूछा गया एक सवाल दरवाज़ा ही नहीं, एक नई दुनिया भी खोल सकता है।"
     ],
-    vocabulary: [
-      { italian: "il tetto", english: "roof", hindi: "छत" },
-      { italian: "accendersi", english: "to turn on", hindi: "जलना" },
-      { italian: "bussare", english: "to knock", hindi: "दरवाज़ा खटखटाना" },
-      { italian: "la domanda", english: "question", hindi: "सवाल" }
+    "vocabulary": [
+      {
+        "italian": "il tetto",
+        "english": "roof",
+        "hindi": "छत"
+      },
+      {
+        "italian": "accendersi",
+        "english": "to turn on",
+        "hindi": "जलना"
+      },
+      {
+        "italian": "bussare",
+        "english": "to knock",
+        "hindi": "दरवाज़ा खटखटाना"
+      },
+      {
+        "italian": "la domanda",
+        "english": "question",
+        "hindi": "सवाल"
+      }
     ]
   },
   {
-    slug: "la-radio-del-quartiere",
-    title: "La radio del quartiere",
-    subtitle: "Tre amici, una vecchia radio e tante voci.",
-    italian: [
+    "slug": "la-radio-del-quartiere",
+    "title": "La radio del quartiere",
+    "subtitle": "Tre amici, una vecchia radio e tante voci.",
+    "italian": [
       "Nel centro giovani c'era una piccola stanza piena di cavi e scatole. La radio del quartiere non funzionava più da anni, ma Maya era sicura che si potesse riparare.",
       "Lei si occupò della scaletta, Tommaso controllò i collegamenti e Nikhil chiese ai vicini di mandare brevi messaggi vocali. Ognuno contribuì con quello che sapeva fare.",
       "La prima prova fu un disastro: si sentiva soltanto un fischio. I ragazzi fecero una pausa, lessero il manuale e provarono un collegamento alla volta.",
       "Una settimana dopo, la radio trasmise una canzone scelta dagli ascoltatori, un annuncio per il torneo di basket e i saluti della signora del forno.",
       "La stanza era ancora piena di cavi, ma ora tutti avevano un motivo per entrarci. Maya capì che un progetto diventa davvero forte quando c'è spazio per la voce di ciascuno."
     ],
-    english: [
+    "english": [
       "At the youth centre there was a small room full of cables and boxes. The neighbourhood radio had not worked for years, but Maya was sure it could be repaired.",
       "She planned the programme, Tommaso checked the connections, and Nikhil asked neighbours to send short voice messages. Everyone contributed something they knew how to do.",
       "The first test was a disaster: all anyone could hear was a whistle. The friends took a break, read the manual, and tested one connection at a time.",
       "A week later, the radio played a song chosen by listeners, announced a basketball tournament, and shared greetings from the woman at the bakery.",
       "The room was still full of cables, but now everyone had a reason to visit. Maya realised a project grows stronger when there is room for everyone's voice."
     ],
-    hindi: [
+    "hindi": [
       "युवा केंद्र में तारों और डिब्बों से भरा एक छोटा कमरा था। मोहल्ले का रेडियो कई सालों से बंद था, लेकिन माया को यक़ीन था कि उसे ठीक किया जा सकता है।",
       "माया ने कार्यक्रम की सूची बनाई, तोम्मासो ने जोड़ जाँचे और निखिल ने पड़ोसियों से छोटे आवाज़-संदेश भेजने को कहा। हर किसी ने अपनी जानकारी के अनुसार मदद की।",
       "पहली जाँच पूरी तरह बिगड़ गई: सिर्फ़ सीटी जैसी आवाज़ सुनाई दी। दोस्तों ने थोड़ा आराम किया, निर्देश-पुस्तिका पढ़ी और एक बार में एक जोड़ जाँचा।",
       "एक हफ़्ते बाद रेडियो पर श्रोताओं का चुना हुआ गाना, बास्केटबॉल प्रतियोगिता की सूचना और बेकरी वाली आंटी का संदेश प्रसारित हुआ।",
       "कमरे में अब भी तार बिखरे थे, लेकिन सबके पास वहाँ आने की वजह थी। माया समझ गई कि किसी काम को मज़बूत बनाने के लिए हर व्यक्ति की आवाज़ के लिए जगह ज़रूरी है।"
     ],
-    vocabulary: [
-      { italian: "il quartiere", english: "neighbourhood", hindi: "मोहल्ला" },
-      { italian: "riparare", english: "to repair", hindi: "ठीक करना" },
-      { italian: "il collegamento", english: "connection", hindi: "जोड़" },
-      { italian: "la voce", english: "voice", hindi: "आवाज़" }
+    "vocabulary": [
+      {
+        "italian": "il quartiere",
+        "english": "neighbourhood",
+        "hindi": "मोहल्ला"
+      },
+      {
+        "italian": "riparare",
+        "english": "to repair",
+        "hindi": "ठीक करना"
+      },
+      {
+        "italian": "il collegamento",
+        "english": "connection",
+        "hindi": "जोड़"
+      },
+      {
+        "italian": "la voce",
+        "english": "voice",
+        "hindi": "आवाज़"
+      }
     ]
   },
   {
-    slug: "la-squadra-del-fiume",
-    title: "La squadra del fiume",
-    subtitle: "Un compito di scienze diventa un progetto per tutti.",
-    italian: [
+    "slug": "la-squadra-del-fiume",
+    "title": "La squadra del fiume",
+    "subtitle": "Un compito di scienze diventa un progetto per tutti.",
+    "italian": [
       "Per il compito di scienze, Giulia doveva osservare il fiume vicino alla scuola. Pensava di fare qualche foto e consegnare una pagina, ma il suo gruppo aveva un'idea diversa.",
       "Yusuf preparò una mappa, Elena scrisse domande per i passanti e Giulia annotò ciò che vedevano lungo la riva. Non raccolsero nulla senza permesso: prima parlarono con l'associazione del parco.",
       "Un volontario spiegò loro come separare i rifiuti in sicurezza e indicò una zona che aveva bisogno di attenzione. La classe organizzò una mattina di pulizia con guanti e adulti presenti.",
       "Dopo il lavoro, gli studenti crearono cartelli con parole semplici e disegni chiari. Li sistemarono vicino ai cestini, con l'autorizzazione del parco.",
       "Il fiume non cambiò in un giorno, ma il gruppo aveva imparato a osservare, chiedere aiuto e collaborare. Nel loro progetto di scienze, la lezione più importante non era una formula: era lavorare insieme."
     ],
-    english: [
+    "english": [
       "For science class, Giulia had to observe the river near her school. She expected to take a few photos and hand in one page, but her group had another idea.",
       "Yusuf made a map, Elena wrote questions for people passing by, and Giulia noted what they saw along the riverbank. They did not collect anything without permission: first they spoke to the park association.",
       "A volunteer explained how to sort litter safely and pointed out an area that needed attention. The class organised a cleanup morning with gloves and adults present.",
       "Afterwards, the students made signs with simple words and clear drawings. With the park's permission, they placed them beside the bins.",
       "The river did not change in a day, but the group had learned to observe, ask for help, and work together. The most important science lesson was not a formula: it was cooperation."
     ],
-    hindi: [
+    "hindi": [
       "विज्ञान के काम के लिए जूलिया को अपने स्कूल के पास वाली नदी का निरीक्षण करना था। उसे लगा था कि वह कुछ तस्वीरें लेकर एक पन्ना जमा कर देगी, लेकिन उसकी टीम के पास एक और विचार था।",
       "यूसुफ़ ने नक्शा बनाया, एलेना ने राहगीरों के लिए सवाल लिखे और जूलिया ने नदी के किनारे की चीज़ें नोट कीं। उन्होंने बिना अनुमति कुछ नहीं उठाया; पहले पार्क समिति से बात की।",
       "एक स्वयंसेवक ने उन्हें सुरक्षित तरीक़े से कचरा अलग करना सिखाया और एक ज़रूरतमंद जगह दिखाई। कक्षा ने दस्ताने और बड़ों की मौजूदगी में सफ़ाई की सुबह आयोजित की।",
       "काम के बाद विद्यार्थियों ने आसान शब्दों और साफ़ चित्रों वाले संकेत बनाए। पार्क की अनुमति से उन्होंने उन्हें कूड़ेदानों के पास लगाया।",
       "नदी एक दिन में नहीं बदली, लेकिन टीम ने ध्यान से देखना, मदद माँगना और साथ काम करना सीखा। विज्ञान के काम की सबसे बड़ी सीख कोई सूत्र नहीं, बल्कि मिलकर काम करना था।"
     ],
-    vocabulary: [
-      { italian: "osservare", english: "to observe", hindi: "निरीक्षण करना" },
-      { italian: "la riva", english: "riverbank", hindi: "नदी का किनारा" },
-      { italian: "il volontario", english: "volunteer", hindi: "स्वयंसेवक" },
-      { italian: "collaborare", english: "to cooperate", hindi: "मिलकर काम करना" }
-    ]
-  },
-  {
-    "slug": "il-giardino-dei-semi",
-    "title": "Il giardino dei semi",
-    "subtitle": "Un criceto, una finestra e un piccolo giardino.",
-    "italian": [
-      "Hammy viveva in una gabbia luminosa vicino alla finestra. Ogni mattina guardava gli uccelli e sognava un prato pieno di semi.",
-      "Un giorno la sua amica Lina portò un vaso con della terra. «Proviamo a piantare qualcosa insieme», disse con un sorriso.",
-      "Hammy scelse i semi di girasole e li mise nella terra con molta cura. Poi versò un po' d'acqua e aspettò pazientemente.",
-      "Dopo una settimana apparve una piccola foglia verde. Hammy era così felice che fece tre giravolte nella sua ruota.",
-      "Con il tempo il vaso diventò un angolo profumato. Hammy imparò che anche un piccolo seme può crescere, se gli dai luce, acqua e pazienza."
-    ],
-    "english": [
-      "Hammy lived in a bright cage near the window. Every morning he watched the birds and dreamed of a meadow full of seeds.",
-      "One day his friend Lina brought a pot with soil. 'Let's try planting something together,' she said with a smile.",
-      "Hammy chose sunflower seeds and placed them carefully in the soil. Then he poured a little water and waited patiently.",
-      "After a week a small green leaf appeared. Hammy was so happy that he did three twirls in his wheel.",
-      "Over time the pot became a fragrant little corner. Hammy learned that even a tiny seed can grow if you give it light, water and patience."
-    ],
-    "hindi": [
-      "हैमी खिड़की के पास एक रोशनी भरे पिंजरे में रहता था। हर सुबह वह पक्षियों को देखता और बीजों से भरे मैदान का सपना देखता।",
-      "एक दिन उसकी दोस्त लीना मिट्टी से भरा एक गमला लाई। 'आइए मिलकर कुछ बोएँ,' उसने मुस्कुराकर कहा।",
-      "हैमी ने सूरजमुखी के बीज चुने और उन्हें बड़े ध्यान से मिट्टी में रखा। फिर उसने थोड़ा पानी डाला और धैर्य से इंतज़ार किया।",
-      "एक सप्ताह बाद एक छोटी हरी पत्ती निकली। हैमी इतना खुश हुआ कि उसने अपने पहिये में तीन बार घूमकर नाचा।",
-      "समय के साथ वह गमला एक सुगंधित कोना बन गया। हैमी ने सीखा कि एक छोटा सा बीज भी बढ़ सकता है, अगर उसे रोशनी, पानी और धैर्य मिले।"
-    ],
     "vocabulary": [
       {
-        "italian": "il seme",
-        "english": "seed",
-        "hindi": "बीज"
+        "italian": "osservare",
+        "english": "to observe",
+        "hindi": "निरीक्षण करना"
       },
       {
-        "italian": "la foglia",
-        "english": "leaf",
-        "hindi": "पत्ती"
+        "italian": "la riva",
+        "english": "riverbank",
+        "hindi": "नदी का किनारा"
       },
       {
-        "italian": "l'acqua",
-        "english": "water",
-        "hindi": "पानी"
+        "italian": "il volontario",
+        "english": "volunteer",
+        "hindi": "स्वयंसेवक"
       },
       {
-        "italian": "la pazienza",
-        "english": "patience",
-        "hindi": "धैर्य"
+        "italian": "collaborare",
+        "english": "to cooperate",
+        "hindi": "मिलकर काम करना"
       }
     ]
   },
-  {
-    "slug": "la-bici-blu",
-    "title": "La bici blu",
-    "subtitle": "Un giro in bicicletta cambia una giornata.",
-    "italian": [
-      "Sabato mattina Marco trovò una bicicletta blu appoggiata vicino al portone. Aveva una ruota storta e il campanello non suonava.",
-      "Suo zio gli prestò gli attrezzi e insieme ripararono la catena. Fu un lavoro lento, ma alla fine la bici tornò a scorrere via liscia.",
-      "Marco partì verso il parco, passando davanti al forno e alla piccola piazza. Il vento gli portava il profumo del pane caldo.",
-      "Nel parco incontrò Nora, che stava disegnando su una panchina. Decisero di fare un giro insieme e riderono per ogni buca improvvisata.",
-      "Quando tornò a casa, Marco non era solo stanco: era felice. Aveva scoperto che aggiustare qualcosa può diventare l'inizio di una bella avventura."
-    ],
-    "english": [
-      "On Saturday morning Marco found a blue bicycle leaning near the entrance. One wheel was bent and the bell did not ring.",
-      "His uncle lent him some tools and together they fixed the chain. It was slow work, but in the end the bike rolled smoothly again.",
-      "Marco rode towards the park, passing the bakery and the small square. The wind carried the smell of warm bread.",
-      "In the park he met Nora, who was drawing on a bench. They decided to ride together and laughed at every unexpected bump.",
-      "When he got home, Marco was not just tired: he was happy. He had discovered that fixing something can become the start of a lovely adventure."
-    ],
-    "hindi": [
-      "शनिवार की सुबह मार्को को दरवाज़े के पास एक नीली साइकिल टिकी मिली। एक पहिया टेढ़ा था और घंटी नहीं बजती थी।",
-      "उसके चाचा ने उसे औज़ार उधार दिए और उन्होंने मिलकर चेन ठीक की। यह धीमा काम था, लेकिन आख़िर में साइकिल फिर चलने लगी।",
-      "मार्को पार्क की ओर चला, बेकरी और छोटे चौक से होकर। हवा में गर्म रोटी की खुशबू थी।",
-      "पार्क में उसे नोरा मिली, जो बेंच पर चित्र बना रही थी। उन्होंने साथ घूमने का फैसला किया और हर अचानक टोकर पर हँसे।",
-      "घर लौटने पर मार्को सिर्फ़ थका नहीं था: वह खुश था। उसे पता चला कि किसी चीज़ को ठीक करना एक अच्छे रोमांच की शुरुआत बन सकता है।"
-    ],
-    "vocabulary": [
-      {
-        "italian": "la bicicletta",
-        "english": "bicycle",
-        "hindi": "साइकिल"
-      },
-      {
-        "italian": "la catena",
-        "english": "chain",
-        "hindi": "चेन"
-      },
-      {
-        "italian": "il parco",
-        "english": "park",
-        "hindi": "पार्क"
-      },
-      {
-        "italian": "riparare",
-        "english": "to repair",
-        "hindi": "ठीक करना"
-      }
-    ]
-  },
-  {
-    "slug": "il-mercato-del-sabato",
-    "title": "Il mercato del sabato",
-    "subtitle": "Colori, voci e buoni profumi tra i banchi.",
-    "italian": [
-      "Ogni sabato il mercato del quartiere si riempiva di bancarelle. C'erano frutta, verdura, fiori e pane appena sfornato.",
-      "Sara doveva comprare qualcosa per la cena, ma non sapeva cosa scegliere. Chiese consiglio alla signora al banco dei pomodori.",
-      "La signora le suggerì di provare i peperoni arrostiti e una busta di basilico fresco. Sara li annusò e sorrise.",
-      "Mentre camminava, sentì un musicista suonare il violino vicino alla fontana. Qualcuno ballava, qualcuno ascoltava in silenzio.",
-      "Tornata a casa, Sara apparecchiò la tavola con cura. Quel sabato aveva imparato che il mercato non è solo un posto dove comprare: è un luogo dove incontrare persone."
-    ],
-    "english": [
-      "Every Saturday the neighbourhood market filled with stalls. There were fruit, vegetables, flowers and freshly baked bread.",
-      "Sara needed to buy something for dinner, but she did not know what to choose. She asked the woman at the tomato stall for advice.",
-      "The woman suggested trying roasted peppers and a bunch of fresh basil. Sara smelled them and smiled.",
-      "As she walked, she heard a musician playing the violin near the fountain. Some people danced, others listened quietly.",
-      "Back home, Sara set the table carefully. That Saturday she learned that the market is not only a place to shop: it is a place to meet people."
-    ],
-    "hindi": [
-      "हर शनिवार को मोहल्ले का बाज़ार स्टॉलों से भर जाता। वहाँ फल, सब्ज़ियाँ, फूल और ताज़ी रोटी मिलती।",
-      "सारा को रात के खाने के लिए कुछ खरीदना था, लेकिन उसे समझ नहीं आ रहा था क्या चुनें। उसने टमाटर वाली दुकानदार से सलाह पूछी।",
-      "दुकानदार ने भुने हुए शिमला मिर्च और ताज़ा तुलसी का गुच्छा आज़माने को कहा। सारा ने सूँघा और मुस्कुराई।",
-      "चलते हुए उसे फव्वारे के पास वायलिन बजाते एक संगीतकार सुनाई दिया। कुछ लोग नाच रहे थे, कुछ चुपचाप सुन रहे थे।",
-      "घर लौटकर सारा ने मेज़ ध्यान से सजाई। उस शनिवार उसे पता चला कि बाज़ार सिर्फ़ खरीदारी की जगह नहीं, लोगों से मिलने की जगह भी है।"
-    ],
-    "vocabulary": [
-      {
-        "italian": "il mercato",
-        "english": "market",
-        "hindi": "बाज़ार"
-      },
-      {
-        "italian": "la frutta",
-        "english": "fruit",
-        "hindi": "फल"
-      },
-      {
-        "italian": "il basilico",
-        "english": "basil",
-        "hindi": "तुलसी"
-      },
-      {
-        "italian": "il consiglio",
-        "english": "advice",
-        "hindi": "सलाह"
-      }
-    ]
-  },
-  {
-    "slug": "un-giorno-al-museo",
-    "title": "Un giorno al museo",
-    "subtitle": "Una visita silenziosa che fa nascere mille domande.",
-    "italian": [
-      "La classe di Amir andò al museo della città. Prima di entrare, l'insegnante ricordò a tutti di parlare piano e di non toccare le opere.",
-      "Nella prima sala c'erano quadri antichi. Amir si fermò davanti a un ritratto e si chiese cosa stesse pensando la persona dipinta.",
-      "Poi trovarono una stanza con mappe e modellini di navi. Caterina lesse le didascalie ad alta voce e gli altri ascoltarono con attenzione.",
-      "All'uscita, i compagni si sedettero sui gradini per disegnare ciò che avevano preferito. Ognuno aveva scelto qualcosa di diverso.",
-      "Sul cammino verso la scuola, Amir capì che un museo non è solo un luogo di oggetti vecchi: è un posto per guardare il mondo con occhi nuovi."
-    ],
-    "english": [
-      "Amir's class went to the city museum. Before going in, the teacher reminded everyone to speak softly and not touch the artworks.",
-      "In the first room there were old paintings. Amir stopped in front of a portrait and wondered what the person in the picture was thinking.",
-      "Then they found a room with maps and model ships. Caterina read the captions aloud and the others listened carefully.",
-      "Outside, the classmates sat on the steps to draw what they had liked best. Everyone had chosen something different.",
-      "On the way back to school, Amir realised that a museum is not just a place of old objects: it is a place to look at the world with new eyes."
-    ],
-    "hindi": [
-      "अमीर की कक्षा शहर के संग्रहालय गई। भीतर जाने से पहले शिक्षक ने सबको याद दिलाया कि धीरे बोलें और कलाकृतियों को न छुएँ।",
-      "पहले कमरे में पुराने चित्र थे। अमीर एक चित्र के सामने रुका और सोचा कि चित्र में दिख रहा व्यक्ति क्या सोच रहा होगा।",
-      "फिर उन्हें नक्शों और जहाज़ के मॉडल वाला कमरा मिला। कैटरिना ने विवरण पढ़कर सुनाया और बाकी सब ध्यान से सुनते रहे।",
-      "बाहर निकलकर सहपाठी सीढ़ियों पर बैठे और अपनी पसंदीदा चीज़ बनाई। हर किसी ने कुछ अलग चुना।",
-      "स्कूल वापस जाते समय अमीर ने समझा कि संग्रहालय सिर्फ़ पुरानी वस्तुओं की जगह नहीं, दुनिया को नई आँखों से देखने की जगह है।"
-    ],
-    "vocabulary": [
-      {
-        "italian": "il museo",
-        "english": "museum",
-        "hindi": "संग्रहालय"
-      },
-      {
-        "italian": "il quadro",
-        "english": "painting",
-        "hindi": "चित्र"
-      },
-      {
-        "italian": "la mappa",
-        "english": "map",
-        "hindi": "नक्शा"
-      },
-      {
-        "italian": "la domanda",
-        "english": "question",
-        "hindi": "प्रश्न"
-      }
-    ]
-  },
-  {
-    "slug": "la-ricetta-della-nonna",
-    "title": "La ricetta della nonna",
-    "subtitle": "Una torta, un quaderno e un segreto di famiglia.",
-    "italian": [
-      "In cucina, Giulia trovò un quaderno con la copertina consumata. Era la raccolta di ricette di sua nonna, scritta a mano.",
-      "La prima pagina parlava di una torta alle mele e alla cannella. Accanto c'era una nota: «Aggiungi sempre un pizzico di pazienza».",
-      "Giulia decise di provare la ricetta con suo padre. Pesarono la farina,tagliarono le mele e mescolarono l'impasto con calma.",
-      "Quando la torta uscì dal forno, la casa profumava di caldo e di ricordi. La nonna arrivò proprio in tempo per assaggiarla.",
-      "«È proprio come la mia», disse sorridendo. Giulia capì che certe ricette non servono solo a cucinare: servono a tenere insieme una famiglia."
-    ],
-    "english": [
-      "In the kitchen, Giulia found a notebook with a worn cover. It was her grandmother's recipe collection, written by hand.",
-      "The first page was about an apple and cinnamon cake. Next to it was a note: 'Always add a pinch of patience.'",
-      "Giulia decided to try the recipe with her father. They weighed the flour, sliced the apples and stirred the batter calmly.",
-      "When the cake came out of the oven, the house smelled of warmth and memories. Her grandmother arrived just in time to taste it.",
-      "'It is just like mine,' she said with a smile. Giulia understood that some recipes are not only for cooking: they keep a family together."
-    ],
-    "hindi": [
-      "रसोई में जूलिया को एक पुराना कवर वाली नोटबुक मिली। यह उसकी दादी की हाथ से लिखी विधि-संग्रह थी।",
-      "पहले पन्ने पर सेब और दालचीनी के केक की बात थी। पास में एक टिप्पणी थी: 'हमेशा थोड़ा धैर्य मिलाओ।'",
-      "जूलिया ने अपने पिता के साथ विधि आज़माने का फैसला किया। उन्होंने आटा तौला, सेब काटे और मिश्रण धीरे से चम्मच से चलाया।",
-      "जब केक ओवन से निकला, घर गर्माहट और यादों की खुशबू से भर गया। दादी ठीक समय पर चखने आईं।",
-      "'यह बिल्कुल मेरी जैसा है,' उसने मुस्कुराकर कहा। जूलिया समझ गई कि कुछ विधियाँ सिर्फ़ खाना बनाने के लिए नहीं, परिवार को एक साथ रखने के लिए भी होती हैं।"
-    ],
-    "vocabulary": [
-      {
-        "italian": "la ricetta",
-        "english": "recipe",
-        "hindi": "विधि"
-      },
-      {
-        "italian": "la farina",
-        "english": "flour",
-        "hindi": "आटा"
-      },
-      {
-        "italian": "il forno",
-        "english": "oven",
-        "hindi": "ओवन"
-      },
-      {
-        "italian": "il ricordo",
-        "english": "memory",
-        "hindi": "याद"
-      }
-    ]
-  },
-  {
-    "slug": "le-stelle-del-campeggio",
-    "title": "Le stelle del campeggio",
-    "subtitle": "Sotto il cielo aperto, anche il buio diventa amico.",
-    "italian": [
-      "Estate, prima notte in tenda. Davide aveva paura del buio, ma non voleva dirlo agli amici.",
-      "Quando si spensero le luci del campeggio, il cielo si riempì di stelle. Sara indicò una costellazione e raccontò una storia antica.",
-      "Davide ascoltò in silenzio e piano piano si rilassò. Il buio non sembrava più un mistero, ma una grande coperta azzurra.",
-      "Il mattino dopo si svegliò con il sole sul viso. Aveva dormito meglio di quanto si aspettasse.",
-      "Prima di tornare a casa, guardò la tenda con affetto. Aveva imparato che si può essere coraggiosi anche quando si ha un po' di paura."
-    ],
-    "english": [
-      "Summer, first night in a tent. Davide was afraid of the dark, but he did not want to tell his friends.",
-      "When the campsite lights went off, the sky filled with stars. Sara pointed out a constellation and told an old story.",
-      "Davide listened quietly and slowly relaxed. The dark no longer seemed like a mystery, but a big blue blanket.",
-      "The next morning he woke up with the sun on his face. He had slept better than he expected.",
-      "Before going home, he looked at the tent with affection. He had learned that you can be brave even when you feel a little afraid."
-    ],
-    "hindi": [
-      "गर्मी, तंबू में पहली रात। दाविदे को अँधेरे से डर लग रहा था, लेकिन वह अपने दोस्तों को बताना नहीं चाहता था।",
-      "जब कैंप की बत्तियाँ बुझ गईं, आकाश तारों से भर गया। सारा ने एक तारामंडल दिखाया और एक पुरानी कहानी सुनाई।",
-      "दाविदे चुपचाप सुनता रहा और धीरे-धीरे उसका तनाव कम हुआ। अँधेरा अब रहस्य नहीं, एक बड़ी नीली चादर जैसा लगा।",
-      "अगली सुबह उसकी आँखों पर धूप पड़ी। उसे अपने अनुमान से बेहतर नींद आई थी।",
-      "घर जाने से पहले उसने तंबू को स्नेह से देखा। उसे सीख मिली कि थोड़ा डर लगने पर भी बहादुर बनाया जा सकता है।"
-    ],
-    "vocabulary": [
-      {
-        "italian": "la tenda",
-        "english": "tent",
-        "hindi": "तंबू"
-      },
-      {
-        "italian": "la stella",
-        "english": "star",
-        "hindi": "तारा"
-      },
-      {
-        "italian": "il buio",
-        "english": "dark",
-        "hindi": "अँधेरा"
-      },
-      {
-        "italian": "il coraggio",
-        "english": "courage",
-        "hindi": "साहस"
-      }
-    ]
-  }
-,
   {
     "slug": "la-pioggia-di-aprile",
     "title": "La pioggia di aprile",
@@ -410,10 +169,26 @@
       "जब आकाश साफ़ हुआ, हवा में गीली मिट्टी की खुशबू आई। हैमी ने समझा कि बरसात वाला दिन भी कोई सुंदर उपहार दे सकता है।"
     ],
     "vocabulary": [
-      {"italian": "la pioggia", "english": "rain", "hindi": "बारिश"},
-      {"italian": "l'ombrello", "english": "umbrella", "hindi": "छाता"},
-      {"italian": "la pozzanghera", "english": "puddle", "hindi": "पानी का तालाब"},
-      {"italian": "il cielo", "english": "sky", "hindi": "आकाश"}
+      {
+        "italian": "la pioggia",
+        "english": "rain",
+        "hindi": "बारिश"
+      },
+      {
+        "italian": "l'ombrello",
+        "english": "umbrella",
+        "hindi": "छाता"
+      },
+      {
+        "italian": "la pozzanghera",
+        "english": "puddle",
+        "hindi": "पानी का तालाब"
+      },
+      {
+        "italian": "il cielo",
+        "english": "sky",
+        "hindi": "आकाश"
+      }
     ]
   },
   {
@@ -442,10 +217,26 @@
       "दोपहर में धूप निकली और बर्फ पिघलने लगी। हैमी ने उस शांत सफ़ेद सुबह को अपनी याद में रख लिया।"
     ],
     "vocabulary": [
-      {"italian": "la neve", "english": "snow", "hindi": "बर्फ़"},
-      {"italian": "il guanto", "english": "glove", "hindi": "दस्ताना"},
-      {"italian": "la stufa", "english": "stove", "hindi": "चूल्हा"},
-      {"italian": "sciogliersi", "english": "to melt", "hindi": "पिघलना"}
+      {
+        "italian": "la neve",
+        "english": "snow",
+        "hindi": "बर्फ़"
+      },
+      {
+        "italian": "il guanto",
+        "english": "glove",
+        "hindi": "दस्ताना"
+      },
+      {
+        "italian": "la stufa",
+        "english": "stove",
+        "hindi": "चूल्हा"
+      },
+      {
+        "italian": "sciogliersi",
+        "english": "to melt",
+        "hindi": "पिघलना"
+      }
     ]
   },
   {
@@ -474,10 +265,26 @@
       "उस दोपहर उसने परिवार को यात्रा की हर बात सुनाई। उसे समझ आया कि सफ़र करना खुद पर भरोसा करना भी सीखना है।"
     ],
     "vocabulary": [
-      {"italian": "il treno", "english": "train", "hindi": "ट्रेन"},
-      {"italian": "il biglietto", "english": "ticket", "hindi": "टिकट"},
-      {"italian": "la stazione", "english": "station", "hindi": "स्टेशन"},
-      {"italian": "il finestrino", "english": "window (of a vehicle)", "hindi": "खिड़की"}
+      {
+        "italian": "il treno",
+        "english": "train",
+        "hindi": "ट्रेन"
+      },
+      {
+        "italian": "il biglietto",
+        "english": "ticket",
+        "hindi": "टिकट"
+      },
+      {
+        "italian": "la stazione",
+        "english": "station",
+        "hindi": "स्टेशन"
+      },
+      {
+        "italian": "il finestrino",
+        "english": "window (of a vehicle)",
+        "hindi": "खिड़की"
+      }
     ]
   },
   {
@@ -506,10 +313,26 @@
       "घर लौटने से पहले उन्होंने घास साफ़ की और कचरा डिब्बे में डाला। हैमी अपने छोटे थैले में मुस्कुराते हुए सो गया।"
     ],
     "vocabulary": [
-      {"italian": "il cestino", "english": "basket", "hindi": "टोकरी"},
-      {"italian": "condividere", "english": "to share", "hindi": "बाँटना"},
-      {"italian": "l'albero", "english": "tree", "hindi": "पेड़"},
-      {"italian": "la foglia", "english": "leaf", "hindi": "पत्ती"}
+      {
+        "italian": "il cestino",
+        "english": "basket",
+        "hindi": "टोकरी"
+      },
+      {
+        "italian": "condividere",
+        "english": "to share",
+        "hindi": "बाँटना"
+      },
+      {
+        "italian": "l'albero",
+        "english": "tree",
+        "hindi": "पेड़"
+      },
+      {
+        "italian": "la foglia",
+        "english": "leaf",
+        "hindi": "पत्ती"
+      }
     ]
   },
   {
@@ -538,10 +361,26 @@
       "एक सप्ताह में वे दोस्त बन गए। हैमी ने सीखा कि किसी को जानने का सबसे अच्छा तरीक़ा धैर्य है, चाहे वह कुत्ता ही क्यों न हो।"
     ],
     "vocabulary": [
-      {"italian": "il cane", "english": "dog", "hindi": "कुत्ता"},
-      {"italian": "timido", "english": "shy", "hindi": "शर्मीला"},
-      {"italian": "la pallina", "english": "little ball", "hindi": "छोटी गेंद"},
-      {"italian": "la pazienza", "english": "patience", "hindi": "धैर्य"}
+      {
+        "italian": "il cane",
+        "english": "dog",
+        "hindi": "कुत्ता"
+      },
+      {
+        "italian": "timido",
+        "english": "shy",
+        "hindi": "शर्मीला"
+      },
+      {
+        "italian": "la pallina",
+        "english": "little ball",
+        "hindi": "छोटी गेंद"
+      },
+      {
+        "italian": "la pazienza",
+        "english": "patience",
+        "hindi": "धैर्य"
+      }
     ]
   },
   {
@@ -570,10 +409,26 @@
       "घर लौटते समय उसे समझ आया कि अंक काम के होते हैं: वे चुनने, पैसे देने और फिर्ता जाँचने में मदद करते हैं।"
     ],
     "vocabulary": [
-      {"italian": "la bottega", "english": "shop", "hindi": "दुकान"},
-      {"italian": "la moneta", "english": "coin", "hindi": "सिक्का"},
-      {"italian": "il resto", "english": "change (money returned)", "hindi": "फिर्ता पैसे"},
-      {"italian": "contare", "english": "to count", "hindi": "गिनना"}
+      {
+        "italian": "la bottega",
+        "english": "shop",
+        "hindi": "दुकान"
+      },
+      {
+        "italian": "la moneta",
+        "english": "coin",
+        "hindi": "सिक्का"
+      },
+      {
+        "italian": "il resto",
+        "english": "change (money returned)",
+        "hindi": "फिर्ता पैसे"
+      },
+      {
+        "italian": "contare",
+        "english": "to count",
+        "hindi": "गिनना"
+      }
     ]
   },
   {
@@ -602,10 +457,26 @@
       "तब से वह बेंच उनकी पसंदीदा जगह बन गई। हैमी ने जाना कि एक साधारण बातचीत भी नई दुनियाँ खोल सकती है।"
     ],
     "vocabulary": [
-      {"italian": "la panchina", "english": "bench", "hindi": "बेंच"},
-      {"italian": "la cartolina", "english": "postcard", "hindi": "पोस्टकार्ड"},
-      {"italian": "il porto", "english": "harbour", "hindi": "बंदरगाह"},
-      {"italian": "la chiacchierata", "english": "chat", "hindi": "बातचीत"}
+      {
+        "italian": "la panchina",
+        "english": "bench",
+        "hindi": "बेंच"
+      },
+      {
+        "italian": "la cartolina",
+        "english": "postcard",
+        "hindi": "पोस्टकार्ड"
+      },
+      {
+        "italian": "il porto",
+        "english": "harbour",
+        "hindi": "बंदरगाह"
+      },
+      {
+        "italian": "la chiacchierata",
+        "english": "chat",
+        "hindi": "बातचीत"
+      }
     ]
   },
   {
@@ -634,10 +505,26 @@
       "उस शाम उसे समझ आया कि नई शुरुआत थोड़ी डराने वाली होती है, लेकिन उसमें कई अच्छे आश्चर्य भी छिपे होते हैं।"
     ],
     "vocabulary": [
-      {"italian": "lo zaino", "english": "backpack", "hindi": "बैग"},
-      {"italian": "la lavagna", "english": "blackboard", "hindi": "बोर्ड"},
-      {"italian": "la ricreazione", "english": "break time", "hindi": "छुट्टी"},
-      {"italian": "la maestra", "english": "teacher (female)", "hindi": "शिक्षिका"}
+      {
+        "italian": "lo zaino",
+        "english": "backpack",
+        "hindi": "बैग"
+      },
+      {
+        "italian": "la lavagna",
+        "english": "blackboard",
+        "hindi": "बोर्ड"
+      },
+      {
+        "italian": "la ricreazione",
+        "english": "break time",
+        "hindi": "छुट्टी"
+      },
+      {
+        "italian": "la maestra",
+        "english": "teacher (female)",
+        "hindi": "शिक्षिका"
+      }
     ]
   },
   {
@@ -666,10 +553,26 @@
       "जब गुब्बारे फूंक गए, नोरा ने सबका धन्यवाद किया। उसे समझ आया कि सबसे अच्छा उपहार साथ रहना है।"
     ],
     "vocabulary": [
-      {"italian": "il compleanno", "english": "birthday", "hindi": "जन्मदिन"},
-      {"italian": "la candelina", "english": "little candle", "hindi": "छोटी मोमबत्ती"},
-      {"italian": "il desiderio", "english": "wish", "hindi": "इच्छा"},
-      {"italian": "il regalo", "english": "gift", "hindi": "उपहार"}
+      {
+        "italian": "il compleanno",
+        "english": "birthday",
+        "hindi": "जन्मदिन"
+      },
+      {
+        "italian": "la candelina",
+        "english": "little candle",
+        "hindi": "छोटी मोमबत्ती"
+      },
+      {
+        "italian": "il desiderio",
+        "english": "wish",
+        "hindi": "इच्छा"
+      },
+      {
+        "italian": "il regalo",
+        "english": "gift",
+        "hindi": "उपहार"
+      }
     ]
   },
   {
@@ -698,10 +601,26 @@
       "उस रात हैमी आकाश के बारे में सोचते हुए सो गया। उसे सीख मिली कि ध्यान से देखने से दुनिया और बड़ी लगती है।"
     ],
     "vocabulary": [
-      {"italian": "la luna", "english": "moon", "hindi": "चाँद"},
-      {"italian": "il telescopio", "english": "telescope", "hindi": "दूरबीन"},
-      {"italian": "la stella", "english": "star", "hindi": "तारा"},
-      {"italian": "riflettere", "english": "to reflect", "hindi": "परावर्तित करना"}
+      {
+        "italian": "la luna",
+        "english": "moon",
+        "hindi": "चाँद"
+      },
+      {
+        "italian": "il telescopio",
+        "english": "telescope",
+        "hindi": "दूरबीन"
+      },
+      {
+        "italian": "la stella",
+        "english": "star",
+        "hindi": "तारा"
+      },
+      {
+        "italian": "riflettere",
+        "english": "to reflect",
+        "hindi": "परावर्तित करना"
+      }
     ]
   },
   {
@@ -730,10 +649,26 @@
       "नोरा समझ गई कि किसी जीव की देखभाल करना सीखना, सलाह लेना और ज़रूरत पड़ने पर बदलाव करना है।"
     ],
     "vocabulary": [
-      {"italian": "il pesce", "english": "fish", "hindi": "मछली"},
-      {"italian": "la vasca", "english": "tank", "hindi": "तालाब"},
-      {"italian": "l'acqua", "english": "water", "hindi": "पानी"},
-      {"italian": "prendersi cura", "english": "to take care of", "hindi": "देखभाल करना"}
+      {
+        "italian": "il pesce",
+        "english": "fish",
+        "hindi": "मछली"
+      },
+      {
+        "italian": "la vasca",
+        "english": "tank",
+        "hindi": "तालाब"
+      },
+      {
+        "italian": "l'acqua",
+        "english": "water",
+        "hindi": "पानी"
+      },
+      {
+        "italian": "prendersi cura",
+        "english": "to take care of",
+        "hindi": "देखभाल करना"
+      }
     ]
   },
   {
@@ -762,10 +697,26 @@
       "वापसी रास्ते में सबके जूतों में थोड़ी रेत थी और दिल समुद्री हवा से भरा था। समुद्र बहुत दिनों तक याद रहता है।"
     ],
     "vocabulary": [
-      {"italian": "il mare", "english": "sea", "hindi": "समुद्र"},
-      {"italian": "l'onda", "english": "wave", "hindi": "लहर"},
-      {"italian": "la conchiglia", "english": "shell", "hindi": "सीपी"},
-      {"italian": "la riva", "english": "shore", "hindi": "किनारा"}
+      {
+        "italian": "il mare",
+        "english": "sea",
+        "hindi": "समुद्र"
+      },
+      {
+        "italian": "l'onda",
+        "english": "wave",
+        "hindi": "लहर"
+      },
+      {
+        "italian": "la conchiglia",
+        "english": "shell",
+        "hindi": "सीपी"
+      },
+      {
+        "italian": "la riva",
+        "english": "shore",
+        "hindi": "किनारा"
+      }
     ]
   },
   {
@@ -794,10 +745,26 @@
       "तब से वे हर शाम एक-दूसरे को देखकर सलाम करते। हैमी ने सीखा कि दोस्ती कभी-कभी चुपचाप भी शुरू होती है।"
     ],
     "vocabulary": [
-      {"italian": "il gatto", "english": "cat", "hindi": "बिल्ली"},
-      {"italian": "il muretto", "english": "low wall", "hindi": "छोटी दीवार"},
-      {"italian": "il tramonto", "english": "sunset", "hindi": "सूर्यास्त"},
-      {"italian": "fidarsi", "english": "to trust", "hindi": "भरोसा करना"}
+      {
+        "italian": "il gatto",
+        "english": "cat",
+        "hindi": "बिल्ली"
+      },
+      {
+        "italian": "il muretto",
+        "english": "low wall",
+        "hindi": "छोटी दीवार"
+      },
+      {
+        "italian": "il tramonto",
+        "english": "sunset",
+        "hindi": "सूर्यास्त"
+      },
+      {
+        "italian": "fidarsi",
+        "english": "to trust",
+        "hindi": "भरोसा करना"
+      }
     ]
   },
   {
@@ -826,10 +793,26 @@
       "गर्मी के अंत में मार्को घर बीजों की एक थैली ले गया। उसे समझ आया कि बाग़ धैर्य और देखभाल सिखाता है, और अच्छा भोजन भी देता है।"
     ],
     "vocabulary": [
-      {"italian": "l'orto", "english": "vegetable garden", "hindi": "सब्ज़ी का बाग़"},
-      {"italian": "il seme", "english": "seed", "hindi": "बीज"},
-      {"italian": "la terra", "english": "soil", "hindi": "मिट्टी"},
-      {"italian": "maturo", "english": "ripe", "hindi": "पका"}
+      {
+        "italian": "l'orto",
+        "english": "vegetable garden",
+        "hindi": "सब्ज़ी का बाग़"
+      },
+      {
+        "italian": "il seme",
+        "english": "seed",
+        "hindi": "बीज"
+      },
+      {
+        "italian": "la terra",
+        "english": "soil",
+        "hindi": "मिट्टी"
+      },
+      {
+        "italian": "maturo",
+        "english": "ripe",
+        "hindi": "पका"
+      }
     ]
   },
   {
@@ -858,10 +841,26 @@
       "हैमी ने सोचा कि एक कहानी हर किसी को अलग-अलग भावना दे सकती है, और बाद में साथ चर्चा करना बहुत अच्छा है।"
     ],
     "vocabulary": [
-      {"italian": "il cinema", "english": "cinema", "hindi": "सिनेमा"},
-      {"italian": "lo schermo", "english": "screen", "hindi": "पर्दा"},
-      {"italian": "la scena", "english": "scene", "hindi": "दृश्य"},
-      {"italian": "il finale", "english": "ending", "hindi": "अंत"}
+      {
+        "italian": "il cinema",
+        "english": "cinema",
+        "hindi": "सिनेमा"
+      },
+      {
+        "italian": "lo schermo",
+        "english": "screen",
+        "hindi": "पर्दा"
+      },
+      {
+        "italian": "la scena",
+        "english": "scene",
+        "hindi": "दृश्य"
+      },
+      {
+        "italian": "il finale",
+        "english": "ending",
+        "hindi": "अंत"
+      }
     ]
   },
   {
@@ -890,10 +889,26 @@
       "अमीर ने समझा कि साथ गाना एक जैसे होना नहीं है: हर आवाज़ सामंजस्य में कुछ कीमती जोड़ती है।"
     ],
     "vocabulary": [
-      {"italian": "il coro", "english": "choir", "hindi": "गायक मंडली"},
-      {"italian": "la voce", "english": "voice", "hindi": "आवाज़"},
-      {"italian": "il ritmo", "english": "rhythm", "hindi": "ताल"},
-      {"italian": "incoraggiare", "english": "to encourage", "hindi": "प्रोत्साहित करना"}
+      {
+        "italian": "il coro",
+        "english": "choir",
+        "hindi": "गायक मंडली"
+      },
+      {
+        "italian": "la voce",
+        "english": "voice",
+        "hindi": "आवाज़"
+      },
+      {
+        "italian": "il ritmo",
+        "english": "rhythm",
+        "hindi": "ताल"
+      },
+      {
+        "italian": "incoraggiare",
+        "english": "to encourage",
+        "hindi": "प्रोत्साहित करना"
+      }
     ]
   },
   {
@@ -922,10 +937,26 @@
       "घर जाते हुए मार्को ने कहा कि अगली बार वह ज़्यादा अभ्यास करेगा। उसे सीख मिली कि खेल सिर्फ़ जीत नहीं, सम्मान भी सिखाता है।"
     ],
     "vocabulary": [
-      {"italian": "la partita", "english": "match", "hindi": "मैच"},
-      {"italian": "il gol", "english": "goal", "hindi": "गोल"},
-      {"italian": "la squadra", "english": "team", "hindi": "टीम"},
-      {"italian": "rispettare", "english": "to respect", "hindi": "सम्मान करना"}
+      {
+        "italian": "la partita",
+        "english": "match",
+        "hindi": "मैच"
+      },
+      {
+        "italian": "il gol",
+        "english": "goal",
+        "hindi": "गोल"
+      },
+      {
+        "italian": "la squadra",
+        "english": "team",
+        "hindi": "टीम"
+      },
+      {
+        "italian": "rispettare",
+        "english": "to respect",
+        "hindi": "सम्मान करना"
+      }
     ]
   },
   {
@@ -954,10 +985,26 @@
       "लीना ने समझा कि ध्यान से किया गया छोटा-सा काम पूरा घर खुश कर सकता है।"
     ],
     "vocabulary": [
-      {"italian": "il fiore", "english": "flower", "hindi": "फूल"},
-      {"italian": "il mazzolino", "english": "small bouquet", "hindi": "छोटा गुलदस्ता"},
-      {"italian": "la fioraia", "english": "florist", "hindi": "फूलवाली"},
-      {"italian": "il vaso", "english": "vase", "hindi": "फूलदान"}
+      {
+        "italian": "il fiore",
+        "english": "flower",
+        "hindi": "फूल"
+      },
+      {
+        "italian": "il mazzolino",
+        "english": "small bouquet",
+        "hindi": "छोटा गुलदस्ता"
+      },
+      {
+        "italian": "la fioraia",
+        "english": "florist",
+        "hindi": "फूलवाली"
+      },
+      {
+        "italian": "il vaso",
+        "english": "vase",
+        "hindi": "फूलदान"
+      }
     ]
   },
   {
@@ -986,10 +1033,26 @@
       "सारा ने जवाब लिखा, लिफ़ाफ़ा बंद किया और डाकघर ले गई। चिट्ठियाँ लिखने से दूरियाँ छोटी लगती हैं।"
     ],
     "vocabulary": [
-      {"italian": "la lettera", "english": "letter", "hindi": "चिट्ठी"},
-      {"italian": "il francobollo", "english": "stamp", "hindi": "डाक-टिकट"},
-      {"italian": "la busta", "english": "envelope", "hindi": "लिफ़ाफ़ा"},
-      {"italian": "l'ufficio postale", "english": "post office", "hindi": "डाकघर"}
+      {
+        "italian": "la lettera",
+        "english": "letter",
+        "hindi": "चिट्ठी"
+      },
+      {
+        "italian": "il francobollo",
+        "english": "stamp",
+        "hindi": "डाक-टिकट"
+      },
+      {
+        "italian": "la busta",
+        "english": "envelope",
+        "hindi": "लिफ़ाफ़ा"
+      },
+      {
+        "italian": "l'ufficio postale",
+        "english": "post office",
+        "hindi": "डाकघर"
+      }
     ]
   },
   {
@@ -1018,10 +1081,26 @@
       "जूलिया ने निष्कर्ष निकाला कि विज्ञान एक साधारण सवाल से शुरू होता है और बार-बार प्रयास करने के धैर्य से बढ़ता है।"
     ],
     "vocabulary": [
-      {"italian": "l'esperimento", "english": "experiment", "hindi": "प्रयोग"},
-      {"italian": "mescolare", "english": "to mix", "hindi": "मिलाना"},
-      {"italian": "il colore", "english": "colour", "hindi": "रंग"},
-      {"italian": "annotare", "english": "to note down", "hindi": "नोट करना"}
+      {
+        "italian": "l'esperimento",
+        "english": "experiment",
+        "hindi": "प्रयोग"
+      },
+      {
+        "italian": "mescolare",
+        "english": "to mix",
+        "hindi": "मिलाना"
+      },
+      {
+        "italian": "il colore",
+        "english": "colour",
+        "hindi": "रंग"
+      },
+      {
+        "italian": "annotare",
+        "english": "to note down",
+        "hindi": "नोट करना"
+      }
     ]
   },
   {
@@ -1050,10 +1129,26 @@
       "बाहर जाते समय अमीर ने कविताओं की किताब भी चुनी। उसे समझ आया कि पुस्तकालय में कुर्सी से उठे बिना भी सफ़र किया जा सकता है।"
     ],
     "vocabulary": [
-      {"italian": "la biblioteca", "english": "library", "hindi": "पुस्तकालय"},
-      {"italian": "lo scaffale", "english": "shelf", "hindi": "अलमारी"},
-      {"italian": "il prestito", "english": "loan / borrowing", "hindi": "उधार"},
-      {"italian": "la poesia", "english": "poem", "hindi": "कविता"}
+      {
+        "italian": "la biblioteca",
+        "english": "library",
+        "hindi": "पुस्तकालय"
+      },
+      {
+        "italian": "lo scaffale",
+        "english": "shelf",
+        "hindi": "अलमारी"
+      },
+      {
+        "italian": "il prestito",
+        "english": "loan / borrowing",
+        "hindi": "उधार"
+      },
+      {
+        "italian": "la poesia",
+        "english": "poem",
+        "hindi": "कविता"
+      }
     ]
   },
   {
@@ -1082,10 +1177,26 @@
       "अंतिम स्टॉप पर वे बाज़ार के सामने उतरे। हैमी ने सोचा कि साधारण सफ़र भी छोटे-छोटे दृश्यों से भरा हो सकता है।"
     ],
     "vocabulary": [
-      {"italian": "l'autobus", "english": "bus", "hindi": "बस"},
-      {"italian": "la fermata", "english": "stop", "hindi": "स्टॉप"},
-      {"italian": "il passeggero", "english": "passenger", "hindi": "यात्री"},
-      {"italian": "il capolinea", "english": "terminus", "hindi": "अंतिम स्टॉप"}
+      {
+        "italian": "l'autobus",
+        "english": "bus",
+        "hindi": "बस"
+      },
+      {
+        "italian": "la fermata",
+        "english": "stop",
+        "hindi": "स्टॉप"
+      },
+      {
+        "italian": "il passeggero",
+        "english": "passenger",
+        "hindi": "यात्री"
+      },
+      {
+        "italian": "il capolinea",
+        "english": "terminus",
+        "hindi": "अंतिम स्टॉप"
+      }
     ]
   },
   {
@@ -1114,10 +1225,26 @@
       "रात के खाने में उन्होंने गुनगुनी रोटी काटी और तेल व टमाटर के साथ खाई। जूलिया समझ गई कि धैर्यपूर्वक समय भी एक गुप्त सामग्री है।"
     ],
     "vocabulary": [
-      {"italian": "il pane", "english": "bread", "hindi": "रोटी"},
-      {"italian": "la farina", "english": "flour", "hindi": "आटा"},
-      {"italian": "il lievito", "english": "yeast", "hindi": "ख़मीर"},
-      {"italian": "impastare", "english": "to knead", "hindi": "गूँधना"}
+      {
+        "italian": "il pane",
+        "english": "bread",
+        "hindi": "रोटी"
+      },
+      {
+        "italian": "la farina",
+        "english": "flour",
+        "hindi": "आटा"
+      },
+      {
+        "italian": "il lievito",
+        "english": "yeast",
+        "hindi": "ख़मीर"
+      },
+      {
+        "italian": "impastare",
+        "english": "to knead",
+        "hindi": "गूँधना"
+      }
     ]
   },
   {
@@ -1146,10 +1273,26 @@
       "घर लौटते हुए हैमी ने सोचा कि त्योहार सुंदर इसलिए हैं क्योंकि हम उन्हें साथ मनाते हैं, आकाश की रोशनी से नहीं।"
     ],
     "vocabulary": [
-      {"italian": "la piazza", "english": "square", "hindi": "चौक"},
-      {"italian": "i fuochi d'artificio", "english": "fireworks", "hindi": "पटाखे"},
-      {"italian": "la festa", "english": "festival / party", "hindi": "त्योहार"},
-      {"italian": "gli auguri", "english": "good wishes", "hindi": "शुभकामनाएँ"}
+      {
+        "italian": "la piazza",
+        "english": "square",
+        "hindi": "चौक"
+      },
+      {
+        "italian": "i fuochi d'artificio",
+        "english": "fireworks",
+        "hindi": "पटाखे"
+      },
+      {
+        "italian": "la festa",
+        "english": "festival / party",
+        "hindi": "त्योहार"
+      },
+      {
+        "italian": "gli auguri",
+        "english": "good wishes",
+        "hindi": "शुभकामनाएँ"
+      }
     ]
   },
   {
@@ -1178,10 +1321,26 @@
       "उस पेड़ ने कक्षा को सिखाया कि पौधा सिर्फ़ फल नहीं देता: वह छाया, खुशबू और साथ बैठने की जगह भी देता है।"
     ],
     "vocabulary": [
-      {"italian": "il limone", "english": "lemon", "hindi": "नींबू"},
-      {"italian": "l'ombra", "english": "shade", "hindi": "छाया"},
-      {"italian": "il frutto", "english": "fruit", "hindi": "फल"},
-      {"italian": "aspro", "english": "sour", "hindi": "खट्टा"}
+      {
+        "italian": "il limone",
+        "english": "lemon",
+        "hindi": "नींबू"
+      },
+      {
+        "italian": "l'ombra",
+        "english": "shade",
+        "hindi": "छाया"
+      },
+      {
+        "italian": "il frutto",
+        "english": "fruit",
+        "hindi": "फल"
+      },
+      {
+        "italian": "aspro",
+        "english": "sour",
+        "hindi": "खट्टा"
+      }
     ]
   },
   {
@@ -1210,10 +1369,26 @@
       "उसे समझ आया कि फ़ोटो लेना सिर्फ़ पल याद रखना नहीं है: यह अक्सर अनदेखी रह जाने वाली चीज़ों को नोटिस करना भी है।"
     ],
     "vocabulary": [
-      {"italian": "la fotografia", "english": "photograph", "hindi": "तस्वीर"},
-      {"italian": "l'obiettivo", "english": "lens", "hindi": "लेंस"},
-      {"italian": "la luce", "english": "light", "hindi": "रोशनी"},
-      {"italian": "osservare", "english": "to observe", "hindi": "ध्यान से देखना"}
+      {
+        "italian": "la fotografia",
+        "english": "photograph",
+        "hindi": "तस्वीर"
+      },
+      {
+        "italian": "l'obiettivo",
+        "english": "lens",
+        "hindi": "लेंस"
+      },
+      {
+        "italian": "la luce",
+        "english": "light",
+        "hindi": "रोशनी"
+      },
+      {
+        "italian": "osservare",
+        "english": "to observe",
+        "hindi": "ध्यान से देखना"
+      }
     ]
   },
   {
@@ -1242,10 +1417,26 @@
       "उस शाम अमीर ने लिखा, 'किसी का स्वागत करना आसान है: बस पहला कदम उठाना पड़ता है।'"
     ],
     "vocabulary": [
-      {"italian": "accogliere", "english": "to welcome", "hindi": "स्वागत करना"},
-      {"italian": "il compagno", "english": "classmate", "hindi": "सहपाठी"},
-      {"italian": "il cortile", "english": "courtyard", "hindi": "आँगन"},
-      {"italian": "il primo passo", "english": "the first step", "hindi": "पहला कदम"}
+      {
+        "italian": "accogliere",
+        "english": "to welcome",
+        "hindi": "स्वागत करना"
+      },
+      {
+        "italian": "il compagno",
+        "english": "classmate",
+        "hindi": "सहपाठी"
+      },
+      {
+        "italian": "il cortile",
+        "english": "courtyard",
+        "hindi": "आँगन"
+      },
+      {
+        "italian": "il primo passo",
+        "english": "the first step",
+        "hindi": "पहला कदम"
+      }
     ]
   },
   {
@@ -1274,10 +1465,26 @@
       "नीचे उतरते समय सब थके थे, पर खुश थे। जूलिया ने समझा कि पहाड़ को जल्दी नहीं जीता जाता: उसे कदम-कदम पर सुना जाता है।"
     ],
     "vocabulary": [
-      {"italian": "la montagna", "english": "mountain", "hindi": "पहाड़"},
-      {"italian": "il sentiero", "english": "path", "hindi": "रास्ता"},
-      {"italian": "la sorgente", "english": "spring (water)", "hindi": "झरना"},
-      {"italian": "la valle", "english": "valley", "hindi": "घाटी"}
+      {
+        "italian": "la montagna",
+        "english": "mountain",
+        "hindi": "पहाड़"
+      },
+      {
+        "italian": "il sentiero",
+        "english": "path",
+        "hindi": "रास्ता"
+      },
+      {
+        "italian": "la sorgente",
+        "english": "spring (water)",
+        "hindi": "झरना"
+      },
+      {
+        "italian": "la valle",
+        "english": "valley",
+        "hindi": "घाटी"
+      }
     ]
   },
   {
@@ -1306,10 +1513,26 @@
       "जब बत्ती फिर जलाई, दीवार फिर सफ़ेद थी। पर हैमी के लिए वह कमरा फिर सुनाने की कहानियों से भरा था।"
     ],
     "vocabulary": [
-      {"italian": "l'ombra", "english": "shadow", "hindi": "परछाई"},
-      {"italian": "la lampada", "english": "lamp", "hindi": "दीपक"},
-      {"italian": "il muro", "english": "wall", "hindi": "दीवार"},
-      {"italian": "la scena", "english": "scene", "hindi": "दृश्य"}
+      {
+        "italian": "l'ombra",
+        "english": "shadow",
+        "hindi": "परछाई"
+      },
+      {
+        "italian": "la lampada",
+        "english": "lamp",
+        "hindi": "दीपक"
+      },
+      {
+        "italian": "il muro",
+        "english": "wall",
+        "hindi": "दीवार"
+      },
+      {
+        "italian": "la scena",
+        "english": "scene",
+        "hindi": "दृश्य"
+      }
     ]
   },
   {
@@ -1338,10 +1561,26 @@
       "बाहर जाते समय लीना ने और जानकारी लेने का फैसला किया। उसे समझ आया कि जानवर देखने के साथ प्रकृति की ज़िम्मेदारी भी आती है।"
     ],
     "vocabulary": [
-      {"italian": "lo zoo", "english": "zoo", "hindi": "चिड़ियाघर"},
-      {"italian": "la giraffa", "english": "giraffe", "hindi": "जिराफ़"},
-      {"italian": "la natura", "english": "nature", "hindi": "प्रकृति"},
-      {"italian": "proteggere", "english": "to protect", "hindi": "रक्षा करना"}
+      {
+        "italian": "lo zoo",
+        "english": "zoo",
+        "hindi": "चिड़ियाघर"
+      },
+      {
+        "italian": "la giraffa",
+        "english": "giraffe",
+        "hindi": "जिराफ़"
+      },
+      {
+        "italian": "la natura",
+        "english": "nature",
+        "hindi": "प्रकृति"
+      },
+      {
+        "italian": "proteggere",
+        "english": "to protect",
+        "hindi": "रक्षा करना"
+      }
     ]
   },
   {
@@ -1370,10 +1609,26 @@
       "शाम को, भले ही सब कुछ अभी व्यवस्थित नहीं था, वे फ़र्श पर बैठकर साथ खाने लगे। घर अपना तब लगता है जब वहाँ अपनापन महसूस हो।"
     ],
     "vocabulary": [
-      {"italian": "il trasloco", "english": "move (house)", "hindi": "तबादला"},
-      {"italian": "la scatola", "english": "box", "hindi": "डिब्बा"},
-      {"italian": "l'etichetta", "english": "label", "hindi": "लेबल"},
-      {"italian": "la casa nuova", "english": "new home", "hindi": "नया घर"}
+      {
+        "italian": "il trasloco",
+        "english": "move (house)",
+        "hindi": "तबादला"
+      },
+      {
+        "italian": "la scatola",
+        "english": "box",
+        "hindi": "डिब्बा"
+      },
+      {
+        "italian": "l'etichetta",
+        "english": "label",
+        "hindi": "लेबल"
+      },
+      {
+        "italian": "la casa nuova",
+        "english": "new home",
+        "hindi": "नया घर"
+      }
     ]
   },
   {
@@ -1402,10 +1657,26 @@
       "उसे समझ आया कि रोज़ाना थोड़ी देखभाल से कुछ बढ़ते देखा जा सकता है, और पौधा निरंतरता सिखाता है।"
     ],
     "vocabulary": [
-      {"italian": "il balcone", "english": "balcony", "hindi": "बालकनी"},
-      {"italian": "la menta", "english": "mint", "hindi": "पुदीना"},
-      {"italian": "il rametto", "english": "small sprig", "hindi": "छोटी टहनी"},
-      {"italian": "la costanza", "english": "constancy", "hindi": "निरंतरता"}
+      {
+        "italian": "il balcone",
+        "english": "balcony",
+        "hindi": "बालकनी"
+      },
+      {
+        "italian": "la menta",
+        "english": "mint",
+        "hindi": "पुदीना"
+      },
+      {
+        "italian": "il rametto",
+        "english": "small sprig",
+        "hindi": "छोटी टहनी"
+      },
+      {
+        "italian": "la costanza",
+        "english": "constancy",
+        "hindi": "निरंतरता"
+      }
     ]
   },
   {
@@ -1434,10 +1705,26 @@
       "हैमी अभी अच्छा लिखना नहीं जानता था, पर उसे समझ आया कि विचार काग़ज़ पर लिखने से दिल हल्का हो जाता है।"
     ],
     "vocabulary": [
-      {"italian": "scrivere", "english": "to write", "hindi": "लिखना"},
-      {"italian": "il foglio", "english": "sheet of paper", "hindi": "काग़ज़"},
-      {"italian": "la matita", "english": "pencil", "hindi": "पेंसिल"},
-      {"italian": "il pensiero", "english": "thought", "hindi": "विचार"}
+      {
+        "italian": "scrivere",
+        "english": "to write",
+        "hindi": "लिखना"
+      },
+      {
+        "italian": "il foglio",
+        "english": "sheet of paper",
+        "hindi": "काग़ज़"
+      },
+      {
+        "italian": "la matita",
+        "english": "pencil",
+        "hindi": "पेंसिल"
+      },
+      {
+        "italian": "il pensiero",
+        "english": "thought",
+        "hindi": "विचार"
+      }
     ]
   },
   {
@@ -1466,10 +1753,26 @@
       "उस दोपहर उन्हें समझ आया कि हरकत शरीर और मन दोनों के लिए अच्छी है, और हर किसी की अपनी गति होती है।"
     ],
     "vocabulary": [
-      {"italian": "la corsa", "english": "race / running", "hindi": "दौड़"},
-      {"italian": "il prato", "english": "meadow / lawn", "hindi": "मैदान"},
-      {"italian": "il fiato", "english": "breath", "hindi": "साँस"},
-      {"italian": "il passo", "english": "pace / step", "hindi": "गति / कदम"}
+      {
+        "italian": "la corsa",
+        "english": "race / running",
+        "hindi": "दौड़"
+      },
+      {
+        "italian": "il prato",
+        "english": "meadow / lawn",
+        "hindi": "मैदान"
+      },
+      {
+        "italian": "il fiato",
+        "english": "breath",
+        "hindi": "साँस"
+      },
+      {
+        "italian": "il passo",
+        "english": "pace / step",
+        "hindi": "गति / कदम"
+      }
     ]
   },
   {
@@ -1498,10 +1801,26 @@
       "रोशनी भरे गलियारे में निकलते समय सब कुछ सेकंड भर चुप रहे। आकाश अचानक बहुत करीब लग रहा था।"
     ],
     "vocabulary": [
-      {"italian": "il planetario", "english": "planetarium", "hindi": "ग्रहागार"},
-      {"italian": "la costellazione", "english": "constellation", "hindi": "तारामंडल"},
-      {"italian": "il pianeta", "english": "planet", "hindi": "ग्रह"},
-      {"italian": "la cupola", "english": "dome", "hindi": "गुंबद"}
+      {
+        "italian": "il planetario",
+        "english": "planetarium",
+        "hindi": "ग्रहागार"
+      },
+      {
+        "italian": "la costellazione",
+        "english": "constellation",
+        "hindi": "तारामंडल"
+      },
+      {
+        "italian": "il pianeta",
+        "english": "planet",
+        "hindi": "ग्रह"
+      },
+      {
+        "italian": "la cupola",
+        "english": "dome",
+        "hindi": "गुंबद"
+      }
     ]
   },
   {
@@ -1530,10 +1849,26 @@
       "जूलिया समझ गई कि परिवार की विधियाँ सिर्फ़ माप और मिनट नहीं होतीं: वे स्नेह से दोहराए गए और धीरे-धीरे सिखाए गए काम होते हैं।"
     ],
     "vocabulary": [
-      {"italian": "la zuppa", "english": "soup", "hindi": "सूप"},
-      {"italian": "il cucchiaio", "english": "spoon", "hindi": "चम्मच"},
-      {"italian": "assaggiare", "english": "to taste", "hindi": "चखना"},
-      {"italian": "la famiglia", "english": "family", "hindi": "परिवार"}
+      {
+        "italian": "la zuppa",
+        "english": "soup",
+        "hindi": "सूप"
+      },
+      {
+        "italian": "il cucchiaio",
+        "english": "spoon",
+        "hindi": "चम्मच"
+      },
+      {
+        "italian": "assaggiare",
+        "english": "to taste",
+        "hindi": "चखना"
+      },
+      {
+        "italian": "la famiglia",
+        "english": "family",
+        "hindi": "परिवार"
+      }
     ]
   },
   {
@@ -1562,10 +1897,26 @@
       "घर पर ध्यान से मोड़कर रखने के बाद मार्को ने लिखा, 'हवा दिखती नहीं, पर जब कोई उड़ता है तब उसका अहसास होता है।'"
     ],
     "vocabulary": [
-      {"italian": "l'aquilone", "english": "kite", "hindi": "पतंग"},
-      {"italian": "il vento", "english": "wind", "hindi": "हवा"},
-      {"italian": "il filo", "english": "string / thread", "hindi": "धागा"},
-      {"italian": "la coda", "english": "tail", "hindi": "पूँछ"}
+      {
+        "italian": "l'aquilone",
+        "english": "kite",
+        "hindi": "पतंग"
+      },
+      {
+        "italian": "il vento",
+        "english": "wind",
+        "hindi": "हवा"
+      },
+      {
+        "italian": "il filo",
+        "english": "string / thread",
+        "hindi": "धागा"
+      },
+      {
+        "italian": "la coda",
+        "english": "tail",
+        "hindi": "पूँछ"
+      }
     ]
   },
   {
@@ -1594,10 +1945,26 @@
       "देर रात सबने साफ़ाई में मदद की और कुर्सियाँ वापस रखीं। हैमी ने सोचा कि जब लोग मिलते हैं, तब मोहल्ला समुदाय बन जाता है।"
     ],
     "vocabulary": [
-      {"italian": "il quartiere", "english": "neighbourhood", "hindi": "मोहल्ला"},
-      {"italian": "il vicino", "english": "neighbour", "hindi": "पड़ोसी"},
-      {"italian": "la comunità", "english": "community", "hindi": "समुदाय"},
-      {"italian": "apparecchiare", "english": "to set the table", "hindi": "मेज़ सजाना"}
+      {
+        "italian": "il quartiere",
+        "english": "neighbourhood",
+        "hindi": "मोहल्ला"
+      },
+      {
+        "italian": "il vicino",
+        "english": "neighbour",
+        "hindi": "पड़ोसी"
+      },
+      {
+        "italian": "la comunità",
+        "english": "community",
+        "hindi": "समुदाय"
+      },
+      {
+        "italian": "apparecchiare",
+        "english": "to set the table",
+        "hindi": "मेज़ सजाना"
+      }
     ]
   },
   {
@@ -1626,10 +1993,26 @@
       "उसने मन ही मन मुस्कुराया: शायद जब कोई तुम्हें याद रखता है, तो सपने हक़ीक़त से इतने दूर नहीं होते।"
     ],
     "vocabulary": [
-      {"italian": "il sogno", "english": "dream", "hindi": "सपना"},
-      {"italian": "la ruota", "english": "wheel", "hindi": "पहिया"},
-      {"italian": "il lago", "english": "lake", "hindi": "झील"},
-      {"italian": "ricordarsi", "english": "to remember", "hindi": "याद रखना"}
+      {
+        "italian": "il sogno",
+        "english": "dream",
+        "hindi": "सपना"
+      },
+      {
+        "italian": "la ruota",
+        "english": "wheel",
+        "hindi": "पहिया"
+      },
+      {
+        "italian": "il lago",
+        "english": "lake",
+        "hindi": "झील"
+      },
+      {
+        "italian": "ricordarsi",
+        "english": "to remember",
+        "hindi": "याद रखना"
+      }
     ]
   },
   {
@@ -1658,10 +2041,410 @@
       "एक महीने बाद नोटबुक भर गई। हैमी समझ गया कि भाषा सीखना दौड़ नहीं, उत्सुकता के साथ की गई सैर है।"
     ],
     "vocabulary": [
-      {"italian": "la parola", "english": "word", "hindi": "शब्द"},
-      {"italian": "ripetere", "english": "to repeat", "hindi": "दोहराना"},
-      {"italian": "la memoria", "english": "memory", "hindi": "याददाश्त"},
-      {"italian": "la curiosità", "english": "curiosity", "hindi": "उत्सुकता"}
+      {
+        "italian": "la parola",
+        "english": "word",
+        "hindi": "शब्द"
+      },
+      {
+        "italian": "ripetere",
+        "english": "to repeat",
+        "hindi": "दोहराना"
+      },
+      {
+        "italian": "la memoria",
+        "english": "memory",
+        "hindi": "याददाश्त"
+      },
+      {
+        "italian": "la curiosità",
+        "english": "curiosity",
+        "hindi": "उत्सुकता"
+      }
+    ]
+  },
+  {
+    "slug": "il-faro-e-la-tempesta",
+    "title": "Il faro e la tempesta",
+    "subtitle": "Una luce puntuale nella notte di vento.",
+    "italian": [
+      "Ogni sera Elia guardava il faro sull'isola accendersi e spegnersi come un cuore paziente. Suo nonno era stato guardiano e gli aveva insegnato che una luce puntuale salva più vite di quante si possano contare.",
+      "Una notte d'autunno il vento si fece improvvisamente forte. Le onde si alzavano oltre la scogliera e una barca di pescatori non riusciva più a trovare il porto.",
+      "Elia corse fino alla torre e trovò il nonno con la lanterna in mano. Insieme controllarono la lampada e girarono la manovella, anche se le braccia tremavano per lo sforzo.",
+      "Dopo pochi minuti il fascio di luce attraversò la pioggia. I pescatori lo seguirono fino all'imboccatura del porto e, quando scesero a terra, ringraziarono con voce commossa.",
+      "Elia capì che anche una piccola luce, se resta accesa al momento giusto, può indicare la strada a chi si trova nel buio."
+    ],
+    "english": [
+      "Every evening Elia watched the lighthouse on the island switch on and off like a patient heart. His grandfather had been the keeper and had taught him that a light on time saves more lives than one can count.",
+      "One autumn night the wind suddenly grew strong. The waves rose above the cliff and a fishing boat could no longer find the harbour.",
+      "Elia ran to the tower and found his grandfather with the lantern in his hand. Together they checked the lamp and turned the crank, even though their arms trembled with the effort.",
+      "After a few minutes the beam of light cut through the rain. The fishermen followed it to the mouth of the harbour and, when they came ashore, they thanked them with moved voices.",
+      "Elia understood that even a small light, if it stays on at the right moment, can show the way to those in the dark."
+    ],
+    "hindi": [
+      "हर शाम एलिया एक रोगी हृदय की तरह द्वीप पर प्रकाशस्तंभ को चालू और बंद होते देखती थी। उनके दादाजी रक्षक थे और उन्होंने उन्हें सिखाया था कि समय का एक प्रकाश किसी की गिनती से अधिक जिंदगियाँ बचाता है।",
+      "एक शरद ऋतु की रात हवा अचानक तेज़ हो गई। लहरें चट्टान से ऊपर उठ गईं और मछली पकड़ने वाली नाव को अब बंदरगाह नहीं मिल सका।",
+      "एलिया दौड़कर टावर की ओर गया और अपने दादाजी को हाथ में लालटेन लिए हुए पाया। उन्होंने मिलकर लैंप की जांच की और क्रैंक को घुमाया, भले ही प्रयास से उनकी भुजाएं कांप रही थीं।",
+      "कुछ मिनटों के बाद प्रकाश की किरण ने बारिश को चीर दिया। मछुआरे बंदरगाह के मुहाने तक उसका पीछा करते रहे और जब वे तट पर आये, तो उन्होंने भावुक स्वरों में उन्हें धन्यवाद दिया।",
+      "एलिया समझ गई कि एक छोटी सी रोशनी भी, अगर वह सही समय पर जलती रहे, तो अंधेरे में रहने वालों को रास्ता दिखा सकती है।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "il faro",
+        "english": "lighthouse",
+        "hindi": "प्रकाशस्तंभ"
+      },
+      {
+        "italian": "la tempesta",
+        "english": "storm",
+        "hindi": "तूफ़ान"
+      },
+      {
+        "italian": "il guardiano",
+        "english": "keeper",
+        "hindi": "रखनेवाला"
+      },
+      {
+        "italian": "la lanterna",
+        "english": "lantern",
+        "hindi": "लालटेन"
+      }
+    ]
+  },
+  {
+    "slug": "il-diario-di-bordo",
+    "title": "Il diario di bordo",
+    "subtitle": "Parole di sale trovate in soffitta.",
+    "italian": [
+      "Durante le vacanze al mare, Beatrice trovò in soffitta un vecchio diario di bordo. La copertina era di tela blu e le pagine profumavano di sale.",
+      "Il diario raccontava il viaggio di una giovane capitana che attraversava il Mediterraneo con una barca piccola e un equipaggio di amici.",
+      "Beatrice lesse ad alta voce alcune pagine al fratello. C'erano disegni di stelle, mappe con segni a matita e ricette di zuppe cucinate durante le notti di vento.",
+      "I due fratelli decisero di continuare il diario. Ogni giorno aggiunsero una riga, un disegno e una parola nuova imparata in italiano.",
+      "Alla fine dell'estate il diario era ancora più bello. Beatrice capì che scrivere i propri giorni aiuta a non dimenticare chi siamo stati."
+    ],
+    "english": [
+      "During the seaside holidays, Beatrice found an old logbook in the attic. Its cover was made of blue cloth and the pages smelled of salt.",
+      "The diary told the story of a young captain who crossed the Mediterranean with a small boat and a crew of friends.",
+      "Beatrice read some pages aloud to her brother. There were drawings of stars, maps with pencil marks and recipes for soups cooked on windy nights.",
+      "The two siblings decided to continue the diary. Every day they added a line, a drawing and a new word learned in Italian.",
+      "At the end of the summer the diary was even more beautiful. Beatrice understood that writing down our days helps us remember who we used to be."
+    ],
+    "hindi": [
+      "समुद्र तटीय छुट्टियों के दौरान, बीट्राइस को अटारी में एक पुरानी लॉगबुक मिली। इसका आवरण नीले कपड़े से बना था और पन्नों से नमक की गंध आ रही थी।",
+      "डायरी में एक युवा कप्तान की कहानी बताई गई है, जिसने एक छोटी नाव और दोस्तों के दल के साथ भूमध्य सागर पार किया था।",
+      "बीट्राइस ने अपने भाई को कुछ पन्ने ज़ोर से पढ़कर सुनाये। वहाँ सितारों के चित्र, पेंसिल के निशान वाले नक्शे और तेज़ हवा वाली रातों में पकाए जाने वाले सूप की विधियाँ थीं।",
+      "दोनों भाई-बहनों ने डायरी जारी रखने का फैसला किया। हर दिन वे इतालवी में सीखी गई एक पंक्ति, एक रेखाचित्र और एक नया शब्द जोड़ते थे।",
+      "गर्मियों के अंत में डायरी और भी सुंदर थी। बीट्राइस ने समझा कि अपने दिनों को लिखने से हमें यह याद रखने में मदद मिलती है कि हम कौन हुआ करते थे।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "il diario",
+        "english": "diary",
+        "hindi": "डायरी"
+      },
+      {
+        "italian": "la copertina",
+        "english": "cover",
+        "hindi": "कवर"
+      },
+      {
+        "italian": "il viaggio",
+        "english": "journey",
+        "hindi": "यात्रा"
+      },
+      {
+        "italian": "il disegno",
+        "english": "drawing",
+        "hindi": "चित्रकारी"
+      }
+    ]
+  },
+  {
+    "slug": "la-bottega-degli-orologi",
+    "title": "La bottega degli orologi",
+    "subtitle": "Un piccolo ticchettio che torna a vivere.",
+    "italian": [
+      "In una stradina stretta del centro c'era una bottega piena di orologi di ogni forma. Il proprietario, il signor Neri, passava le giornate a pulire ingranaggi minuscoli.",
+      "Un pomeriggio entrò una bambina con un orologio fermo da anni. «Era della mia bisnonna», disse. «Posso provare a farlo tornare a battere?» chiese il signor Neri.",
+      "Con pazienza aprì la cassa e scoprì che dentro c'erano solo un granello di polvere e una molla allentata. In pochi minuti l'orologio ricominciò a ticchettare.",
+      "La bambina sorrise e promise di tornare a raccontargli la storia della bisnonna. Da quel giorno portò sempre con sé un piccolo quaderno per annotare ciò che imparava.",
+      "Il signor Neri le insegnò che ogni oggetto antico contiene tempo, e che prendersene cura è un modo per ascoltare chi è venuto prima di noi."
+    ],
+    "english": [
+      "In a narrow street in the old town there was a shop full of clocks of every shape. Its owner, Mr Neri, spent his days cleaning tiny gears.",
+      "One afternoon a little girl came in with a clock that had been stopped for years. 'It belonged to my great-grandmother,' she said. 'May I try to make it tick again?' asked Mr Neri.",
+      "Patiently he opened the case and found only a speck of dust and a loose spring inside. Within minutes the clock began ticking again.",
+      "The girl smiled and promised to come back and tell him her great-grandmother's story. From that day on she always carried a small notebook to write down what she learned.",
+      "Mr Neri taught her that every old object holds time inside, and that taking care of it is a way to listen to those who came before us."
+    ],
+    "hindi": [
+      "पुराने शहर की एक संकरी गली में हर आकार की घड़ियों से भरी एक दुकान थी। इसके मालिक, श्री नेरी, अपने दिन छोटे गियर साफ करने में बिताते थे।",
+      "एक दोपहर एक छोटी लड़की एक ऐसी घड़ी लेकर आई जो वर्षों से बंद थी। 'यह मेरी परदादी का था,' उसने कहा। 'क्या मैं इसे फिर से टिक करने की कोशिश कर सकता हूँ?' श्री नेरी से पूछा।",
+      "धैर्यपूर्वक उसने केस खोला और अंदर केवल धूल का एक कण और एक ढीला स्प्रिंग पाया। कुछ ही मिनटों में घड़ी फिर से टिक-टिक करने लगी।",
+      "लड़की मुस्कुराई और वापस आकर उसे अपनी परदादी की कहानी बताने का वादा किया। उस दिन से वह जो भी सीखती थी उसे लिखने के लिए हमेशा एक छोटी नोटबुक अपने साथ रखती थी।",
+      "मिस्टर नेरी ने उन्हें सिखाया कि हर पुरानी वस्तु अपने अंदर समय छुपाती है, और इसकी देखभाल करना उन लोगों को सुनने का एक तरीका है जो हमसे पहले आए थे।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "l'orologio",
+        "english": "clock, watch",
+        "hindi": "घड़ी, घड़ी"
+      },
+      {
+        "italian": "l'ingranaggio",
+        "english": "gear",
+        "hindi": "गियर"
+      },
+      {
+        "italian": "la molla",
+        "english": "spring",
+        "hindi": "वसंत"
+      },
+      {
+        "italian": "la bottega",
+        "english": "shop, workshop",
+        "hindi": "दुकान, कार्यशाला"
+      }
+    ]
+  },
+  {
+    "slug": "il-ponte-di-corda",
+    "title": "Il ponte di corda",
+    "subtitle": "Un passo alla volta sopra il torrente.",
+    "italian": [
+      "Il sentiero per il rifugio attraversava un torrente su un ponte di corda. Matteo si fermò davanti alle assi che oscillavano leggere nel vento.",
+      "La guida gli spiegò di guardare avanti, di camminare lentamente e di tenere le mani sulle corde. «Il ponte regge, se ci vai con calma», disse.",
+      "Matteo fece il primo passo e sentì il cuore battere forte. Poi pensò a tutte le volte che aveva avuto paura di sbagliare una frase in italiano.",
+      "Passo dopo passo raggiunse l'altra parte. Dall'altra parte del torrente il paesaggio sembrava più grande, quasi infinito.",
+      "Matteo rise di sé stesso. Aveva scoperto che la paura non sparisce, ma può diventare un ponte per andare avanti."
+    ],
+    "english": [
+      "The path to the mountain hut crossed a stream on a rope bridge. Matteo stopped in front of the planks swaying gently in the wind.",
+      "The guide explained that he should look ahead, walk slowly and keep his hands on the ropes. 'The bridge holds, if you cross it calmly,' he said.",
+      "Matteo took the first step and felt his heart beat fast. Then he thought of all the times he had been afraid of getting an Italian sentence wrong.",
+      "Step by step he reached the other side. On the far bank of the stream the landscape looked bigger, almost endless.",
+      "Matteo laughed at himself. He had discovered that fear does not disappear, but it can become a bridge to move forward."
+    ],
+    "hindi": [
+      "पहाड़ी झोपड़ी का रास्ता एक रस्सी के पुल पर एक धारा को पार करता था। माटेओ हवा में धीरे-धीरे हिलते हुए तख्तों के सामने रुक गया।",
+      "गाइड ने समझाया कि उसे आगे देखना चाहिए, धीरे-धीरे चलना चाहिए और अपने हाथ रस्सियों पर रखना चाहिए। उन्होंने कहा, 'यदि आप इसे शांति से पार करते हैं तो पुल कायम रहता है।'",
+      "माटेओ ने पहला कदम उठाया और महसूस किया कि उसका दिल तेजी से धड़क रहा है। फिर उसने उस समय के बारे में सोचा जब उसे किसी इतालवी वाक्य के गलत हो जाने का डर सताता था।",
+      "कदम दर कदम वह दूसरी तरफ पहुंच गया। नदी के सुदूर किनारे पर परिदृश्य बड़ा, लगभग अंतहीन लग रहा था।",
+      "माटेयो खुद पर हंसा। उन्होंने जान लिया था कि डर मिटता नहीं, बल्कि आगे बढ़ने का पुल बन सकता है।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "il ponte",
+        "english": "bridge",
+        "hindi": "पुल"
+      },
+      {
+        "italian": "la corda",
+        "english": "rope",
+        "hindi": "रस्सी"
+      },
+      {
+        "italian": "la paura",
+        "english": "fear",
+        "hindi": "डर"
+      },
+      {
+        "italian": "il torrente",
+        "english": "stream",
+        "hindi": "धारा"
+      }
+    ]
+  },
+  {
+    "slug": "la-serra-sul-tetto",
+    "title": "La serra sul tetto",
+    "subtitle": "Un giardino sospeso cura il quartiere.",
+    "italian": [
+      "Sul tetto del vecchio mercato era nata una serra piena di piante aromatiche. I ragazzi del quartiere ci salivano per annaffiare basilico, menta e pomodori.",
+      "Un giorno notarono che alcune foglie erano gialle. Chiesero consiglio a una botanica che abitava lì vicino e lei spiegò che le piante avevano bisogno di più luce e di meno acqua.",
+      "I ragazzi costruirono una piccola tettoia di vetro e spostarono i vasi più esposti. Poi prepararono un calendario per i turni di cura.",
+      "Dopo due settimane le piante tornarono verdi. Il profumo riempiva l'aria e il mercato sembrava più allegro.",
+      "In autunno raccolsero i semi e li regalarono ai vicini. La serra insegnò loro che prendersi cura di qualcosa richiede tempo, ma restituisce sempre qualcosa di buono."
+    ],
+    "english": [
+      "On the roof of the old market a greenhouse full of aromatic plants had been born. The neighbourhood kids went up there to water basil, mint and tomatoes.",
+      "One day they noticed that some leaves were yellow. They asked a botanist who lived nearby for advice, and she explained that the plants needed more light and less water.",
+      "The kids built a small glass canopy and moved the most exposed pots. Then they made a calendar for care shifts.",
+      "After two weeks the plants were green again. The scent filled the air and the market seemed more cheerful.",
+      "In autumn they collected the seeds and gave them to their neighbours. The greenhouse taught them that taking care of something takes time, but always gives something good back."
+    ],
+    "hindi": [
+      "पुराने बाज़ार की छत पर सुगंधित पौधों से भरा एक ग्रीनहाउस पैदा हो गया था। पड़ोस के बच्चे तुलसी, पुदीना और टमाटरों को पानी देने के लिए वहाँ गए।",
+      "एक दिन उन्होंने देखा कि कुछ पत्तियाँ पीली थीं। उन्होंने पास में रहने वाले एक वनस्पतिशास्त्री से सलाह मांगी और उसने बताया कि पौधों को अधिक प्रकाश और कम पानी की आवश्यकता होती है।",
+      "बच्चों ने कांच की एक छोटी छतरी बनाई और सबसे खुले बर्तनों को हटा दिया। फिर उन्होंने देखभाल शिफ्ट के लिए एक कैलेंडर बनाया।",
+      "दो सप्ताह के बाद पौधे फिर से हरे हो गए। हवा में खुशबू भर गई और बाजार में रौनक बढ़ गई।",
+      "शरद ऋतु में उन्होंने बीज एकत्र किए और उन्हें अपने पड़ोसियों को दे दिया। ग्रीनहाउस ने उन्हें सिखाया कि किसी चीज़ की देखभाल करने में समय लगता है, लेकिन हमेशा कुछ अच्छा ही मिलता है।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "la serra",
+        "english": "greenhouse",
+        "hindi": "ग्रीन हाउस"
+      },
+      {
+        "italian": "la pianta",
+        "english": "plant",
+        "hindi": "पौधा"
+      },
+      {
+        "italian": "annaffiare",
+        "english": "to water",
+        "hindi": "पानी देना"
+      },
+      {
+        "italian": "il seme",
+        "english": "seed",
+        "hindi": "बीज"
+      }
+    ]
+  },
+  {
+    "slug": "il-concerto-sotto-le-stelle",
+    "title": "Il concerto sotto le stelle",
+    "subtitle": "Suonare per chi ascolta, non per la paura.",
+    "italian": [
+      "La scuola organizzò un concerto nel cortile, con le luci spente e il cielo come soffitto. Chiara, che suonava il violino, era emozionata e spaventata insieme.",
+      "Durante le prove aveva sbagliato l'attacco di un brano e temeva di ripetersi davanti a tutti. La professoressa le disse: «Suona per chi ascolta, non per la paura».",
+      "Quando arrivò il momento, Chiara chiuse gli occhi per un istante e ascoltò il silenzio. Poi iniziò a suonare e il suono le parve più caldo del solito.",
+      "Il pubblico rimase in silenzio fino all'ultima nota, poi scoppiò in un applauso sincero. Il fratellino le fece un cenno di vittoria da lontano.",
+      "Quella sera Chiara capì che il palco non è il posto dove non si sbaglia mai, ma il posto dove si condivide qualcosa di vero."
+    ],
+    "english": [
+      "The school organised a concert in the courtyard, with the lights off and the sky as a ceiling. Chiara, who played the violin, was excited and scared at the same time.",
+      "During rehearsals she had missed the opening of a piece and feared she would do it again in front of everyone. Her teacher told her: 'Play for those listening, not for fear.'",
+      "When the moment came, Chiara closed her eyes for a moment and listened to the silence. Then she began to play, and the sound seemed warmer than usual.",
+      "The audience stayed silent until the last note, then burst into sincere applause. Her little brother gave her a victory sign from afar.",
+      "That evening Chiara understood that the stage is not the place where you never make mistakes, but the place where you share something true."
+    ],
+    "hindi": [
+      "स्कूल ने आंगन में एक संगीत कार्यक्रम का आयोजन किया, जिसमें लाइटें बंद थीं और छत पर आसमान था। वायलिन बजाने वाली चियारा एक ही समय में उत्साहित और डरी हुई थी।",
+      "रिहर्सल के दौरान वह एक टुकड़े को खोलने से चूक गई थी और उसे डर था कि वह इसे फिर से सबके सामने करेगी। उसके शिक्षक ने उससे कहा: 'सुनने वालों के लिए खेलो, डर के लिए नहीं।'",
+      "जब वह क्षण आया, तो चियारा ने एक पल के लिए अपनी आँखें बंद कर लीं और मौन होकर सुनने लगी। फिर उसने बजाना शुरू किया, और ध्वनि सामान्य से अधिक गर्म लग रही थी।",
+      "श्रोता आखिरी स्वर तक चुप रहे, फिर तालियों की गड़गड़ाहट से गूंज उठे। उसके छोटे भाई ने दूर से ही उसे विजय चिन्ह दिया।",
+      "उस शाम चियारा को समझ आया कि मंच वह जगह नहीं है जहाँ आप कभी गलतियाँ नहीं करते, बल्कि वह जगह है जहाँ आप कुछ सच्ची बातें साझा करते हैं।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "il concerto",
+        "english": "concert",
+        "hindi": "संगीत कार्यक्रम"
+      },
+      {
+        "italian": "il violino",
+        "english": "violin",
+        "hindi": "वायलिन"
+      },
+      {
+        "italian": "l'applauso",
+        "english": "applause",
+        "hindi": "तालियाँ"
+      },
+      {
+        "italian": "il palco",
+        "english": "stage",
+        "hindi": "मंच"
+      }
+    ]
+  },
+  {
+    "slug": "il-pacco-smarrito",
+    "title": "Il pacco smarrito",
+    "subtitle": "Un mistero che fa amicizia tra i vicini.",
+    "italian": [
+      "Un pacco con il nome illeggibile arrivò alla portineria del condominio. Nessuno sapeva a chi appartenesse, così fu appoggiato sul bancone in attesa del proprietario.",
+      "Passarono i giorni e il pacco rimase lì. I vicini cominciarono a fare supposizioni: forse conteneva libri, forse una torta, forse un regalo dimenticato.",
+      "Una sera una ragazza del terzo piano notò che il pacco vibrava appena. Chiamarono il numero del corriere e scoprirono che dentro c'era un cucciolo di gatto affidato a una famiglia in partenza.",
+      "Aprirono la scatola con delicatezza e il gattino uscì con gli occhi spalancati. In pochi minuti tutto il condominio si offrì di portargli latte e una coperta.",
+      "Il gatto trovò casa al terzo piano, ma continuò a fare visita a tutti. Il pacco smarrito aveva insegnato ai vicini che un piccolo gesto di attenzione può unire un intero palazzo."
+    ],
+    "english": [
+      "A parcel with an illegible name arrived at the building's front desk. Nobody knew who it belonged to, so it was left on the counter waiting for its owner.",
+      "Days passed and the parcel stayed there. The neighbours began to guess: maybe it contained books, maybe a cake, maybe a forgotten present.",
+      "One evening a girl from the third floor noticed that the parcel was trembling slightly. They called the courier's number and discovered that inside there was a kitten entrusted to a family who had just left.",
+      "They opened the box gently and the kitten came out with wide eyes. Within minutes the whole building offered to bring it milk and a blanket.",
+      "The cat found a home on the third floor, but kept visiting everyone. The lost parcel had taught the neighbours that a small act of care can bring a whole building together."
+    ],
+    "hindi": [
+      "इमारत के फ्रंट डेस्क पर अस्पष्ट नाम वाला एक पार्सल आया। कोई नहीं जानता था कि यह किसका है, इसलिए इसे अपने मालिक के इंतजार में काउंटर पर छोड़ दिया गया।",
+      "दिन बीतते गए और पार्सल वहीं रुक गया। पड़ोसियों ने अनुमान लगाना शुरू कर दिया: शायद इसमें किताबें थीं, शायद केक, शायद कोई भूला हुआ उपहार।",
+      "एक शाम तीसरी मंजिल से एक लड़की ने देखा कि पार्सल थोड़ा-थोड़ा कांप रहा था। उन्होंने कूरियर के नंबर पर कॉल किया और पाया कि अंदर एक बिल्ली का बच्चा था जिसे एक परिवार को सौंपा गया था जो अभी-अभी गया था।",
+      "उन्होंने धीरे से बक्सा खोला और बिल्ली का बच्चा बड़ी-बड़ी आँखों के साथ बाहर आ गया। कुछ ही मिनटों में पूरी बिल्डिंग ने दूध और कंबल लाने की पेशकश की।",
+      "बिल्ली को तीसरी मंजिल पर घर मिल गया, लेकिन वह हर किसी से मिलने जाती रही। खोए हुए पार्सल ने पड़ोसियों को सिखाया था कि देखभाल का एक छोटा सा कार्य पूरी इमारत को एक साथ ला सकता है।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "il pacco",
+        "english": "parcel",
+        "hindi": "पार्सल"
+      },
+      {
+        "italian": "il vicino",
+        "english": "neighbour",
+        "hindi": "पड़ोसी"
+      },
+      {
+        "italian": "il cucciolo",
+        "english": "puppy, kitten",
+        "hindi": "पिल्ला, बिल्ली का बच्चा"
+      },
+      {
+        "italian": "la coperta",
+        "english": "blanket",
+        "hindi": "कम्बल"
+      }
+    ]
+  },
+  {
+    "slug": "la-biblioteca-dei-profumi",
+    "title": "La biblioteca dei profumi",
+    "subtitle": "Ogni storia ha il suo odore.",
+    "italian": [
+      "In fondo al viale c'era una biblioteca diversa dalle altre: ogni libro aveva un profumo. C'era quello di limone, di legno bagnato, di pane caldo e persino di mare.",
+      "La bibliotecaria spiegò che i profumi aiutano la memoria. «Se associ una storia a un odore, la ricorderai più a lungo», disse a Nora, che cercava un modo per studiare meglio.",
+      "Nora scelse un libro che sapeva di cannella e lesse la prima pagina ad alta voce. Poi fece lo stesso con un racconto che profumava di menta.",
+      "Ogni sera, prima di dormire, ripensava agli odori e alle parole nuove che aveva incontrato. Le sembrava di passeggiare tra le storie anche con gli occhi chiusi.",
+      "A fine anno Nora regalò alla biblioteca un quaderno di ricette e di parole. Aveva capito che imparare è più facile quando si usa tutto ciò che i sensi sanno offrire."
+    ],
+    "english": [
+      "At the end of the avenue there was a library unlike any other: every book had a scent. There was lemon, wet wood, warm bread and even the sea.",
+      "The librarian explained that scents help memory. 'If you link a story to a smell, you will remember it longer,' she told Nora, who was looking for a way to study better.",
+      "Nora chose a book that smelled of cinnamon and read the first page aloud. Then she did the same with a story that smelled of mint.",
+      "Every evening, before bed, she thought back to the scents and the new words she had met. It felt like walking among stories even with her eyes closed.",
+      "At the end of the year Nora gave the library a notebook of recipes and words. She had understood that learning is easier when you use everything the senses can offer."
+    ],
+    "hindi": [
+      "रास्ते के अंत में अन्य पुस्तकालयों से भिन्न एक पुस्तकालय था: प्रत्येक पुस्तक में एक सुगंध थी। वहाँ नींबू, गीली लकड़ी, गर्म रोटी और यहाँ तक कि समुद्र भी था।",
+      "लाइब्रेरियन ने समझाया कि सुगंध याददाश्त में मदद करती है। 'यदि आप किसी कहानी को गंध से जोड़ते हैं, तो आप इसे लंबे समय तक याद रखेंगे,' उसने नोरा से कहा, जो बेहतर अध्ययन करने का रास्ता तलाश रही थी।",
+      "नोरा ने एक ऐसी किताब चुनी जिसमें दालचीनी की खुशबू आ रही थी और पहला पन्ना ज़ोर से पढ़ा। फिर उसने एक ऐसी कहानी के साथ भी ऐसा ही किया जिसमें पुदीने की महक थी।",
+      "हर शाम, सोने से पहले, वह उन सुगंधों और नए शब्दों के बारे में सोचती थी जो उसे मिले थे। ऐसा महसूस हो रहा था मानो वह आँखें बंद करके भी कहानियों के बीच चल रही हो।",
+      "वर्ष के अंत में नोरा ने लाइब्रेरी को व्यंजनों और शब्दों की एक नोटबुक दी। वह समझ गई थी कि सीखना तब आसान होता है जब आप इंद्रियों द्वारा प्रदान की जा सकने वाली हर चीज़ का उपयोग करते हैं।"
+    ],
+    "vocabulary": [
+      {
+        "italian": "il profumo",
+        "english": "scent",
+        "hindi": "खुशबू"
+      },
+      {
+        "italian": "la memoria",
+        "english": "memory",
+        "hindi": "स्मृति"
+      },
+      {
+        "italian": "la cannella",
+        "english": "cinnamon",
+        "hindi": "दालचीनी"
+      },
+      {
+        "italian": "il senso",
+        "english": "sense",
+        "hindi": "भावना"
+      }
     ]
   }
 ];

@@ -1,6 +1,6 @@
 # Hamster Italiano
 
-Una web app installabile per esercitarsi con parole hindi e inglesi tradotte in italiano, insieme al criceto e ai suoi mini-giochi.
+Una web app installabile per esercitarsi con parole e frasi tradotte in italiano, insieme al criceto Hammy, 51 racconti, 1000 capitoli e i suoi mini-giochi, con Hammy disponibile in tutte le lingue.
 
 ## Pubblicare su GitHub Pages
 
@@ -27,6 +27,15 @@ Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impo
 - **Spiegazione degli errori**: quando la risposta è sbagliata, Hammy spiega cosa hai scelto e qual è la risposta esatta (nella lingua del criceto).
 - **Riquadro degli errori**: nella home puoi attivare o disattivare “Mostra gli errori con la traduzione e la risposta esatta” per rivedere le risposte sbagliate.
 - **Colori del criceto**: miele, crema, grigio, bianco e nero.
+
+## Novità della versione 38
+
+- **Tutte le lingue per Hammy**: il selettore della lingua del criceto include italiano e tutte le 45 lingue delle lezioni. Saluti, incoraggiamenti, spiegazioni degli errori, barzellette, sintesi vocale e chat offline usano la lingua scelta, con risposte pronte e fallback sicuro per ogni lingua.
+- **“Cosa vuoi imparare?” unito alle categorie**: l'obiettivo iniziale e quello nella home ora coincidono con le 9 categorie dei capitoli (film e serie, giochi, sport, musica, animali, cibo, viaggi, scuola e lavoro, famiglia e amici). Cambiando l'obiettivo si aggiorna anche il selettore dei capitoli e viceversa; le vecchie scelte vengono convertite automaticamente.
+- **51 racconti**: il catalogo libri riunisce i 3 racconti originali, 40 racconti già disponibili e 8 nuovi racconti in italiano, inglese e hindi, con 4 parole utili ciascuno.
+- **Mini-giochi ogni 10 minuti**: Hammy propone un mini-gioco con il pannello “Gioca ora / Più tardi” (e una bolla con voce); la proposta non blocca la lezione, si riprogramma quando giochi o la rimandi e resta in attesa se un'altra finestra è aperta.
+- **Giochi per tutte le lingue**: la Memory delle parole e Ascolta e indovina usano le lezioni disponibili in qualsiasi lingua (non solo hindi), con locale vocale corretto per la lingua della lezione.
+- **Chat e proposta di gioco localizzate**: anche la chat offline, le barzellette, i suggerimenti e l'invito ai mini-giochi seguono la lingua di Hammy.
 
 ## Installare su iPhone
 

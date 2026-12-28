@@ -1480,8 +1480,88 @@ html[data-hamster-color="black"] .face::after { border-top-color: #7d7187; }
   .chapter-picker-grid { gap: 5px; }
 }
 
+.game-nudge {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 60;
+  width: min(360px, calc(100vw - 28px));
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 38px 14px 14px;
+  color: #3b2c1b;
+  background: #fffdf8;
+  border: 2px solid #f0c57d;
+  border-radius: 20px;
+  box-shadow: 0 14px 34px rgba(88, 57, 22, .24);
+  animation: gameNudgeIn .28s ease-out;
+}
+.game-nudge[hidden] { display: none; }
+.game-nudge-mascot {
+  flex: 0 0 auto;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  font-size: 26px;
+  background: #fff0d2;
+  border-radius: 14px;
+}
+.game-nudge-body { min-width: 0; display: grid; gap: 4px; }
+.game-nudge-body strong { font-size: 14px; font-weight: 1000; color: #6e4416; }
+.game-nudge-body p { margin: 0; font-size: 12.5px; line-height: 1.4; color: #6e5a45; }
+.game-nudge-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.game-nudge-actions button {
+  padding: 7px 12px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  border-radius: 999px;
+  cursor: pointer;
+}
+#gameNudgePlay {
+  color: #3a2a17;
+  background: #ffd27a;
+  border: 1.5px solid #e8a93a;
+}
+#gameNudgeLater {
+  color: #7b6348;
+  background: #fff8eb;
+  border: 1.5px solid #e6d3b5;
+}
+.game-nudge-close {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  color: #957351;
+  font-size: 18px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+}
+.game-nudge-actions button:hover, .game-nudge-close:hover { filter: brightness(.97); }
+.game-nudge-actions button:focus-visible, .game-nudge-close:focus-visible {
+  outline: 3px solid #9b6a35;
+  outline-offset: 2px;
+}
+@keyframes gameNudgeIn {
+  from { opacity: 0; transform: translateY(14px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 480px) {
+  .game-nudge { left: 50%; right: auto; transform: translateX(-50%); }
+  .game-nudge:not([hidden]) { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hamster-roamer { transition: none; }
+  .game-nudge { animation: none; }
   .hamster-roamer-scale { transition: none; }
   .hamster-roamer .hamster { animation: none; }
   .hamster-roamer .hamster.walking .paw { animation: none; }
