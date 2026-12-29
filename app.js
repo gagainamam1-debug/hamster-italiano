@@ -4827,26 +4827,43 @@ function findSpeechVoice(locale, options = {}) {
   const preferLocal = options.preferLocal ?? offline;
   let best = null;
   let bestScore = -1;
+  let bestLocal = null;
+  let bestLocalScore = -1;
   voices.forEach(voice => {
     const score = speechVoiceScore(voice, locale, preferLocal);
+    if (score < 0) return;
     if (score > bestScore) {
       best = voice;
       bestScore = score;
     }
+    if (voice.localService && score > bestLocalScore) {
+      bestLocal = voice;
+      bestLocalScore = score;
+    }
   });
-  return bestScore >= 0 ? best : null;
+  // Quando chiediamo una voce locale (es. dopo un errore di rete) non
+  // ricadiamo su una voce online che potrebbe fallire di nuovo.
+  if (preferLocal) return bestLocal;
+  return best;
+}
+
+function speechLanguageName(locale) {
+  const languageNames = { "it-IT": "italiana", "hi-IN": "hindi", "en-US": "inglese", "en-GB": "inglese" };
+  return languageNames[locale] || locale;
 }
 
 function missingVoiceMessage(locale) {
-  const languageNames = { "it-IT": "italiana", "hi-IN": "hindi", "en-US": "inglese" };
   if (hasNativeVoice()) {
-    return `La voce ${languageNames[locale] || locale} non è disponibile sul dispositivo. Puoi installarla dalle impostazioni di sintesi vocale di Android.`;
+    return `La voce ${speechLanguageName(locale)} non è disponibile sul dispositivo. Puoi installarla dalle impostazioni di sintesi vocale di Android.`;
   }
-  return `Non trovo una voce ${languageNames[locale] || locale} installata. Aggiungila nelle impostazioni vocali del dispositivo per ascoltare Hammy in questa lingua.`;
+  return `Non trovo una voce ${speechLanguageName(locale)} installata. Aggiungila nelle impostazioni vocali del dispositivo per ascoltare Hammy in questa lingua.`;
 }
 
 function speechVoiceStatus(locale, voice) {
-  if (!voice) return missingVoiceMessage(locale);
+  if (!voice) {
+    if (hasNativeVoice()) return missingVoiceMessage(locale);
+    return "Voce predefinita del browser in uso. Per un suono più naturale puoi installare una voce neurale nelle impostazioni vocali.";
+  }
   if (hasEnhancedSpeechVoice(voice)) return "";
   return `Voce di sistema: ${voice.name}. Per un suono più naturale puoi installare una voce neurale nelle impostazioni vocali del dispositivo.`;
 }
@@ -4880,9 +4897,34 @@ function updateChatVoiceStatus() {
   chatStatus.textContent = speechVoiceStatus(locale, findSpeechVoice(locale));
 }
 
+let browserSpeechUnlocked = false;
+
+function unlockBrowserSpeech() {
+  if (browserSpeechUnlocked || hasNativeVoice() || !("speechSynthesis" in window)) return;
+  browserSpeechUnlocked = true;
+  try {
+    const synth = window.speechSynthesis;
+    if (typeof synth.resume === "function") synth.resume();
+    if (synth.speaking || synth.pending) return;
+    // Su iOS/Safari la prima sintesi deve partire dentro un gesto dell'utente:
+    // questa utterance muta sblocca anche le successive risposte asincrone.
+    const warmup = new SpeechSynthesisUtterance(" ");
+    warmup.volume = 0;
+    warmup.rate = 5;
+    warmup.lang = "it-IT";
+    synth.speak(warmup);
+  } catch (error) {
+    // ignora: alcuni browser non permettono la voce di prova
+  }
+}
+
 if ("speechSynthesis" in window) {
   window.speechSynthesis.addEventListener("voiceschanged", () => {
     if (chatDialog.open) updateChatVoiceStatus();
+  });
+  // In fase di bolla: se il clic avvia già Hammy, la voce parte prima dello sblocco.
+  ["click", "keydown"].forEach(type => {
+    window.addEventListener(type, unlockBrowserSpeech, { passive: true });
   });
 }
 
@@ -4945,7 +4987,24 @@ function stopSpeech() {
       // ignora: il bridge nativo potrebbe non essere pronto
     }
   }
-  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if ("speechSynthesis" in window) {
+    try {
+      window.speechSynthesis.cancel();
+    } catch (error) {
+      // ignora: alcuni browser lanciano errori se la sintesi non è pronta
+    }
+  }
+}
+
+function buildSpeechPlans(locale) {
+  const preferred = findSpeechVoice(locale);
+  const local = findSpeechVoice(locale, { preferLocal: true });
+  const plans = [];
+  if (preferred) plans.push({ voice: preferred, local: Boolean(preferred.localService) });
+  if (local && local !== preferred) plans.push({ voice: local, local: true });
+  // Ultimo tentativo: nessuna voce esplicita, il browser sceglie quella predefinita.
+  plans.push({ voice: null, local: false });
+  return plans;
 }
 
 function speak(text, locale = "it-IT", options = {}) {
@@ -4977,51 +5036,134 @@ function speak(text, locale = "it-IT", options = {}) {
     if (chatDialog.open) chatStatus.textContent = "La sintesi vocale non è supportata da questo browser.";
     return;
   }
-  const synth = window.speechSynthesis;
-  const initialVoice = findSpeechVoice(locale);
-  if (!initialVoice) {
-    if (chatDialog.open) chatStatus.textContent = missingVoiceMessage(locale);
-    return;
-  }
-  synth.cancel();
-  if (chatDialog.open) chatStatus.textContent = speechVoiceStatus(locale, initialVoice);
 
+  const synth = window.speechSynthesis;
   let index = 0;
-  let forceLocal = false;
-  const speakNext = () => {
+  let attemptToken = 0;
+  let watchdog = null;
+
+  const clearWatchdog = () => {
+    clearTimeout(watchdog);
+    watchdog = null;
+  };
+
+  const failSpeech = () => {
+    clearWatchdog();
+    if (chatDialog.open) {
+      chatStatus.textContent = "Il browser non riesce a riprodurre la voce. Controlla il volume del dispositivo e che sia attiva una voce di sintesi.";
+    }
+  };
+
+  const speakCurrentChunk = () => {
     if (runId !== speechRunId || index >= chunks.length) return;
     const chunk = chunks[index];
-    const voice = findSpeechVoice(locale, { preferLocal: forceLocal }) || initialVoice;
-    const utterance = new SpeechSynthesisUtterance(chunk);
-    utterance.lang = locale;
-    utterance.rate = rate;
-    utterance.pitch = pitch;
-    utterance.volume = 1;
-    utterance.voice = voice;
-    utterance.onend = () => {
+    const plans = buildSpeechPlans(locale);
+    let planIndex = 0;
+
+    const tryPlan = () => {
       if (runId !== speechRunId) return;
-      index += 1;
-      if (index < chunks.length) {
-        setTimeout(() => {
-          if (runId === speechRunId) speakNext();
-        }, 45);
-      }
-    };
-    utterance.onerror = event => {
-      if (runId !== speechRunId) return;
-      const reason = event?.error || "";
-      if (reason === "canceled" || reason === "interrupted") return;
-      if (!forceLocal && (!voice.localService || reason === "network" || reason === "synthesis-failed")) {
-        forceLocal = true;
-        speakNext();
+      if (planIndex >= plans.length) {
+        if (index === 0) {
+          failSpeech();
+          return;
+        }
+        index += 1;
+        if (index < chunks.length) speakCurrentChunk();
         return;
       }
-      index += 1;
-      if (index < chunks.length) speakNext();
+      const plan = plans[planIndex];
+      planIndex += 1;
+      const token = ++attemptToken;
+      const isCurrent = () => runId === speechRunId && token === attemptToken;
+      const utterance = new SpeechSynthesisUtterance(chunk);
+      utterance.lang = locale;
+      utterance.rate = rate;
+      utterance.pitch = pitch;
+      utterance.volume = 1;
+      if (plan.voice) utterance.voice = plan.voice;
+
+      const tryNextPlan = (delay = 60) => {
+        if (!isCurrent()) return;
+        clearWatchdog();
+        attemptToken += 1;
+        const startNext = () => {
+          if (runId === speechRunId) tryPlan();
+        };
+        // Chrome ignora l'utterance se speak() segue subito cancel().
+        if (synth.speaking || synth.pending) {
+          try {
+            synth.cancel();
+          } catch (error) {
+            // ignora
+          }
+          setTimeout(startNext, delay + 90);
+        } else {
+          setTimeout(startNext, delay);
+        }
+      };
+
+      utterance.onstart = () => {
+        if (!isCurrent()) return;
+        clearWatchdog();
+        if (chatDialog.open) chatStatus.textContent = speechVoiceStatus(locale, plan.voice);
+      };
+      utterance.onend = () => {
+        if (!isCurrent()) return;
+        clearWatchdog();
+        index += 1;
+        if (index < chunks.length) {
+          setTimeout(() => {
+            if (runId === speechRunId) speakCurrentChunk();
+          }, 45);
+        }
+      };
+      utterance.onerror = event => {
+        if (!isCurrent()) return;
+        const reason = event?.error || "";
+        if (reason === "canceled" || reason === "interrupted") return;
+        tryNextPlan(30);
+      };
+
+      watchdog = setTimeout(() => {
+        if (!isCurrent()) return;
+        // Il browser non ha iniziato a parlare: annulla e prova con un'altra voce.
+        tryNextPlan(60);
+      }, plan.local ? 2200 : 3200);
+
+      try {
+        if (typeof synth.resume === "function") synth.resume();
+        synth.speak(utterance);
+      } catch (error) {
+        tryNextPlan(30);
+      }
     };
-    synth.speak(utterance);
+
+    tryPlan();
   };
-  speakNext();
+
+  const wasBusy = synth.speaking || synth.pending;
+  if (wasBusy) {
+    try {
+      synth.cancel();
+    } catch (error) {
+      // ignora
+    }
+  }
+  if (typeof synth.resume === "function") {
+    try {
+      synth.resume();
+    } catch (error) {
+      // ignora
+    }
+  }
+  if (chatDialog.open) chatStatus.textContent = speechVoiceStatus(locale, findSpeechVoice(locale));
+  if (wasBusy) {
+    setTimeout(() => {
+      if (runId === speechRunId) speakCurrentChunk();
+    }, 110);
+  } else {
+    speakCurrentChunk();
+  }
 }
 
 function chatNormalize(text) {

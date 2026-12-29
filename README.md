@@ -13,7 +13,7 @@ Una web app installabile per esercitarsi con parole e frasi tradotte in italiano
 
 Hammy legge le risposte della chat, le barzellette e i giochi con la sintesi vocale del dispositivo. L'app sceglie automaticamente la voce più naturale disponibile:
 
-- nel browser preferisce le voci neurali/naturali (ad esempio Microsoft Elsa Online Natural o Google) quando c'è connessione, con fallback alle voci locali offline;
+- nel browser preferisce le voci neurali/naturali (ad esempio Microsoft Elsa Online Natural o Google) quando c'è connessione, con fallback automatico alle voci locali o alla voce predefinita del browser se una voce non è disponibile o non parte;
 - nell'app Android usa la sintesi nativa `TextToSpeech` con la voce di qualità migliore installata sul telefono;
 - il testo viene ripulito da emoji e simboli e letto a blocchi brevi con pause naturali.
 
@@ -27,6 +27,14 @@ Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impo
 - **Spiegazione degli errori**: quando la risposta è sbagliata, Hammy spiega cosa hai scelto e qual è la risposta esatta (nella lingua del criceto).
 - **Riquadro degli errori**: nella home puoi attivare o disattivare “Mostra gli errori con la traduzione e la risposta esatta” per rivedere le risposte sbagliate.
 - **Colori del criceto**: miele, crema, grigio, bianco e nero.
+
+## Novità della versione 42
+
+- **Voce di Hammy sistemata nel browser**: Hammy ora parla anche se le voci del browser si caricano in ritardo o se non c'è una voce dedicata per la lingua; usa la voce predefinita invece di restare in silenzio.
+- **Niente più silenzi improvvisi**: se una voce online non parte o va in errore, Hammy passa automaticamente a una voce locale o alla voce predefinita del browser, con un breve controllo che rileva anche i blocchi silenziosi.
+- **Sblocco al primo tocco**: su iPhone/iPad e Safari la voce viene sbloccata al primo clic, così Hammy parla anche nelle risposte asincrone della chat e dei giochi.
+- **Compatibilità Chrome**: la lettura a blocchi non viene più annullata dal bug di Chrome che ignorava la frase subito dopo un annullamento.
+- **Versione Android 1.9** (`versionCode 10`).
 
 ## Novità della versione 41
 
