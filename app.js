@@ -3685,6 +3685,9 @@ const chatSuggestions = document.querySelector("#chatSuggestions");
 const chatModeLabel = document.querySelector("#chatModeLabel");
 const chatProviderSelect = document.querySelector("#chatProviderSelect");
 const chatEndpointInput = document.querySelector("#chatEndpointInput");
+const prefAdvanced = document.querySelector("#prefAdvanced");
+const chatModeHint = document.querySelector("#chatModeHint");
+const memoryEdit = document.querySelector("#memoryEdit");
 const booksDialog = document.querySelector("#booksDialog");
 const bookList = document.querySelector("#bookList");
 const booksStatus = document.querySelector("#booksStatus");
@@ -4007,6 +4010,20 @@ function renderCourseProgress() {
   });
 }
 
+function refreshHomeChatHint() {
+  if (chatModeHint) {
+    const providerNames = { openai: "OpenAI", gemini: "Gemini", custom: "endpoint personale" };
+    if (memory.chatProvider === "offline") {
+      chatModeHint.textContent = "Offline · risposte pronte sul dispositivo";
+    } else if (!chatEndpointInput.value.trim()) {
+      chatModeHint.textContent = "IA online · manca l'URL del backend";
+    } else {
+      chatModeHint.textContent = `IA online · ${providerNames[memory.chatProvider] || memory.chatProvider}`;
+    }
+  }
+  if (prefAdvanced && memory.chatProvider !== "offline") prefAdvanced.open = true;
+}
+
 function renderMemory() {
   userNameInput.value = memory.name;
   learningGoalSelect.value = memory.goal;
@@ -4028,6 +4045,8 @@ function renderMemory() {
   }
   if (showErrorsCheckbox) showErrorsCheckbox.checked = memory.showErrors !== false;
   renderPersonalizeSummary();
+  refreshHomeChatHint();
+  if (memoryEdit && !memory.name) memoryEdit.open = true;
   renderCourseProgress();
   if (typeof updateChapterPickerStatus === "function") updateChapterPickerStatus();
 }
@@ -4090,6 +4109,7 @@ document.querySelector("#saveNameButton").addEventListener("click", () => {
   memory.name = userNameInput.value.trim().replace(/\s+/g, " ").slice(0, 24);
   const saved = saveLocalMemory();
   renderMemory();
+  if (memoryEdit) memoryEdit.open = !memory.name;
   refreshLessonLanguageStatus();
   if (saved) {
     memoryStatus.textContent = memory.name
@@ -4121,6 +4141,7 @@ onboardingForm.addEventListener("submit", event => {
   memory.onboardingComplete = true;
   const saved = saveLocalMemory();
   renderMemory();
+  if (memoryEdit) memoryEdit.open = !memory.name;
   syncChapterPickerControls();
   scheduleGameNudge();
   onboardingStatus.textContent = saved
@@ -7103,6 +7124,7 @@ chatProviderSelect.addEventListener("change", () => {
   saveLocalMemory();
   refreshLessonLanguageStatus();
   updateChatModeLabel();
+  refreshHomeChatHint();
   if (chatDialog.open) renderChatSuggestions();
 });
 chatEndpointInput.addEventListener("change", () => {
@@ -7111,6 +7133,7 @@ chatEndpointInput.addEventListener("change", () => {
   saveLocalMemory();
   refreshLessonLanguageStatus();
   updateChatModeLabel();
+  refreshHomeChatHint();
 });
 refreshLessonLanguageStatus();
 chatDialog.addEventListener("close", () => {

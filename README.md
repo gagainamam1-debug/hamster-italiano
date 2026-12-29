@@ -28,6 +28,13 @@ Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impo
 - **Riquadro degli errori**: nella home puoi attivare o disattivare “Mostra gli errori con la traduzione e la risposta esatta” per rivedere le risposte sbagliate.
 - **Colori del criceto**: miele, crema, grigio, bianco e nero.
 
+## Novità della versione 41
+
+- **Home riordinata**: in alto c'è il riepilogo del tuo piano (livello, argomento e lingua di Hammy) con il pulsante **Inizia a imparare** subito visibile; sotto trovi le scorciatoie a Libri e capitoli, Parla e chatta e Mini-giochi.
+- **Preferenze avanzate richiudibili**: la conversazione con Hammy (offline o IA online) e la scelta rapida dei capitoli sono in pannelli richiudibili, così la home resta pulita; il pannello della conversazione si apre da solo quando usi l'IA online e la memoria si apre quando manca ancora il nome.
+- **Lezione XL**: domande e risposte sono più grandi e leggibili su ogni schermo; su tablet e computer la lezione si allarga e i testi crescono ancora di più.
+- **Versione Android 1.8** (`versionCode 9`).
+
 ## Novità della versione 40
 
 - **100 nuovi racconti**: il catalogo libri passa da 51 a **151 racconti** originali per ragazzi (12–17 anni), in italiano, inglese e hindi, con 4 parole utili ciascuno.

@@ -8,28 +8,41 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
+    <!-- v41: home riordinata: hero con avvio rapido e riepilogo piano, scorciatoie subito visibili, preferenze avanzate e memoria richiudibili -->
     <!-- v40: 100 nuovi racconti (151 totali) in italiano, inglese e hindi -->
     <!-- v39: “Personalizza la tua esperienza” unisce preferenze, corso A1–B1 e capitoli in un'unica scheda con livelli sincronizzati -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=40" />
+    <link rel="stylesheet" href="styles.css?v=41" />
   </head>
   <body>
     <main class="app-shell">
       <section class="home-screen" id="homeScreen">
         <header class="home-header">
-          <p class="home-eyebrow">IMPARA GIOCANDO</p>
-          <div class="home-mascot" aria-hidden="true">🐹</div>
-          <h1>Hamster Italiano</h1>
+          <div class="home-hero-top">
+            <div class="home-mascot" aria-hidden="true">🐹</div>
+            <div class="home-hero-title">
+              <p class="home-eyebrow">IMPARA GIOCANDO</p>
+              <h1>Hamster Italiano</h1>
+            </div>
+          </div>
           <p id="homeGreeting">Impara l’italiano con Hammy: scegli le tue preferenze e comincia quando vuoi.</p>
+          <p class="personalize-summary" id="personalizeSummary" aria-live="polite"></p>
+          <button class="home-start home-start-hero" id="startLessonButton" type="button">Inizia a imparare <span aria-hidden="true">→</span></button>
+          <p class="lesson-language-status home-start-status" id="lessonLanguageStatus" aria-live="polite"></p>
         </header>
+
+        <section class="home-shortcuts" aria-label="Altre attività">
+          <button class="home-shortcut" id="homeBooksButton" type="button"><span aria-hidden="true">📚</span><strong>Libri e capitoli</strong><small>151 racconti + 1000 capitoli A1–B1</small></button>
+          <button class="home-shortcut" id="homeChatButton" type="button"><span aria-hidden="true">💬</span><strong>Parla e chatta</strong><small>Scrivi o usa il microfono</small></button>
+          <button class="home-shortcut" id="homeGamesButton" type="button"><span aria-hidden="true">🎮</span><strong>Mini-giochi</strong><small>Sfida, memory e ascolto</small></button>
+        </section>
 
         <section class="home-personalize" aria-labelledby="settingsTitle">
           <header class="personalize-head">
             <p class="home-eyebrow personalize-eyebrow">PERSONALIZZA · A1–B1 · 1000 CAPITOLI</p>
             <h2 id="settingsTitle">Personalizza la tua esperienza</h2>
-            <p class="home-help">Preferenze, corso A1–B1 e capitoli in un unico posto: scegli come imparare e Hammy ti accompagna passo dopo passo.</p>
-            <p class="personalize-summary" id="personalizeSummary" aria-live="polite"></p>
+            <p class="home-help">Scegli come imparare: Hammy adatta lezioni, capitoli e ripasso alle tue scelte.</p>
           </header>
 
           <section class="personalize-block personalize-preferences" aria-labelledby="preferencesTitle">
@@ -37,7 +50,7 @@
               <span class="personalize-step" aria-hidden="true">1</span>
               <div>
                 <h3 id="preferencesTitle">Le tue preferenze</h3>
-                <p class="home-help">Lingua di Hammy, livello, colore e argomento preferito.</p>
+                <p class="home-help">Argomento, livello, lingua e colore: cambia tutto quando vuoi.</p>
               </div>
             </div>
             <label class="goal-label" for="learningGoalSelect">
@@ -87,34 +100,43 @@
                   <option value="black">Nero</option>
                 </select>
               </label>
-              <label class="lesson-control" for="chatProviderSelect">
-                <span>Conversazione con Hammy</span>
-                <select id="chatProviderSelect">
-                  <option value="openai">IA online · OpenAI</option>
-                  <option value="gemini">IA online · Gemini</option>
-                  <option value="custom">IA online · endpoint personale</option>
-                  <option value="offline">Offline · locale</option>
-                </select>
-              </label>
-              <label class="lesson-control" for="chatEndpointInput">
-                <span>URL del backend sicuro</span>
-                <input id="chatEndpointInput" type="url" inputmode="url" autocomplete="url" placeholder="https://…workers.dev" />
-              </label>
             </div>
-            <p class="home-help lesson-language-status" id="lessonLanguageStatus" aria-live="polite"></p>
-            <p class="home-note">Con l'IA online, inserisci qui l'URL del backend: non mettere chiavi o password nell'app. I messaggi inviati all'IA vengono trasmessi al provider selezionato.</p>
+            <details class="home-details pref-advanced" id="prefAdvanced">
+              <summary>
+                <span class="details-title">Conversazione con Hammy</span>
+                <span class="details-hint" id="chatModeHint">Offline · risposte pronte sul dispositivo</span>
+              </summary>
+              <div class="details-body">
+                <div class="home-settings-grid details-grid">
+                  <label class="lesson-control" for="chatProviderSelect">
+                    <span>Modalità di conversazione</span>
+                    <select id="chatProviderSelect">
+                      <option value="openai">IA online · OpenAI</option>
+                      <option value="gemini">IA online · Gemini</option>
+                      <option value="custom">IA online · endpoint personale</option>
+                      <option value="offline">Offline · locale</option>
+                    </select>
+                  </label>
+                  <label class="lesson-control" for="chatEndpointInput">
+                    <span>URL del backend sicuro</span>
+                    <input id="chatEndpointInput" type="url" inputmode="url" autocomplete="url" placeholder="https://…workers.dev" />
+                  </label>
+                </div>
+                <p class="home-note">Con l'IA online, inserisci qui l'URL del backend: non mettere chiavi o password nell'app. I messaggi inviati all'IA vengono trasmessi al provider selezionato.</p>
+              </div>
+            </details>
             <label class="home-check" for="showErrorsCheckbox">
               <input id="showErrorsCheckbox" type="checkbox" checked />
               <span>Mostra gli errori con la traduzione e la risposta esatta</span>
             </label>
           </section>
 
-            <section class="personalize-block personalize-course" aria-labelledby="courseTitle">
+          <section class="personalize-block personalize-course" aria-labelledby="courseTitle">
             <div class="personalize-block-head">
               <span class="personalize-step" aria-hidden="true">2</span>
               <div>
                 <h3 id="courseTitle">Corso A1–B1 con capitoli</h3>
-                <p class="home-help">Ogni livello unisce le lezioni del corso ai capitoli A1, A2 e B1: scegli un livello e Hammy ti accompagna attraverso tutto il percorso, fino ai capitoli.</p>
+                <p class="home-help">Scegli un livello: Hammy unisce lezioni e capitoli in un unico percorso.</p>
               </div>
             </div>
             <div class="course-level-grid">
@@ -139,54 +161,55 @@
             </div>
             <p class="course-status" id="courseStatus" aria-live="polite"></p>
 
-            <div class="home-chapters" aria-labelledby="chaptersHomeTitle">
-              <p class="home-eyebrow course-eyebrow">CAPITOLI DEL CORSO</p>
-              <h4 id="chaptersHomeTitle">Scegli un capitolo</h4>
-              <p class="home-help">Vuoi allenarti subito su un capitolo? Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
-              <div class="chapter-picker-grid">
-                <label class="lesson-control" for="chapterLevelSelect">
-                  <span>Livello del capitolo</span>
-                  <select id="chapterLevelSelect">
-                    <option value="A1">A1 · Base</option>
-                    <option value="A2">A2 · Elementare</option>
-                    <option value="B1">B1 · Intermedio</option>
-                  </select>
-                </label>
-                <label class="lesson-control" for="chapterCategorySelect">
-                  <span>Categoria</span>
-                  <select id="chapterCategorySelect"></select>
-                </label>
-                <label class="lesson-control chapter-select" for="chapterSelect">
-                  <span>Capitolo</span>
-                  <select id="chapterSelect"></select>
-                </label>
+            <details class="home-details home-chapters">
+              <summary>
+                <span class="details-title">Capitoli del corso</span>
+                <span class="details-hint">Allenati subito su un capitolo</span>
+              </summary>
+              <div class="home-chapters-body">
+                <p class="home-help">Scegli livello e categoria: Hammy ti guida con frasi e vocaboli. Dopo più di 5 errori il capitolo ricomincia da capo.</p>
+                <div class="chapter-picker-grid">
+                  <label class="lesson-control" for="chapterLevelSelect">
+                    <span>Livello del capitolo</span>
+                    <select id="chapterLevelSelect">
+                      <option value="A1">A1 · Base</option>
+                      <option value="A2">A2 · Elementare</option>
+                      <option value="B1">B1 · Intermedio</option>
+                    </select>
+                  </label>
+                  <label class="lesson-control" for="chapterCategorySelect">
+                    <span>Categoria</span>
+                    <select id="chapterCategorySelect"></select>
+                  </label>
+                  <label class="lesson-control chapter-select" for="chapterSelect">
+                    <span>Capitolo</span>
+                    <select id="chapterSelect"></select>
+                  </label>
+                </div>
+                <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
+                <p class="course-status" id="chapterStatus" aria-live="polite"></p>
+                <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
               </div>
-              <button class="home-start chapter-start" id="startChapterButton" type="button">Inizia il capitolo <span aria-hidden="true">→</span></button>
-              <p class="course-status" id="chapterStatus" aria-live="polite"></p>
-              <button class="memory-clear chapter-browse" id="browseChaptersButton" type="button">Sfoglia e scarica i 1000 capitoli</button>
-            </div>
+            </details>
           </section>
         </section>
 
         <section class="home-memory" aria-labelledby="memoryTitle">
           <h2 id="memoryTitle">Hammy si ricorda di te</h2>
-          <p class="home-help">Salva il tuo nome e i progressi per ritrovarli sullo stesso dispositivo.</p>
-          <label class="memory-label" for="userNameInput">Come ti chiami?</label>
-          <div class="memory-input-row">
-            <input id="userNameInput" maxlength="24" autocomplete="given-name" placeholder="Scrivi il tuo nome" />
-            <button id="saveNameButton" type="button">Salva</button>
-          </div>
           <p class="memory-summary" id="memorySummary" aria-live="polite"></p>
-          <p class="memory-status" id="memoryStatus" aria-live="polite"></p>
-          <button class="memory-clear" id="clearMemoryButton" type="button">Cancella memoria e preferenze</button>
-        </section>
-
-        <button class="home-start" id="startLessonButton" type="button">Inizia a imparare <span aria-hidden="true">→</span></button>
-
-        <section class="home-shortcuts" aria-label="Altre attività">
-          <button class="home-shortcut" id="homeBooksButton" type="button"><span>📚</span><strong>Libri e capitoli</strong><small>151 racconti + 1000 capitoli A1–B1</small></button>
-          <button class="home-shortcut" id="homeChatButton" type="button"><span>💬</span><strong>Parla e chatta</strong><small>Scrivi o usa il microfono</small></button>
-          <button class="home-shortcut" id="homeGamesButton" type="button"><span>🎮</span><strong>Mini-giochi</strong><small>Allena le parole con i giochi</small></button>
+          <details class="memory-edit" id="memoryEdit">
+            <summary><span class="details-title">Modifica nome o cancella memoria</span></summary>
+            <div class="memory-edit-body">
+              <p class="home-help">Nome e progressi restano salvati solo su questo dispositivo.</p>
+              <label class="memory-label" for="userNameInput">Come ti chiami?</label>
+              <div class="memory-input-row">
+                <input id="userNameInput" maxlength="24" autocomplete="given-name" placeholder="Scrivi il tuo nome" />
+                <button id="saveNameButton" type="button">Salva</button>
+              </div>
+              <p class="memory-status" id="memoryStatus" aria-live="polite"></p>
+              <button class="memory-clear" id="clearMemoryButton" type="button">Cancella memoria e preferenze</button>
+            </div>
+          </details>
         </section>
 
         <button class="install-button" id="installButton" type="button" hidden>Installa l'app</button>
@@ -369,9 +392,9 @@
       <button type="button" class="game-nudge-close" id="gameNudgeClose" aria-label="Chiudi proposta">×</button>
     </aside>
 
-    <script src="books.js?v=40"></script>
-    <script src="chapters.js?v=40"></script>
-    <script src="app.js?v=40"></script>
+    <script src="books.js?v=41"></script>
+    <script src="chapters.js?v=41"></script>
+    <script src="app.js?v=41"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {
