@@ -8,13 +8,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="Hamster Italiano" />
     <title>Hamster Italiano</title>
+    <!-- v43: lezione XXL con domande e risposte ancora più grandi -->
     <!-- v42: voce di Hammy più affidabile nel browser (voci in caricamento, fallback locale e sblocco al primo tocco) -->
     <!-- v41: home riordinata: hero con avvio rapido e riepilogo piano, scorciatoie subito visibili, preferenze avanzate e memoria richiudibili -->
     <!-- v40: 100 nuovi racconti (151 totali) in italiano, inglese e hindi -->
     <!-- v39: “Personalizza la tua esperienza” unisce preferenze, corso A1–B1 e capitoli in un'unica scheda con livelli sincronizzati -->
     <link rel="manifest" href="manifest.webmanifest" />
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
-    <link rel="stylesheet" href="styles.css?v=42" />
+    <link rel="stylesheet" href="styles.css?v=43" />
   </head>
   <body>
     <main class="app-shell">
@@ -393,9 +394,9 @@
       <button type="button" class="game-nudge-close" id="gameNudgeClose" aria-label="Chiudi proposta">×</button>
     </aside>
 
-    <script src="books.js?v=42"></script>
-    <script src="chapters.js?v=42"></script>
-    <script src="app.js?v=42"></script>
+    <script src="books.js?v=43"></script>
+    <script src="chapters.js?v=43"></script>
+    <script src="app.js?v=43"></script>
     <script>
       if ("serviceWorker" in navigator && window.isSecureContext) {
         navigator.serviceWorker.register("./sw.js").catch(error => {

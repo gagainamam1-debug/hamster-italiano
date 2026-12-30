@@ -624,29 +624,29 @@ body {
 }
 
 .lesson-card { padding: 20px 4px 8px; text-align: center; }
-.prompt-hint { margin: 0 0 6px; color: #8a6d4c; font-size: 14.5px; font-weight: 900; }
-.lesson-card h1 { margin: 0 0 16px; font-size: clamp(34px, 10vw, 54px); line-height: 1.12; overflow-wrap: anywhere; }
+.prompt-hint { margin: 0 0 8px; color: #8a6d4c; font-size: 16px; font-weight: 900; }
+.lesson-card h1 { margin: 0 0 18px; font-size: clamp(40px, 12vw, 64px); line-height: 1.1; overflow-wrap: anywhere; }
 
 .answer-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 11px;
+  gap: 12px;
 }
 
 .answer-button {
-  min-height: 62px;
-  padding: 8px 10px;
+  min-height: 74px;
+  padding: 10px 12px;
   border: 2px solid #e5d7bf;
-  border-radius: 18px;
+  border-radius: 20px;
   background: #fff;
   color: #443a31;
   font-family: inherit;
-  font-size: 19px;
+  font-size: 23px;
   font-weight: 800;
-  line-height: 1.2;
+  line-height: 1.18;
   overflow-wrap: anywhere;
   cursor: pointer;
-  box-shadow: 0 5px 0 #dfcfb5;
+  box-shadow: 0 6px 0 #dfcfb5;
   transition: transform .12s ease, border-color .12s ease;
 }
 
@@ -1599,38 +1599,38 @@ html[data-hamster-color="black"] .face::after { border-top-color: #7d7187; }
 }
 
 @media (min-width: 760px) and (min-height: 620px) {
-  body:has(.lesson-screen:not([hidden])) .app-shell { width: min(100%, 880px); }
+  body:has(.lesson-screen:not([hidden])) .app-shell { width: min(100%, 980px); }
   .lesson-screen { grid-template-rows: auto auto minmax(250px, 1fr) auto; }
-  .topbar { width: 100%; max-width: 880px; margin: 0 auto; }
-  .lesson-card { padding: 26px 10px 12px; }
-  .prompt-hint { font-size: 16px; }
-  .lesson-card h1 { margin-bottom: 22px; font-size: clamp(44px, 6.4vw, 72px); }
-  .answer-list { width: 100%; max-width: 740px; margin: 0 auto; gap: 14px; }
+  .topbar { width: 100%; max-width: 920px; margin: 0 auto; }
+  .lesson-card { padding: 28px 10px 14px; }
+  .prompt-hint { font-size: 19px; }
+  .lesson-card h1 { margin-bottom: 24px; font-size: clamp(54px, 7.2vw, 88px); }
+  .answer-list { width: 100%; max-width: 860px; margin: 0 auto; gap: 16px; }
   .answer-button {
-    min-height: 78px;
-    padding: 10px 14px;
-    border-radius: 22px;
-    font-size: 25px;
-    box-shadow: 0 6px 0 #dfcfb5;
+    min-height: 94px;
+    padding: 12px 16px;
+    border-radius: 24px;
+    font-size: 32px;
+    box-shadow: 0 7px 0 #dfcfb5;
   }
-  .answer-button:active { transform: translateY(5px); box-shadow: 0 1px 0 #dfcfb5; }
-  .error-panel { max-width: 740px; margin: 16px auto 0; font-size: 15px; }
-  .error-panel-title { font-size: 16px; }
-  .bottom-actions { width: 100%; max-width: 740px; margin: 0 auto; }
+  .answer-button:active { transform: translateY(6px); box-shadow: 0 1px 0 #dfcfb5; }
+  .error-panel { max-width: 860px; margin: 16px auto 0; font-size: 16px; }
+  .error-panel-title { font-size: 17px; }
+  .bottom-actions { width: 100%; max-width: 860px; margin: 0 auto; }
 }
 
 @media (min-width: 1120px) and (min-height: 700px) {
-  body:has(.lesson-screen:not([hidden])) .app-shell { width: min(100%, 1100px); }
-  .lesson-card h1 { font-size: clamp(56px, 5.2vw, 92px); }
-  .answer-list { max-width: 920px; }
-  .answer-button { min-height: 90px; font-size: 29px; }
-  .topbar, .bottom-actions, .error-panel { max-width: 920px; }
+  body:has(.lesson-screen:not([hidden])) .app-shell { width: min(100%, 1240px); }
+  .lesson-card h1 { font-size: clamp(68px, 6vw, 112px); }
+  .answer-list { max-width: 1040px; gap: 18px; }
+  .answer-button { min-height: 110px; font-size: 38px; padding: 14px 20px; }
+  .topbar, .bottom-actions, .error-panel { max-width: 1040px; }
 }
 
 @media (max-height: 700px) {
   .lesson-card { padding-top: 10px; }
-  .lesson-card h1 { margin-bottom: 8px; font-size: clamp(30px, 8vw, 46px); }
-  .answer-button { min-height: 54px; }
+  .lesson-card h1 { margin-bottom: 10px; font-size: clamp(36px, 9.5vw, 56px); }
+  .answer-button { min-height: 64px; font-size: 21px; }
   .stage { min-height: 230px; }
   .speech-bubble { top: 5px; }
 }
@@ -1643,7 +1643,7 @@ html[data-hamster-color="black"] .face::after { border-top-color: #7d7187; }
   .home-mascot { width: 58px; height: 58px; font-size: 36px; }
   #homeGreeting { font-size: 13px; }
   .home-start { padding: 0 15px; font-size: 16px; }
-  .answer-button { padding: 8px 6px; font-size: 17.5px; }
+  .answer-button { padding: 10px 8px; font-size: 20px; min-height: 68px; }
   .home-personalize { padding: 10px; border-radius: 22px; }
   .personalize-head { padding: 2px 2px 10px; }
   .home-personalize h2 { font-size: 18px; }

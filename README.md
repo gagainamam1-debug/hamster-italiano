@@ -28,6 +28,11 @@ Per un risultato ancora migliore, installa una voce naturale/avanzata dalle impo
 - **Riquadro degli errori**: nella home puoi attivare o disattivare “Mostra gli errori con la traduzione e la risposta esatta” per rivedere le risposte sbagliate.
 - **Colori del criceto**: miele, crema, grigio, bianco e nero.
 
+## Novità della versione 43
+
+- **Lezione XXL**: domande e risposte ancora più grandi e leggibili durante la lezione, su telefono e ancora di più su tablet e computer.
+- **Versione Android 1.10** (`versionCode 11`).
+
 ## Novità della versione 42
 
 - **Voce di Hammy sistemata nel browser**: Hammy ora parla anche se le voci del browser si caricano in ritardo o se non c'è una voce dedicata per la lingua; usa la voce predefinita invece di restare in silenzio.
